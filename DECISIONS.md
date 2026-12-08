@@ -10,6 +10,7 @@ Decisions belong to the researcher. Each row gives the researcher's own words, w
 | 2026-12-07 | The engine of the trial is SUMO 1.22.0. | "Move to 1.22.0 and rerun the three checks" | same report, Section 4.1: only 1.22.0 gives the day of the BeST README; 1.28.0 and 1.29.0 break down after 18:00 |
 | 2026-12-08 | The aim is a first workable physical environment with one MBS cell. A second cell may follow. Not everything has to be settled first. | "We might expand from one MBS-cell to two later, so there is no need to make everything perfect. We need the first workable physical environment." | - |
 | 2026-12-08 | The simulator starts from the cell at Landsberger Allee and Storkower Straße, Berlin: centre 52.53054 N, 13.45366 E, radius 700 m, peak hour 14:00 to 15:00, on the BeST scenario. It becomes the engine's default scenario and the region of interest shown in the web page. | After the proposal of the same day: "Record these decision and commit. […] change the default scenario and let the frontend ui to display our region of interest." | `reports/2026-12-08-choice-of-the-first-cell.md` |
+| 2026-12-08 | The Docker engine of this folder runs on SUMO 1.22.0 as well (`requirements.txt`; it was 1.29.0). | "confirm 1.22.0" | the default scenario was built and checked on 1.22.0 only; on the 1.22.0 image the server plays the Berlin cell, LuST and the demo grid (commits `2069351`, `b0b3129`) |
 
 Credit line for every use of the base station positions: Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0.
 
@@ -32,7 +33,6 @@ In the scenario the MBS stands at the estimated Telekom site 73 m from the cell 
 | What "way out" means in a task: the exit road is fixed, or the driver may take another one | open. With the exit road fixed, live traffic adds nothing in this cell |
 | The levels that count as "a jam" and "a loop that acts" | the researcher's to set |
 | The SUMO row of the paper's decision list (D8) | still names 1.28.0 in the DTSD-Journal folder |
-| The SUMO version of the Docker engine | `requirements.txt` pins 1.22.0 since 2026-12-08 (it was 1.29.0), moved together with the default scenario, which was built and checked on 1.22.0 only. The researcher has not confirmed this as a decision |
 | The SBS footprint radius of 115 m | assumed, not fixed on record |
 | Real small cells; true positions, heights and beam directions of the sites | no open source read here lists them; a person can read single sites on the regulator's map in a browser |
 | How the map shows the cell | proposed on 2026-12-08: the base map of the whole city, opened on the simulated area, with the 700 m cell drawn as "cell (region of interest)" and not as a computed coverage. Built this way on 2026-12-08 in `app/static/index.html`, with the look gathered in `ROI_LOOK`; the researcher has not confirmed the look |
