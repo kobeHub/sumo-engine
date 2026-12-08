@@ -2,7 +2,7 @@
 
 Inputs: runs/best-baseline-day/{statistics.xml, tripinfo.xml.gz, time-v.txt, wallclock-*.txt},
         runs/derived/baseline-edge-tables.npz
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-baseline-day-against-readme.py
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-baseline-day-against-readme.py
         the same for another run of the same day (used for the comparison day on SUMO 1.22.0):
         ... check-baseline-day-against-readme.py <run folder> <edge tables .npz> <tag for the output file name>
 """

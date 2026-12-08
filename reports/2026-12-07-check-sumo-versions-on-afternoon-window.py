@@ -8,7 +8,7 @@ the full-day teleports per hour of both beside the window's. The first hour (14:
 
 Inputs: configs/best-baseline-day/afternoon-window.sumocfg; runs/best-baseline-day*/stdout.txt for the reference
 Output: runs/best-afternoon-window/sumo-<version>/{stdout.txt, statistics.xml, summary.xml.gz}
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-07-check-sumo-versions-on-afternoon-window.py [--reuse-runs]
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-07-check-sumo-versions-on-afternoon-window.py [--reuse-runs]
 """
 import os
 import re

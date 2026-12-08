@@ -2,7 +2,7 @@
 
 For each disc: the named places nearest to its centre, the car roads inside by road class, and the mapped
 land use (closed ways whose centre lies inside; areas mapped as relations are missing, so shares are a floor).
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-shortlist-areas.py [shortlist.json] [number of discs]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-shortlist-areas.py [shortlist.json] [number of discs]
 """
 import csv
 import json

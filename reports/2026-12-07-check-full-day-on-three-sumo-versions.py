@@ -6,7 +6,7 @@ Inputs: runs/best-baseline-day-sumo-1.22.0/, runs/best-baseline-day/, runs/best-
         runs/derived/shortlist.json and runs/derived-sumo-1.22.0/shortlist.json
 Speed against the limit is taken from the 'speed' field of the edge output in all three versions
 (sum of speed x vehicle seconds over sum of limit x vehicle seconds), because 1.22.0 does not write 'distance'.
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-07-check-full-day-on-three-sumo-versions.py
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-07-check-full-day-on-three-sumo-versions.py
 """
 import json
 import os

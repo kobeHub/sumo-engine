@@ -8,7 +8,7 @@ If the cut-outs show no gap, they say nothing about it and only the full day on 
 
 Inputs: configs/best-shipped-cutouts/<name>.sumocfg (shipped inputs, processing and seed, unchanged)
 Output: runs/best-shipped-cutouts/<name>-sumo-<version>/{stdout.txt, statistics.xml, summary.xml.gz}
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-07-check-sumo-versions-on-shipped-cutouts.py [--reuse-runs]
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-07-check-sumo-versions-on-shipped-cutouts.py [--reuse-runs]
 """
 import os
 import re

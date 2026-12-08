@@ -16,7 +16,7 @@ longitude/latitude" (OpenCelliD database format). This script
   5. counts sites per operator in Berlin against "etwa 1000 Mobilfunkstandorte" per operator (Senate, 2022),
   6. gives spacing, distance from the roads to the nearest site, and per shortlisted disc the sites and
      candidate positions with their distances.
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-estimated-sites.py [shortlist.json] [number of discs]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-estimated-sites.py [shortlist.json] [number of discs]
 """
 import csv
 import datetime

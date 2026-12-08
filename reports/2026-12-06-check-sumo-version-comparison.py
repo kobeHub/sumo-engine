@@ -9,7 +9,7 @@ CELL_TRIAL_CONFIG=configs/congested-cell-trial-sumo-1.22.0.toml), the two search
 SUMO 1.22.0 does not write the 'distance' field of the edge output, so speed against the limit is taken here
 from the 'speed' field of both versions (sum of speed x vehicle seconds over sum of limit x vehicle seconds).
 The search uses 'distance'; its values for 1.28.0 are a little lower than the ones printed here.
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-sumo-version-comparison.py
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-sumo-version-comparison.py
 """
 import json
 import os

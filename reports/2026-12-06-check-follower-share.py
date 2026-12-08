@@ -9,7 +9,7 @@ Shares, answer delays, seeds and the cases (demand factor, asker multiplier) com
 of the scenario file. The asker multiplier adds copies of the askers; it is a parameter of this check.
 A last block repeats the scenario as built with every asker following, for other pictures of the state
 (STATE_VARIANTS below): the first check found that the picture decides whether a route from the state is good.
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-follower-share.py <scenario.toml> [--reuse-runs]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-follower-share.py <scenario.toml> [--reuse-runs]
 """
 import json
 import os

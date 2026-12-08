@@ -8,7 +8,7 @@ What each source gives:
       the average spacing of one operator's sites. That estimate is labelled as such below.
   Luxembourg antenna cadastre (data.public.lu, CC0): true site positions per operator, measured fields
       per band; no height, sectors or power in the three tables read.
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-real-sites.py [shortlist.json] [number of discs]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-real-sites.py [shortlist.json] [number of discs]
 """
 import csv
 import json

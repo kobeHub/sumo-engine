@@ -9,7 +9,7 @@ The three runs were made with the Python of .venv-sumo-1.22.0 (eclipse-sumo, lib
   ... --out runs/best-congested-cell/smoke-sumo-1.22.0/share-1 --share 1.0   (backend as printed below)
 They ran while ten other SUMO runs loaded the machine, so the speeds printed are not clean figures.
 This script only reads their summary.json files.
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-07-check-closed-loop-smoke-on-sumo-1.22.0.py
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-07-check-closed-loop-smoke-on-sumo-1.22.0.py
 """
 import json
 import os

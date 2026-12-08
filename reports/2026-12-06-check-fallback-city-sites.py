@@ -1,7 +1,7 @@
 """Site data in the second fallback city, Ingolstadt, from OpenStreetMap (Geofabrik extract of Oberbayern,
 ODbL 1.0): how many masts and antennas are mapped within 5 km of the city's place node.
 (Luxembourg, the other fallback city, is covered by 2026-12-06-check-real-sites.py.)
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-fallback-city-sites.py
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-fallback-city-sites.py
 """
 import math
 import os

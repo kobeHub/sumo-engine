@@ -1,7 +1,10 @@
 """Shared helpers of the congested-cell trial (2026-12-06).
 
-Run every script with the interpreter of .venv-sumo-1.28.0 and the flag -I, for example
-    .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-....py
+Run every script with the interpreter of the trial's environment and the flag -I. Since the decision of
+2026-12-07 (DECISIONS.md) that is SUMO 1.22.0, together with its settings file:
+    CELL_TRIAL_CONFIG=configs/congested-cell-trial-sumo-1.22.0.toml .venv-sumo-1.22.0/bin/python -I reports/<check>.py
+Without CELL_TRIAL_CONFIG the settings of the first report are read (configs/congested-cell-trial.toml,
+SUMO 1.28.0, to be run with .venv-sumo-1.28.0).
 The scripts read scenario files as data only; nothing downloaded is executed.
 """
 import gzip

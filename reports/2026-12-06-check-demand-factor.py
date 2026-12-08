@@ -4,7 +4,7 @@ The cut scenario is run with SUMO's option --scale at the factors of [demand_che
 file, several seeds each. No level is named "a jam" here: the table gives the curve.
 Limit: the factor scales the cut's own demand. Cars enter at the cut's border at the times of the
 full run, so a jam upstream of the cut, which would hold them back in a scaled full city, is absent.
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-demand-factor.py <scenario.toml> [--reuse-runs]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-demand-factor.py <scenario.toml> [--reuse-runs]
 """
 import json
 import os

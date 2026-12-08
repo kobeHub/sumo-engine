@@ -1,6 +1,6 @@
 """Host, tools and pinned inputs of the congested-cell trial, as found when this script runs.
 
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-host-and-tools.py
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-host-and-tools.py
 Reads only; the one git command in the paper folder is "git log -1" and "git status".
 """
 import gzip

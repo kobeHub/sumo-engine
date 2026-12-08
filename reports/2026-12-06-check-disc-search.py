@@ -8,7 +8,7 @@ Inputs (all made from the baseline day, runs/best-baseline-day):
   scenarios/osm-berlin-street-names/highway-way-tags.tsv   tools/osm_extract.py (names by OSM way id)
 Output: 2026-12-06-check-disc-search-output.txt and runs/derived/disc-search.npz / shortlist.json
 
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-disc-search.py [edge-tables] [routes-prefix]
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-disc-search.py [edge-tables] [routes-prefix]
 """
 import csv
 import json

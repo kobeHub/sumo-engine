@@ -13,7 +13,7 @@ For every asker of the peak (a car trip that starts inside and leaves), with its
   the fastest way for a car leaving at t when travel times change as it drives (the reference),
   and the time the car would need on: the way that is fastest at the speed limit; the way its trip has in
   the scenario; the way that looks fastest in the state of t - 600 s; the way that looks fastest in the state of t.
-Run:  .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-best-way-out-over-time.py <scenario.toml>
+Run:  .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-best-way-out-over-time.py <scenario.toml>
 """
 import os
 import sys

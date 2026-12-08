@@ -7,7 +7,7 @@ Inputs: scenarios/best-congested-cell/ (through configs/congested-cell-scenario.
 Output: runs/best-congested-cell/plain-run-sumo-1.22.0/ and the output file beside this script
 Both runs are read the same way: speed from the 'speed' field of the edge output (1.22.0 writes no 'distance'),
 time to the edge from the exit times of the route output.
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-cell-scenario-on-sumo-1.22.0.py [scenario toml]
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-cell-scenario-on-sumo-1.22.0.py [scenario toml]
 """
 import os
 import re

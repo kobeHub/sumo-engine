@@ -11,7 +11,7 @@ and leaves, with travel times at the speed limit (so the count is about the road
      disc, the named edge roads over which that edge can be reached, counted if the fastest way over that
      edge road is not more than 25% / 50% slower than the fastest way over the best edge road.
 Inputs: runs/derived/shortlist-trips.json (tools/disc_trips.py), network tables, OSM names.
-Run:    .venv-sumo-1.28.0/bin/python -I reports/2026-12-06-check-ways-out.py
+Run:    .venv-sumo-<version>/bin/python -I reports/2026-12-06-check-ways-out.py
 """
 import csv
 import heapq
