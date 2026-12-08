@@ -1,7 +1,7 @@
 services:
   sumo-ctl:
     build: .
-    image: sumo-ctl:1.29
+    image: sumo-ctl:1.22
     restart: unless-stopped
     # Bind address is deliberate: this host has a public IP. Default publishes
     # only on the Tailscale interface; set BIND_ADDR=0.0.0.0 to open it wider.

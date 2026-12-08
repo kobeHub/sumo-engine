@@ -2,7 +2,7 @@
 # SUMO 1.22.0 is the release the BeST README names, and the engine of the trial since the researcher's decision of
 # 2026-12-07. Decision row D8 (DTSD-Journal 02-scope/decisions.md) still names 1.28.0; the environment of the
 # first runs is kept in requirements-trial-sumo-1.28.0.txt.
-# The Docker image of this folder (requirements.txt) stays on 1.29.0 and is not touched.
+# The Docker image of this folder (requirements.txt) is on 1.22.0 as well since 2026-12-08; before that it was on 1.29.0.
 # eclipse-sumo 1.22.0 carries its data files itself (no sumo-data package at that release).
 eclipse-sumo==1.22.0
 traci==1.22.0

@@ -1,5 +1,7 @@
-eclipse-sumo==1.29.0
-traci==1.29.0
-sumolib==1.29.0
+# SUMO 1.22.0: the release the default scenario (scenarios/best-congested-cell-fourth-disc) was built and
+# checked on, and the engine of the trial (DECISIONS.md, 2026-12-07). The three pins move together.
+eclipse-sumo==1.22.0
+traci==1.22.0
+sumolib==1.22.0
 fastapi==0.115.*
 uvicorn[standard]==0.32.*

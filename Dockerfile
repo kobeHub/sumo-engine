@@ -16,6 +16,8 @@ RUN if [ "$GUI" = "1" ]; then \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 # The eclipse-sumo wheel ships the binaries + tools; point SUMO_HOME at it.
+# PROJ_DATA/PROJ_LIB: the 1.22.0 wheel carries an old PROJ that needs no data folder, and has no
+# data/proj; the two variables are kept for the newer wheels, which do.
 ENV SUMO_HOME=/usr/local/lib/python3.12/site-packages/sumo \
     PROJ_DATA=/usr/local/lib/python3.12/site-packages/sumo/data/proj \
     PROJ_LIB=/usr/local/lib/python3.12/site-packages/sumo/data/proj \

@@ -11,7 +11,7 @@ services:
     build:
       args:
         GUI: "1"
-    image: sumo-ctl:1.29-gui
+    image: sumo-ctl:1.22-gui
     # The GUI window goes away with the container; don't respawn it in a loop
     # when no desktop session is logged in.
     restart: "no"
