@@ -1,0 +1,58 @@
+scenario: configs/congested-cell-scenario-second-disc.toml | seeds [251920, 251921, 251922, 251923, 251924, 251925, 251926, 251927]
+every asker of the cell follows, answer delay 0 s; time with the picture minus time with the speed-limit control, same seed: mean +- standard error (s)
+
+demand factor 1.0: how the mean speed of an edge is taken | window s | A. time to the cell's edge | B. time to the place just outside
+  step-mean | 90 | +1.0 +- 3.1 | +4.2 +- 1.9 (slower than the control by more than two standard errors)
+  step-mean | 180 | +1.6 +- 3.9 | +6.5 +- 3.0 (slower than the control by more than two standard errors)
+  vehicle-weighted | 90 | +11.4 +- 5.8 | +13.0 +- 2.9 (slower than the control by more than two standard errors)
+  vehicle-weighted | 180 | +3.7 +- 3.1 | +8.6 +- 3.5 (slower than the control by more than two standard errors)
+  vehicle-weighted | 600 | +8.5 +- 4.7 | +7.5 +- 3.4 (slower than the control by more than two standard errors)
+  vehicle-weighted | 1800 | +5.1 +- 5.0 | +4.4 +- 2.7
+  of the 12 comparisons: faster than the control by more than two standard errors 0, slower by more than two 5, within two 7
+
+demand factor 1.25: how the mean speed of an edge is taken | window s | A. time to the cell's edge | B. time to the place just outside
+  step-mean | 90 | +26.0 +- 5.9 (slower than the control by more than two standard errors) | -13.2 +- 9.7
+  step-mean | 180 | +8.9 +- 8.0 | +0.8 +- 12.2
+  vehicle-weighted | 90 | +33.1 +- 7.3 (slower than the control by more than two standard errors) | -5.8 +- 11.5
+  vehicle-weighted | 180 | +12.4 +- 6.5 | -2.6 +- 11.9
+  vehicle-weighted | 600 | +9.8 +- 6.2 | -2.8 +- 12.2
+  vehicle-weighted | 1800 | +23.4 +- 14.3 | +41.8 +- 21.1
+  of the 12 comparisons: faster than the control by more than two standard errors 0, slower by more than two 2, within two 10
+
+answer 600 s old minus fresh answer, same seed and same share of followers (state: step-mean over 90 s): mean +- standard error (s);
+positive: the old answer is slower
+  askers multiplied by | share of followers | A. time to the cell's edge | B. time to the place just outside
+  1 (demand factor 1.0) | 0.25 | +0.9 +- 0.6 | -1.9 +- 1.7
+  1 (demand factor 1.0) | 0.5 | -0.5 +- 1.3 | -4.0 +- 2.8
+  1 (demand factor 1.0) | 0.75 | +2.5 +- 2.1 | +5.1 +- 5.3
+  1 (demand factor 1.0) | 1.0 | +1.2 +- 3.0 | +9.4 +- 5.1
+  2 (demand factor 1.0) | 0.25 | -7.5 +- 9.3 | +12.1 +- 10.0
+  2 (demand factor 1.0) | 0.5 | +31.2 +- 18.5 | +0.4 +- 9.9
+  2 (demand factor 1.0) | 0.75 | +43.4 +- 14.3 (more than two standard errors) | +54.5 +- 16.3 (more than two standard errors)
+  2 (demand factor 1.0) | 1.0 | +69.9 +- 10.0 (more than two standard errors) | +49.3 +- 16.8 (more than two standard errors)
+  3 (demand factor 1.0) | 0.25 | -8.1 +- 16.9 | +45.5 +- 17.6 (more than two standard errors)
+  3 (demand factor 1.0) | 0.5 | -9.4 +- 24.6 | -29.7 +- 24.3
+  3 (demand factor 1.0) | 0.75 | -38.9 +- 9.7 (more than two standard errors) | -20.2 +- 9.8 (more than two standard errors)
+  3 (demand factor 1.0) | 1.0 | -31.2 +- 13.6 (more than two standard errors) | -14.2 +- 18.2
+
+demand factor 1.0, reading B: the road on which each asker leaves the cell (name of the last edge inside); askers per run (mean over the seeds) and their mean time to the place just outside (s)
+  road | no followers | all follow, speed-limit control | all follow, state (step-mean over 90 s)
+  Spandauer Damm | 183.0 askers, 380 s | 194.0 askers, 378 s | 192.1 askers, 385 s
+  Bolivarallee | 78.0 askers, 381 s | 80.0 askers, 393 s | 84.0 askers, 380 s
+  Reichsstraße | 48.0 askers, 226 s | 47.0 askers, 181 s | 30.1 askers, 190 s
+  Machandelweg | 25.0 askers, 228 s | 25.0 askers, 221 s | 25.0 askers, 229 s
+  Altenburger Allee | 20.0 askers, 224 s | 12.0 askers, 143 s | 26.5 askers, 180 s
+  Westendallee | 13.0 askers, 193 s | 11.0 askers, 187 s | 10.9 askers, 181 s
+  Brixplatz | 4.0 askers, 138 s | 4.0 askers, 160 s | 4.0 askers, 151 s
+  Gotha-Allee | 2.0 askers, 883 s | 0.0 askers | 0.4 askers, 145 s
+
+demand factor 1.25, reading B: the road on which each asker leaves the cell (name of the last edge inside); askers per run (mean over the seeds) and their mean time to the place just outside (s)
+  road | no followers | all follow, speed-limit control | all follow, state (step-mean over 90 s)
+  Spandauer Damm | 232.0 askers, 467 s | 246.0 askers, 468 s | 242.0 askers, 454 s
+  Bolivarallee | 95.0 askers, 444 s | 97.0 askers, 472 s | 99.0 askers, 429 s
+  Reichsstraße | 62.0 askers, 287 s | 62.0 askers, 238 s | 31.2 askers, 275 s
+  Machandelweg | 30.0 askers, 311 s | 30.0 askers, 328 s | 30.0 askers, 308 s
+  Altenburger Allee | 27.0 askers, 280 s | 17.0 askers, 181 s | 48.6 askers, 265 s
+  Westendallee | 16.0 askers, 246 s | 13.0 askers, 289 s | 13.5 askers, 224 s
+  Brixplatz | 4.0 askers, 157 s | 4.0 askers, 181 s | 3.6 askers, 170 s
+  Gotha-Allee | 3.0 askers, 970 s | 0.0 askers | 1.0 askers, 240 s

@@ -1,0 +1,46 @@
+Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); site positions are estimates.
+SUMO 1.22.0; 8 seeds for the follower runs, 3 for the traffic factors. A difference within two standard errors of zero is not told from noise.
+
+what | best-congested-cell-sumo-1.22.0 | best-congested-cell-pichelsberg | best-congested-cell-second-disc | best-congested-cell-third-disc | best-congested-cell-fourth-disc
+centre | 52.44734 N 13.59563 E | 52.50526 N 13.22248 E | 52.52467 N 13.25781 E | 52.44087 N 13.58039 E | 52.53054 N 13.45366 E
+peak hour | 17:00 | 15:00 | 15:00 | 12:00 | 14:00
+search: seconds lost before the border per car starting inside, in that hour | 83.2 | 89.7 | 85.6 | 83.7 | 74.8
+search: place of that disc by its worst hour (overlapping discs counted) | 9 of 2646 | 1 of 2646 | 2 of 2646 | 3 of 2646 | 11 of 2646
+search: the same figure for the 8 discs one grid step (350 m) away: lowest, median, highest | 39, 60, 77 | 29, 33, 74 | 45, 78, 90 | 30, 70, 80 | 59, 66, 74
+search: ranked discs that do not overlap this cell, up to 2100 m away (room for a second cell): number; the best of them | 9; 81 s lost at 11:00, 1443 m away at 52.44395 N 13.57514 E, place 5 of 2646 | 11; 43 s lost at 09:00, 2100 m away at 52.50572 N 13.25341 E, place 1028 of 2646 | 24; 65 s lost at 14:00, 1485 m away at 52.53433 N 13.27291 E, place 44 of 2646 | 15; 57 s lost at 16:00, 1750 m away at 52.45055 N 13.60068 E, place 170 of 2646 | 68; 60 s lost at 11:00, 1485 m away at 52.54018 N 13.46881 E, place 108 of 2646
+vehicle hours inside the cell in the peak: cut against full day | 0.980 | 1.004 | 1.025 | 1.015 | 1.026
+speed against the limit inside the cell in the peak (cut) | 0.524 | 0.674 | 0.731 | 0.634 | 0.500
+real-time factor with a query of every road each step over TraCI | 271 | 595 | 386 | 261 | 186
+vehicles in the run | 10300 | 6803 | 10227 | 12401 | 22112
+askers in the peak hour | 384 | 364 | 373 | 381 | 710
+no followers: time to the border, mean over 8 seeds (lowest to highest seed) | 165 s (163 to 167) | 269 s (247 to 298) | 259 s (245 to 275) | 179 s (172 to 185) | 142 s (135 to 151)
+no followers: spread over the seeds as a share of the mean | 0.02 | 0.19 | 0.12 | 0.07 | 0.11
+no followers: time to the place 500 m outside | 255 s | 344 s | 335 s | 303 s | 223 s
+no followers: teleports per run | 2.8 | 0.8 | 4.9 | 1.2 | 3.9
+exit road fixed: every asker follows live traffic | -6.0 +- 1.3 s | -5.2 +- 9.1 s | -2.7 +- 3.1 s | +19.2 +- 4.1 s | -2.2 +- 1.9 s
+exit road fixed: every asker follows the plain map | -8.5 +- 0.9 s | -12.9 +- 9.1 s | -3.8 +- 4.7 s | +35.5 +- 6.2 s | -3.6 +- 1.4 s
+exit road fixed: live traffic minus plain map | +2.5 +- 1.5 s | +7.7 +- 5.9 s | +1.0 +- 3.1 s | -16.3 +- 7.9 s | +1.5 +- 0.8 s
+exit road fixed: answer 600 s old minus fresh answer | -1.4 +- 1.3 s | -9.4 +- 8.0 s | +1.2 +- 3.0 s | +18.5 +- 6.4 s | +1.9 +- 2.6 s
+exit road free: every asker follows live traffic | -6.9 +- 1.1 s | -33.2 +- 6.1 s | -0.7 +- 4.4 s | +31.6 +- 4.8 s | -0.6 +- 2.6 s
+exit road free: every asker follows the plain map | -11.0 +- 0.7 s | +88.2 +- 11.0 s | -5.0 +- 3.1 s | +56.5 +- 9.1 s | +8.0 +- 2.3 s
+exit road free: live traffic minus plain map | +4.1 +- 1.3 s | -121.5 +- 7.1 s | +4.2 +- 1.9 s | -24.9 +- 12.1 s | -8.6 +- 2.2 s
+exit road free: answer 600 s old minus fresh answer | +0.7 +- 1.0 s | -0.5 +- 2.6 s | +9.4 +- 5.1 s | +14.3 +- 7.9 s | +5.9 +- 2.1 s
+askers x2, no followers: time to the border (lowest to highest seed) | 198 s (191 to 203) | 306 s (287 to 328) | 469 s (441 to 505) | 282 s (254 to 317) | 254 s (246 to 268)
+askers x2, exit road fixed: every asker follows live traffic | -10.7 +- 2.2 s | -10.9 +- 11.0 s | -52.0 +- 8.1 s | -54.3 +- 7.1 s | -20.7 +- 7.0 s
+askers x2, exit road free: every asker follows live traffic | -9.8 +- 1.7 s | -58.1 +- 5.9 s | -34.8 +- 15.4 s | -38.2 +- 9.2 s | -21.9 +- 7.5 s
+askers x2, exit road free: answer 600 s old minus fresh | -2.6 +- 2.4 s | +20.3 +- 1.7 s | +49.3 +- 16.8 s | +82.0 +- 5.9 s | +18.6 +- 11.9 s
+askers x3, no followers: time to the border (lowest to highest seed) | 322 s (245 to 575) | 420 s (363 to 506) | 766 s (739 to 788) | 456 s (404 to 533) | 380 s (373 to 387)
+askers x3, exit road fixed: every asker follows live traffic | -81.0 +- 40.9 s | +28.6 +- 12.2 s | -125.2 +- 12.8 s | -35.0 +- 17.6 s | -26.7 +- 5.2 s
+askers x3, exit road free: every asker follows live traffic | -76.5 +- 41.7 s | -105.5 +- 19.4 s | -118.8 +- 20.7 s | -24.9 +- 22.7 s | -45.1 +- 7.2 s
+askers x3, exit road free: answer 600 s old minus fresh | +5.3 +- 13.0 s | +47.3 +- 14.7 s | -14.2 +- 18.2 s | +113.6 +- 20.9 s | +31.6 +- 10.5 s
+all traffic multiplied: factor: time to the border (teleports per run) | 1.0: 165 s (3); 1.05: 174 s (6); 1.1: 186 s (3); 1.15: 189 s (13); 1.2: 196 s (56); 1.25: 229 s (77); 1.5: 377 s (300); 2.0: 1182 s (2803) | 1.0: 280 s (1); 1.05: 296 s (4); 1.1: 326 s (18); 1.15: 391 s (48); 1.2: 517 s (132); 1.25: 695 s (209); 1.5: 947 s (666); 2.0: 1070 s (979) | 1.0: 263 s (5); 1.05: 267 s (7); 1.1: 303 s (3); 1.15: 267 s (18); 1.2: 310 s (24); 1.25: 311 s (38); 1.5: 715 s (734); 2.0: 1091 s (1415) | 1.0: 182 s (1); 1.05: 219 s (4); 1.1: 274 s (35); 1.15: 392 s (73); 1.2: 560 s (142); 1.25: 608 s (172); 1.5: 1216 s (1037); 2.0: 1544 s (3118) | 1.0: 141 s (3); 1.05: 163 s (5); 1.1: 208 s (9); 1.15: 268 s (20); 1.2: 292 s (58); 1.25: 377 s (136); 1.5: 645 s (855); 2.0: 1116 s (4449)
+first factor tried at which the time to the border is more than 1.5 times that at factor 1.0 (illustration, not a level of 'a jam') | 1.5 | 1.2 | 1.5 | 1.1 | 1.15
+time lost in the cut in the peak: share on the worst road piece, on the worst five | 0.09, 0.25 | 0.18, 0.43 | 0.09, 0.21 | 0.05, 0.19 | 0.05, 0.21
+the worst road piece | Wendenschloßstraße, 1102 m from the centre | Heerstraße, 570 m from the centre | Spreetalallee, 297 m from the centre | Köllnischer Platz, 826 m from the centre | Landsberger Allee, 313 m from the centre
+MBS (estimated site nearest to the centre): distance from the cell centre | 62 m | 378 m | 234 m | 235 m | 73 m
+askers to that MBS: median, farthest | 361 m, 723 m | 674 m, 1023 m | 430 m, 757 m | 389 m, 812 m | 478 m, 740 m
+the two SBS (estimated sites nearest to the paper's 300 m and 700 m): distance from the MBS | 488 m, 768 m | 869 m, 916 m | 341 m, 714 m | 391 m, 750 m | 308 m, 688 m
+askers starting within 115 m of the two SBS (the assumed footprint) | 0, 3 | 0, 11 | 0, 0 | 18, 3 | 7, 7
+askers starting within 200 m of the two SBS (illustration) | 68, 5 | 0, 25 | 11, 0 | 56, 3 | 61, 29
+askers starting within 300 m of the two SBS (illustration) | 68, 17 | 0, 94 | 103, 0 | 100, 3 | 125, 58
+estimated sites of all operators (copy of 2024) within 700 m, 1400 m, 2100 m of the centre | 4, 13, 26 | 2, 5, 16 | 7, 19, 50 | 5, 15, 30 | 9, 32, 79

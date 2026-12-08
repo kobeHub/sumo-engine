@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BeST as shipped, but only from 14:00 to 20:00 and starting with an empty network: a shortened test of the
+     SUMO version (reports/2026-12-07-check-sumo-versions-on-afternoon-window.py). Inputs, processing and seed are
+     those of the shipped berlin.sumocfg; only begin and end differ. NOT the baseline day: the first hour is warm-up. -->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file value="../../scenarios/best-scenario-data/unpacked/berlin.net.xml"/>
+        <route-files value="../../scenarios/best-scenario-data/unpacked/berlin.rou.gz,../../scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml"/>
+        <additional-files value="../../scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml"/>
+    </input>
+    <time>
+        <begin value="50400"/>
+        <end value="72000"/>
+    </time>
+    <processing>
+        <route-steps value="200"/>
+        <no-internal-links value="false"/>
+        <ignore-junction-blocker value="20"/>
+        <time-to-teleport value="120.0"/>
+        <time-to-teleport.highways value="0"/>
+        <eager-insert value="false"/>
+    </processing>
+    <random_number>
+        <random value="false"/>
+        <seed value="251920"/>
+    </random_number>
+    <report>
+        <no-step-log value="true"/>
+        <duration-log.statistics value="true"/>
+    </report>
+</configuration>

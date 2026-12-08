@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-08 10:30:32.450486 by cutRoutes.py UNKNOWN
+<configuration>
+    <routes-output value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.buses.rou.xml"/>
+    <stops-output value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.bus-stops.add.xml"/>
+    <additional-input value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml"/>
+    <orig-net value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin.net.xml"/>
+    <network value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.net.xml"/>
+    <routeFiles value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml"/>
+</configuration>
+-->
+
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <busStop endPos="26.64" friendlyPos="true" id="10170_14" lane="340727847#1_0" name="Michelangelostr. (Berlin)" parkingLength="14.00" startPos="13.64"/>
+    <busStop endPos="55.55" friendlyPos="true" id="10170_16" lane="151743498#2_0" name="Kniprodestr./Storkower Str. (Berlin)" parkingLength="14.00" startPos="42.55"/>
+    <busStop endPos="107.43" friendlyPos="true" id="10170_17" lane="125693713_0" name="Storkower Str./Einkaufszentrum (Berlin)" parkingLength="14.00" startPos="94.43"/>
+    <busStop endPos="94.66" friendlyPos="true" id="10170_18" lane="420112505#2_0" name="S Landsberger Allee (Berlin)" parkingLength="14.00" startPos="81.66"/>
+    <busStop endPos="121.93" friendlyPos="true" id="10170_19" lane="-187894716#1_0" name="Max-Brunnow-Str. (Berlin)" parkingLength="14.00" startPos="108.93"/>
+    <busStop endPos="71.35" friendlyPos="true" id="10170_20" lane="-39352164#1_0" name="Franz-Jacob-Str. (Berlin)" parkingLength="14.00" startPos="58.35"/>
+    <busStop endPos="106.48" friendlyPos="true" id="10170_21" lane="-39352164#0_0" name="S Storkower Str. (Berlin)" parkingLength="14.00" startPos="93.48"/>
+    <busStop endPos="68.33" friendlyPos="true" id="10189_3" lane="4685622#1_0" name="Kniprodestr./Storkower Str. (Berlin)" parkingLength="14.00" startPos="55.33"/>
+    <busStop endPos="36.06" friendlyPos="true" id="10189_4" lane="4685622#2_0" name="Einsteinpark (Berlin)" parkingLength="14.00" startPos="23.06"/>
+    <busStop endPos="50.31" friendlyPos="true" id="10189_5" lane="4685622#4_0" name="S Greifswalder Str. (Berlin)" parkingLength="14.00" startPos="37.31"/>
+    <busStop endPos="51.38" friendlyPos="true" id="10621_3" lane="30134883#1_0" name="Kniprodestr./Storkower Str. (Berlin)" parkingLength="14.00" startPos="38.38"/>
+    <busStop endPos="96.93" friendlyPos="true" id="10621_4" lane="182618036_0" name="Conrad-Blenkle-Str. (Berlin)" parkingLength="14.00" startPos="83.93"/>
+    <busStop endPos="43.06" friendlyPos="true" id="10621_5" lane="109804590#1_0" name="Kniprodestr./Danziger Str. (Berlin)" parkingLength="14.00" startPos="30.06"/>
+    <busStop endPos="20.32" friendlyPos="true" id="10621_6" lane="19048488#1_0" name="Am Friedrichshain/Hufelandstr. (Berlin)" parkingLength="14.00" startPos="7.32"/>
+    <busStop endPos="52.48" friendlyPos="true" id="10725_29" lane="25134568#1_0" name="Paul-Junius-Str. (Berlin)" parkingLength="14.00" startPos="39.48"/>
+    <busStop endPos="42.32" friendlyPos="true" id="10725_30" lane="8113953_0" name="S Storkower Str. (Berlin)" parkingLength="14.00" startPos="29.32"/>
+    <busStop endPos="166.19" friendlyPos="true" id="10735_2" lane="-25134568#1_0" name="Paul-Junius-Str. (Berlin)" parkingLength="14.00" startPos="153.19"/>
+    <busStop endPos="41.40" friendlyPos="true" id="10162_0" lane="30134941_0" name="S Storkower Str. (Berlin)" parkingLength="14.00" startPos="28.40"/>
+    <busStop endPos="123.94" friendlyPos="true" id="10162_1" lane="39352164#1_0" name="Franz-Jacob-Str. (Berlin)" parkingLength="14.00" startPos="110.94"/>
+    <busStop endPos="27.72" friendlyPos="true" id="10162_2" lane="187894716#1_0" name="Max-Brunnow-Str. (Berlin)" parkingLength="14.00" startPos="14.72"/>
+    <busStop endPos="96.64" friendlyPos="true" id="10162_3" lane="-420112510#0_0" name="S Landsberger Allee (Berlin)" parkingLength="14.00" startPos="83.64"/>
+    <busStop endPos="127.76" friendlyPos="true" id="10162_4" lane="-420112507_0" name="Storkower Str./Einkaufszentrum (Berlin)" parkingLength="14.00" startPos="114.76"/>
+    <busStop endPos="100.16" friendlyPos="true" id="10162_5" lane="-125693712_0" name="Storkower Str./Gewerbegebiet (Berlin)" parkingLength="14.00" startPos="87.16"/>
+    <busStop endPos="24.22" friendlyPos="true" id="10162_8" lane="48443400#1_0" name="Michelangelostr. (Berlin)" parkingLength="14.00" startPos="11.22"/>
+    <busStop endPos="32.69" friendlyPos="true" id="10195_31" lane="724607625#1_0" name="S Greifswalder Str. (Berlin)" parkingLength="14.00" startPos="19.69"/>
+    <busStop endPos="327.68" friendlyPos="true" id="10195_32" lane="420112512#1_0" name="Einsteinpark (Berlin)" parkingLength="14.00" startPos="314.68"/>
+    <busStop endPos="30.60" friendlyPos="true" id="10195_35" lane="74175213_0" name="Michelangelostr. (Berlin) [Bushafen]" parkingLength="14.00" startPos="17.60"/>
+    <busStop endPos="298.16" friendlyPos="true" id="12015_24" lane="4687244#1_0" name="Hohenschönhauser Str. [1-2] (Berlin) " parkingLength="14.00" startPos="285.16"/>
+    <busStop endPos="144.76" friendlyPos="true" id="12015_25" lane="4787404#1_0" name="Sportforum (Berlin)" parkingLength="14.00" startPos="131.76"/>
+    <busStop endPos="62.52" friendlyPos="true" id="agg_10170_15_10189_2_10621_2" lane="25001572_0" name="Stedingerweg (Berlin)" parkingLength="42.00" startPos="20.52"/>
+    <busStop endPos="17.21" friendlyPos="true" id="agg_10189_0_10621_0_10195_36" lane="74098861_0" name="Michelangelostr. (Berlin) [Bushafen]" parkingLength="42.00" startPos="0.00"/>
+    <busStop endPos="93.54" friendlyPos="true" id="agg_10189_1_10621_1" lane="74098861_0" name="Michelangelostr. (Berlin) [Bushafen]" parkingLength="28.00" startPos="65.54"/>
+    <busStop endPos="26.00" friendlyPos="true" id="agg_10735_0_10735_1" lane="-30134942#0_0" name="S Storkower Str. (Berlin)" parkingLength="28.00" startPos="0.00"/>
+    <busStop endPos="45.95" friendlyPos="true" id="agg_10162_6_10195_33" lane="51547602#1_0" name="Kniprodestr./Storkower Str. (Berlin)" parkingLength="28.00" startPos="17.95"/>
+    <busStop endPos="35.69" friendlyPos="true" id="agg_10162_7_10195_34" lane="340720882#1_0" name="Stedingerweg (Berlin)" parkingLength="28.00" startPos="7.69"/>
+</additional>

@@ -1,0 +1,62 @@
+{
+ "note": "Region of interest of the cut scenario in this folder. Written by tools/write_region_of_interest.py from configs/congested-cell-scenario-fourth-disc.toml; do not edit by hand.",
+ "credit": "Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0. Base station positions are estimates made from phone measurements, not surveyed positions.",
+ "cell": {
+  "x": 22750.0,
+  "y": 16450.0,
+  "lon": 13.453664,
+  "lat": 52.530538,
+  "radius_m": 700.0,
+  "label": "cell (region of interest)",
+  "what_the_circle_is": "the disc the scenario was cut for; its radius is an assumption of the trial (D16, D19). It is not a computed radio coverage: no link budget is on record."
+ },
+ "cut_area": {
+  "x": 22750.0,
+  "y": 16450.0,
+  "lon": 13.453664,
+  "lat": 52.530538,
+  "radius_m": 1500.0,
+  "label": "simulated area",
+  "what_the_circle_is": "roads are simulated up to here so that traffic enters the cell as in the full-city run; outside the cell nothing is part of the region of interest."
+ },
+ "mbs": {
+  "x": 22683.8,
+  "y": 16420.3,
+  "lon": 13.452697,
+  "lat": 52.530258,
+  "from_cell_centre_m": 73,
+  "position": "estimated"
+ },
+ "sbs": [
+  {
+   "x": 22935.5,
+   "y": 16242.6,
+   "lon": 13.456462,
+   "lat": 52.52871,
+   "name": "SBS at 308 m",
+   "from_mbs_m": 308,
+   "footprint_radius_m": 115.0,
+   "footprint": "assumed radius, not fixed on record",
+   "position": "estimated"
+  },
+  {
+   "x": 23310.4,
+   "y": 16703.3,
+   "lon": 13.461842,
+   "lat": 52.532922,
+   "name": "SBS at 688 m",
+   "from_mbs_m": 688,
+   "footprint_radius_m": 115.0,
+   "footprint": "assumed radius, not fixed on record",
+   "position": "estimated"
+  }
+ ],
+ "time": {
+  "begin_s": 47700,
+  "end_s": 55200,
+  "peak_begin_s": 50400,
+  "peak_end_s": 54000,
+  "note": "seconds of the simulated day; askers are the car trips that start inside the cell in the peak hour and leave it"
+ },
+ "sumo_version": "1.22.0"
+}

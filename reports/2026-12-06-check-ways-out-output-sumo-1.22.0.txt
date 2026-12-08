@@ -1,0 +1,93 @@
+=== disc rank 1 at 52.50526 N 13.22248 E, hour 15:00
+   car trips starting inside in that hour: 379; of these 364 leave the disc, 15 end inside
+   links that cross the disc's edge outwards: 25; named edge roads: 12; used by those trips: 10
+   edge roads by use (name, OSM road class of the first edge outside, outward links, trips): 
+     Heerstraße                                 primary         5   134
+     Passenheimer Straße                        tertiary        4   110
+     Angerburger Allee                          residential     2    59
+     Kranzallee                                 residential     2    21
+     Stallupöner Allee                          residential     2    17
+     Havelchaussee                              tertiary        3    15
+     Dickensweg                                 residential     2     3
+     Ragniter Allee                             residential     1     2
+     Schirwindter Allee                         residential     1     2
+     Glockenturmstraße                          residential     1     1
+   edge roads not used by them: Sarkauer Allee, Scottweg
+   A. routes inside the disc to the same edge road that share no edge (limit-speed times), per trip:
+   all such routes        : mean 1.31 | share of trips with 2 or more 0.30 | with 3 or more 0.00
+   within 50% of the best : mean 1.13 | share of trips with 2 or more 0.13 | with 3 or more 0.00
+   within 25% of the best : mean 1.06 | share of trips with 2 or more 0.06 | with 3 or more 0.00
+   A, second count: routes to the same edge road that share at most half their length with each other, per trip:
+   all such routes        : mean 1.62 | share of trips with 2 or more 0.41 | with 3 or more 0.18
+   within 50% of the best : mean 1.29 | share of trips with 2 or more 0.25 | with 3 or more 0.04
+   within 25% of the best : mean 1.06 | share of trips with 2 or more 0.06 | with 3 or more 0.00
+   B. edge roads over which the edge 500 m beyond the disc can be reached without coming back in, per trip (351 trips go that far):
+   all such edge roads    : mean 5.03 | share of trips with 2 or more 0.78 | with 3 or more 0.72
+   within 50% of the best : mean 2.98 | share of trips with 2 or more 0.68 | with 3 or more 0.42
+   within 25% of the best : mean 1.94 | share of trips with 2 or more 0.54 | with 3 or more 0.14
+   OSM road class of that edge just outside (share of trips): primary 0.36, secondary 0.33, residential 0.17, tertiary 0.14
+
+=== disc rank 2 at 52.52467 N 13.25781 E, hour 15:00
+   car trips starting inside in that hour: 380; of these 373 leave the disc, 7 end inside
+   links that cross the disc's edge outwards: 23; named edge roads: 13; used by those trips: 12
+   edge roads by use (name, OSM road class of the first edge outside, outward links, trips): 
+     Spandauer Damm                             secondary       2   168
+     Bolivarallee                               tertiary        2    74
+     Reichsstraße                               secondary       2    46
+     Machandelweg                               residential     1    25
+     Akazienallee                               residential     3    17
+     Westendallee                               residential     2    17
+     Wiesendamm                                 tertiary        1     9
+     (no name: -111861869#6)                    ?               1     6
+     Schaumburgallee                            residential     2     4
+     Eichenallee                                residential     2     3
+     Nußbaumallee                               residential     2     3
+     Ulmenallee                                 residential     2     1
+   edge roads not used by them: Wacholderweg
+   A. routes inside the disc to the same edge road that share no edge (limit-speed times), per trip:
+   all such routes        : mean 1.47 | share of trips with 2 or more 0.47 | with 3 or more 0.00
+   within 50% of the best : mean 1.14 | share of trips with 2 or more 0.14 | with 3 or more 0.00
+   within 25% of the best : mean 1.08 | share of trips with 2 or more 0.08 | with 3 or more 0.00
+   A, second count: routes to the same edge road that share at most half their length with each other, per trip:
+   all such routes        : mean 2.18 | share of trips with 2 or more 0.75 | with 3 or more 0.31
+   within 50% of the best : mean 1.26 | share of trips with 2 or more 0.22 | with 3 or more 0.04
+   within 25% of the best : mean 1.05 | share of trips with 2 or more 0.05 | with 3 or more 0.01
+   B. edge roads over which the edge 500 m beyond the disc can be reached without coming back in, per trip (360 trips go that far):
+   all such edge roads    : mean 9.05 | share of trips with 2 or more 0.98 | with 3 or more 0.88
+   within 50% of the best : mean 5.71 | share of trips with 2 or more 0.87 | with 3 or more 0.70
+   within 25% of the best : mean 3.78 | share of trips with 2 or more 0.75 | with 3 or more 0.51
+   OSM road class of that edge just outside (share of trips): secondary 0.68, tertiary 0.23, residential 0.09
+
+=== disc rank 3 at 52.44087 N 13.58039 E, hour 12:00
+   car trips starting inside in that hour: 404; of these 381 leave the disc, 23 end inside
+   links that cross the disc's edge outwards: 24; named edge roads: 15; used by those trips: 14
+   edge roads by use (name, OSM road class of the first edge outside, outward links, trips): 
+     Lange Brücke                               secondary       1   144
+     Kirchstraße                                residential     2   100
+     Wendenschloßstraße                         tertiary        3    31
+     Pablo-Neruda-Straße                        tertiary        1    30
+     Müggelheimer Damm                          secondary       1    16
+     Grüne Trift                                residential     2    11
+     Mayschweg                                  residential     2    11
+     (no name: 671101960)                       ?               1     8
+     (no name: 150916980#1)                     ?               2     8
+     Lobitzweg                                  residential     2     8
+     Finkeldeweg                                residential     2     5
+     Berlewitzweg                               residential     2     4
+     Müggelheimer Straße                        secondary       1     3
+     Freiheit                                   residential     1     2
+   edge roads not used by them: Brassenpfad
+   A. routes inside the disc to the same edge road that share no edge (limit-speed times), per trip:
+   all such routes        : mean 1.08 | share of trips with 2 or more 0.08 | with 3 or more 0.00
+   within 50% of the best : mean 1.04 | share of trips with 2 or more 0.04 | with 3 or more 0.00
+   within 25% of the best : mean 1.02 | share of trips with 2 or more 0.02 | with 3 or more 0.00
+   A, second count: routes to the same edge road that share at most half their length with each other, per trip:
+   all such routes        : mean 2.12 | share of trips with 2 or more 0.60 | with 3 or more 0.40
+   within 50% of the best : mean 1.38 | share of trips with 2 or more 0.32 | with 3 or more 0.06
+   within 25% of the best : mean 1.06 | share of trips with 2 or more 0.06 | with 3 or more 0.00
+   B. edge roads over which the edge 500 m beyond the disc can be reached without coming back in, per trip (329 trips go that far):
+   all such edge roads    : mean 6.91 | share of trips with 2 or more 0.97 | with 3 or more 0.49
+   within 50% of the best : mean 2.51 | share of trips with 2 or more 0.78 | with 3 or more 0.25
+   within 25% of the best : mean 1.84 | share of trips with 2 or more 0.59 | with 3 or more 0.11
+   OSM road class of that edge just outside (share of trips): secondary 0.73, residential 0.16, tertiary 0.09, unclassified 0.01, ? 0.01
+

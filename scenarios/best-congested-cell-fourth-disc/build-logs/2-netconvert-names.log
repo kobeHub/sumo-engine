@@ -1,0 +1,16 @@
+/home/agentu/projects/sumo-engine/.venv-sumo-1.22.0/bin/netconvert -s /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.no-names.net.xml -e /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/street-names.edg.xml --offset.disable-normalization true --no-turnarounds true --output.street-names true -o /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.net.xml
+
+Warning: Found angle of 117.67 degrees at edge '-4687302#0', segment 0.
+Warning: Found sharp turn with radius 4.35 at the start of edge '168307255#0'.
+Warning: Found sharp turn with radius 2.59 at the end of edge '288762492'.
+Warning: Found angle of 111.06 degrees at edge '295627704#1', segment 3.
+Warning: Found angle of 117.67 degrees at edge '4687303', segment 11.
+Warning: Found angle of 111.06 degrees at edge '51075758', segment 18.
+Warning: Speed of straight connection '288762492_2->110862594#0_2' reduced by 7.85 due to turning radius of 6.64 (length=13.58, angle=148.33).
+Warning: Intersecting left turns at junction 'cluster_29784932_312476066' from lane '4685723_0' and lane '-295627704#0_0' (increase junction radius to avoid this).
+Warning: Intersecting left turns at junction 'cluster_318704397_318704398' from lane '439025652#2_0' and lane '-26136571#0_0' (increase junction radius to avoid this).
+Warning: Intersecting left turns at junction 'cluster_318704397_318704398' from lane '439025652#2_0' and lane '28983623#0_0' (increase junction radius to avoid this).
+Warning: Unused state in tlLogic 'cluster_1828316316_1828316336_1828332029_1828332030_1828332031_1828332033_1828332036_28373611_29794181_29794182_29794183_4286857273_4286857274_4286857275_4286857276_457129118', program '0' at tl-index 0
+Warning: Unused state in tlLogic 'cluster_288089429_288089438_29269480_29269481_29269482_29269483_3836936304_3836936305_3836936306_3836936308_4536054175_4536054181_4536054182_4536054183_877556197_877556198', program '0' at tl-index 0
+Warning: Unused state in tlLogic 'joinedS_171', program '0' at tl-index 0
+Success.

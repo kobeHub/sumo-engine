@@ -1,0 +1,81 @@
+scenario: scenarios/best-congested-cell-rank-2 | built from configs/congested-cell-scenario-rank-2.toml
+SUMO: Eclipse SUMO sumo 1.28.0
+cell: centre net x,y 30800.0,6650.0, radius 700 m | cut radius 1500 m | window 47700 to 55200 s | peak 50400 to 54000 s
+cut network: 675 car edges, 168 inside the cell (point at half length), 224 lane-area detectors
+
+street names in the cut network (attribute 'name' of the edge, from OpenStreetMap by way id):
+  all cut edges: 0.950 of edges, 0.958 of length
+  edges inside the cell: 0.940 of edges, 0.954 of length
+  edges inside the cell without a name, by road type of the network: {'highway.residential': 4, 'highway.tertiary': 3, 'highway.secondary': 3}
+
+the cut runs (plain sumo, no TraCI):
+  exit status 0 and 0; wall-clock 21.5 s and 20.1 s for 7500 simulated s -> 349 and 373 simulated s per wall-clock s
+  vehicles loaded 16104, inserted 15895, running at the end 600, waiting for insertion at the end 1; teleports 4 (jam 0, yield 4, wrong lane 0)
+two runs with one seed, sha256 of each output without its header comment:
+  tripinfo.xml: a01aeafb3e1fca65 | a01aeafb3e1fca65 | identical
+  vehroute.xml: 4a16db466bdc7bf4 | 4a16db466bdc7bf4 | identical
+  edgedata.xml: c3b7a24df66c34f5 | c3b7a24df66c34f5 | identical
+  statistics.xml: 73a779296b8f5ff3 | 73a779296b8f5ff3 | identical
+  all four identical: True
+  teleports per hour of the day, cut (from its log) | full run on the roads of the cut:
+    13:00  inside the cell: 0 | 2; in the strip around the cell: 0 | 1; in a junction or on a road closed to cars (cut only): 0
+    14:00  inside the cell: 2 | 0; in the strip around the cell: 0 | 0; in a junction or on a road closed to cars (cut only): 0
+    15:00  inside the cell: 2 | 6; in the strip around the cell: 0 | 0; in a junction or on a road closed to cars (cut only): 0
+    (the cut runs from 47700 to 55200 s, so its first and last hour are not whole)
+  detector output files written (expected none, the detectors are read over TraCI): none
+
+the cell in the cut against the same edges in the full run, per quarter hour:
+  quarter from | vehicle hours full, cut, cut/full | speed against the limit full, cut | share of time lost full, cut | share waiting full, cut | trips starting full, cut
+  13:15      |   36.4   20.8  0.57 | 0.512 0.622 | 0.426 0.304 | 0.255 0.138 | 104 104
+  13:30      |   31.9   31.5  0.99 | 0.566 0.566 | 0.368 0.369 | 0.197 0.198 | 97 96
+  13:45      |   34.1   33.5  0.98 | 0.550 0.563 | 0.381 0.365 | 0.210 0.190 | 111 111
+  14:00 peak |   40.9   40.4  0.99 | 0.494 0.513 | 0.447 0.430 | 0.271 0.249 | 135 136
+  14:15 peak |   44.5   44.8  1.00 | 0.470 0.460 | 0.489 0.497 | 0.288 0.306 | 134 134
+  14:30 peak |   36.1   35.5  0.98 | 0.537 0.552 | 0.400 0.392 | 0.221 0.211 | 121 121
+  14:45 peak |   36.9   36.3  0.98 | 0.527 0.518 | 0.406 0.412 | 0.234 0.236 | 112 112
+  15:00      |   45.3   47.6  1.05 | 0.488 0.455 | 0.473 0.499 | 0.310 0.316 | 109 109
+  15:15      |   40.2   15.2  0.38 | 0.492 0.440 | 0.455 0.524 | 0.283 0.349 | 132 37
+  whole peak | vehicle hours 158.5 156.9 ratio 0.990 | speed against the limit 0.505 0.508 | share of time lost 0.439 0.436 | share waiting 0.256 0.254 | vehicles entering edges 38437 38240 ratio 0.995
+  edge by edge over the peak (168 edges): correlation of vehicle seconds 0.999, of time lost 0.997, of vehicles entering 1.000; on the busier half of the edges the median of cut/full time lost is 0.98
+
+simulated against wall-clock time (step length 1 s; the query reads mean speed and vehicle number of every edge at every step):
+  how the run is driven | edges queried | simulated s per wall-clock s | wall-clock per step: mean, 99th percentile, longest (ms)
+  TraCI over a socket, query each step | 675 | 93 | 10.77, 23.02, 50.9
+  libsumo in the same process, query each step | 675 | 166 | 6.03, 11.78, 22.6
+  libsumo, stepping only | 0 | 327 | 3.05, 6.91, 31.9
+  askers (car trips that start inside the cell in the peak and leave it): 471; mean time to the cell's edge 177 s, to the edge 500 m beyond 296 s
+  same results as the plain run: True
+
+edge roads of the cell (name of the first edge outside), by the askers of the peak that leave over them: 13 roads, 471 askers
+  Lindenstraße | 117
+  Oberspreestraße | 109
+  Wendenschloßstraße | 52
+  Müggelheimer Straße | 48
+  (no name: 183256954) | 37
+  Pohlestraße | 27
+  Grünauer Straße | 25
+  Charlottenstraße | 23
+  Am Krusenick | 19
+  Ahornallee | 9
+  Rudower Straße | 2
+  Allendeweg | 2
+  Färberstraße | 1
+
+askers by small-cell footprint (assumed positions and radius, see the scenario file):
+  SBS at 285 m: 285 m from the MBS position, radius 115 m: 0 edges, 0 of them origin of an asker, 0 askers in the peak of 3600 s
+     the same place with other radii (illustration; the SBS radius is not fixed on record): 115 m: 0 askers; 150 m: 26 askers; 200 m: 50 askers; 250 m: 54 askers; 300 m: 68 askers
+  SBS at 687 m: 687 m from the MBS position, radius 115 m: 0 edges, 0 of them origin of an asker, 0 askers in the peak of 3600 s
+     the same place with other radii (illustration; the SBS radius is not fixed on record): 115 m: 0 askers; 150 m: 0 askers; 200 m: 0 askers; 250 m: 15 askers; 300 m: 15 askers
+
+closure inside the cell: candidates (edges at least 150 m inside, by passing car trips from 15 min before the peak to its end)
+  edge | name | m from centre | trips | start or end on it | share of the rest with a way round inside the cell | extra s at the limit: median, 90th
+  152839442#1 | Köllnischer Platz | 244 | 1413 | 5 | 0.00 | none
+  152839442#1.292 | Köllnischer Platz | 35 | 1413 | 6 | 0.00 | none
+  178690943 | Müggelheimer Straße | 126 | 1396 | 2 | 0.00 | none
+  326259851 | Müggelheimer Straße | 207 | 1230 | 1 | 0.24 | 33, 33
+  852412214#1 | Müggelheimer Straße | 364 | 1218 | 4 | 0.02 | 42, 42
+  283006419#1 | Müggelheimer Straße | 430 | 1065 | 3 | 0.97 | 25, 25
+  283006419#3 | Müggelheimer Straße | 480 | 1061 | 0 | 0.96 | 25, 25
+  180797805#0 | Oberspreestraße | 531 | 1017 | 3 | 0.01 | 8, 15
+  857864204 | Oberspreestraße | 427 | 1014 | 1 | 0.01 | 8, 15
+  353720495#0 | Müggelheimer Straße | 248 | 1007 | 1 | 0.99 | 25, 25

@@ -1,0 +1,8 @@
+/home/agentu/projects/sumo-engine/.venv-sumo-1.22.0/bin/python /home/agentu/projects/sumo-engine/.venv-sumo-1.22.0/lib/python3.12/site-packages/sumo/tools/route/cutRoutes.py /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.net.xml /home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml --routes-output /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.buses.rou.xml --orig-net /home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin.net.xml --additional-input /home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml --stops-output /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.bus-stops.add.xml
+
+Valid area contains 881 edges
+Kept 35 of 5468 busStops
+Parsing routes from /home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml
+Parsed 0 vehicles, 0 persons, 344 flows and kept 8 routes
+Number of disconnected routes: 0, broken routes: 0.
+Wrote 8 flows, 8 routes, 1 vTypes

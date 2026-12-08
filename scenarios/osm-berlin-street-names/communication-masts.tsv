@@ -1,0 +1,411 @@
+osm_type	id	lon	lat	man_made	tower:type	communication:mobile_phone	telecom	operator	height	communication:gsm	communication:umts	communication:lte	communication:5g	name	ref
+node	276175411	13.4953629	52.6298975	tower	communication										
+node	282829452	13.5923703	52.4754959	mast	communication	yes									
+node	294150560	13.5608961	52.4348813	chimney		yes									
+node	295076517	13.3430775	52.5387841	antenna		yes									
+node	308003199	13.2194899	52.5060370	mast	communication			Rundfunk Berlin Brandenburg	230					UKW- und Fernsehsendemast Scholzplatz	
+node	310532908	13.4594587	52.6075402	mast	communication			DB Netz AG							
+node	332050845	13.2115990	52.5792139	mast	communication	yes									
+node	361213109	13.2646803	52.4573594	mast	communication										
+node	400880257	13.4380352	52.6362178	mast	communication	yes									
+node	429582003	13.5876281	52.4039968	tower	communication										
+node	565514284	13.2553930	52.5347121	tower	communication			Vodafone	25						
+node	814329733	13.2381497	52.4693573	mast	communication										
+node	850587843	13.5306334	52.5569769	mast	communication	yes									
+node	963994683	13.1609069	52.3896117	tower	communication	yes									
+node	1127749728	13.2698045	52.4031652	mast	communication										
+node	1142331838	13.2767285	52.4646408	mast	communication										Sendemast
+node	1233471095	13.2480287	52.6211142	mast	communication	yes									
+node	1369802322	13.1614813	52.4649082	tower	communication				20						
+node	1458486066	13.4682792	52.4341887	mast	communication			D2 Vodafone							
+node	1460445330	13.3617972	52.4491136	tower	communication			Vodafone							
+node	1737562859	13.4862071	52.3975269	tower	communication	yes		Telefónica Deutschland							
+node	1737562870	13.4831583	52.4059395	mast	communication			T-Mobil							
+node	1794568227	13.3577178	52.4957500	mast	communication			Deutsche Telekom							
+node	1906766879	13.5243233	52.4133238	mast	communication			Telekom AG							
+node	2001576508	13.3454118	52.4432838	mast	communication										
+node	2018916328	13.2455028	52.4455448	mast	communication	yes									
+node	2373552744	13.3731901	52.4974635	mast	communication			DB InfraGO							
+node	2535684706	13.2702248	52.6057136	mast	communication	yes									
+node	2687646307	13.5935744	52.3911068	mast	communication	yes									
+node	2810708635	13.2869110	52.5284204	mast	communication			DB Netz AG							
+node	2810708636	13.3298131	52.5338197	tower	communication										
+node	2856939343	13.5837624	52.4016171	mast	communication	yes									
+node	2876333101	13.1787900	52.4201040	mast	communication										
+node	2913320545	13.5739548	52.3949948			yes									
+node	2913320546	13.5667470	52.4181681	mast	communication	yes		Telefónica Deutschland							
+node	2913320547	13.5200231	52.4495110	mast	communication	yes									
+node	2925262996	13.5643142	52.4012185			yes									
+node	2925262997	13.5706112	52.4018194			yes									
+node	2925262999	13.4598084	52.4211345			yes									
+node	2928195717	13.5437876	52.4339979	tower	communication	yes									
+node	2977359557	13.5290893	52.4275203			yes									
+node	2977359558	13.5290130	52.4274762			yes									
+node	2977359559	13.5305467	52.4281267			yes									
+node	2977359560	13.5307690	52.4282318			yes									
+node	2977359561	13.5308137	52.4282614			yes									
+node	2977359562	13.5309439	52.4283248			yes									
+node	3033535927	13.1976646	52.5077895	mast	communication										
+node	3071903751	13.1119118	52.5312363	mast	communication										
+node	3149854868	13.4829572	52.6111058	mast	communication										
+node	3157523650	13.3113905	52.4290439	mast		yes									
+node	3166521537	13.4064807	52.4731654	mast	communication									TACAN TOF	
+node	3188561499	13.3986480	52.6227296	tower	communication										
+node	3189632795	13.3490287	52.4270317	mast	communication										
+node	3190235858	13.3254266	52.4400544	mast	communication	yes									
+node	3204741935	13.3314211	52.4286346	mast	communication	yes									
+node	3205736446	13.2809831	52.5633541	mast	communication	no									
+node	3205736447	13.2804762	52.5634286	antenna											
+node	3205736448	13.2805651	52.5635717	antenna											
+node	3205736449	13.2815982	52.5635732	mast	communication	no									
+node	3205736450	13.3036472	52.5653183	mast	communication	no									
+node	3205736451	13.3043680	52.5653694	mast	communication	no									
+node	3205736452	13.3050358	52.5655928	mast	communication	no									
+node	3205736453	13.3054731	52.5656366	mast	communication	yes									
+node	3205736454	13.3043223	52.5656512	mast	communication	no									
+node	3219390240	13.3782052	52.5150333	antenna											
+node	3230000941	13.4630200	52.5980300	mast	communication	yes									
+node	3274890418	13.5496890	52.4496018	tower	communication										
+node	3308507302	13.6364959	52.4165438	antenna				Telekom Deutschland							
+node	3505752010	13.1751020	52.5472201	antenna										Radioteleskop	
+node	3964552110	13.4538344	52.5304181	tower	communication	yes		DB InfraGO							
+node	4209909270	13.4821109	52.4717225	mast	communication										
+node	4394936317	13.5498664	52.4672187	tower	communication										
+node	4394936327	13.5501342	52.4697115	tower	communication			Telefónica Germany							
+node	4551230151	13.5499465	52.4843759	mast	communication	yes									
+node	4588762404	13.4173584	52.3751184	mast	communication										
+node	4608665247	13.5663485	52.4157127	mast	communication										
+node	4673101957	13.4713988	52.5069158	mast	communication	yes									
+node	4674536264	13.4720751	52.5055380	mast		yes									
+node	4674536265	13.4729693	52.5059427	mast	communication	yes									
+node	4862294434	13.3188791	52.5776377	mast	communication										
+node	4887754735	13.4982905	52.5070725	mast	communication	yes									
+node	4920073016	13.2081419	52.6219134	mast	communication			Deutsche Telekom	43			yes	yes		
+node	5412392097	13.3880192	52.5297466	mast	communication										
+node	5495454106	13.3274852	52.4290413	mast	communication			DB InfraGO							
+node	5571770656	13.3656567	52.4777301	mast	communication			DB InfraGO							
+node	5602993998	13.6126548	52.3756525	mast	communication										
+node	5618153313	13.3609548	52.4492795	mast	communication	yes		Vodafone	60						
+node	5694670025	13.4731909	52.4532347			yes		Telefónica Germany	40						
+node	5694796634	13.4757265	52.4397821	tower	communication				20						
+node	5830243323	13.1370999	52.3951447	mast	communication				16						
+node	5919186805	13.6338535	52.3747567	mast	communication										
+node	5992996134	13.1238338	52.4849153	mast	communication										
+node	5992996136	13.1049286	52.4663819	mast	communication										
+node	6129272106	13.3661436	52.5295924	mast	communication			DB InfraGO							
+node	6176835624	13.6599876	52.5261324	mast	communication	yes		Telefonica							
+node	6183524853	13.3106822	52.6151770	tower	communication	yes		Deutsche Telekom	30					Telekom	
+node	6230355368	13.3337643	52.5104189	mast	communication	yes									
+node	6235455669	13.3021900	52.5054886	mast	communication	yes		Telekom							
+node	6236111021	13.2984678	52.5096042	mast	communication	yes									
+node	6236116170	13.2989623	52.5113903	mast	communication	yes									
+node	6236212456	13.2965726	52.5132133	mast	communication	yes									
+node	6237889416	13.5078880	52.5107702	mast	communication	yes									
+node	6237889417	13.5080771	52.5107592	mast		yes									
+node	6239439961	13.4695224	52.5049270	mast	communication	yes		Deutsche Telekom							
+node	6247575779	13.4964174	52.5109812	mast	communication										
+node	6284276068	13.5269174	52.4702736	mast	communication										
+node	6334134869	13.4282067	52.5763561	mast	communication			DB InfraGO							
+node	6334134870	13.3984521	52.5487651	mast	communication			DB InfraGO AG							
+node	6361157545	13.5853431	52.3912111	mast	communication										
+node	6381250242	13.4739241	52.4813983	mast	communication										
+node	6414516069	13.6419786	52.3802314	mast	communication	yes		Vodafone							
+node	6425504227	13.5093652	52.4500653	mast	communication										
+node	6521265877	13.5622184	52.4670047	mast	communication										
+node	6620800518	13.1853380	52.4080355	mast	communication										
+node	6635947128	13.4747180	52.5154227	mast	communication			DB InfraGO							
+node	6639080262	13.3838336	52.4970785	antenna		yes									
+node	6639094590	13.3836279	52.4995432	antenna											
+node	6639094591	13.3836870	52.4998216	antenna											
+node	6642687839	13.2730580	52.5894963	antenna	communication										
+node	6642692687	13.2849975	52.5845163	antenna	communication										
+node	6653662050	13.2467242	52.5266418	mast	communication			DB Netz AG							
+node	6753929855	13.3809461	52.5367481	mast	communication			DB InfraGO							
+node	6758798687	13.3920353	52.5447473	mast	communication	yes									
+node	6760578451	13.4049617	52.5489894	mast	communication	yes									
+node	6764936948	13.3987637	52.5323504	mast	communication	yes									
+node	6769979837	13.5683497	52.4748479	mast	communication	yes		Telefónica Germany							
+node	6841105127	13.6329468	52.3867196	mast	communication	yes		Telekom Deutschland							
+node	6893097232	13.3867542	52.5303314	mast	communication										
+node	6954145195	13.1282306	52.5493538	mast	communication	yes		DB InfraGO AG							
+node	6960387600	13.4885529	52.4516223	mast	communication	yes		Deutsche Funkturm GmbH							
+node	7091720417	13.3863178	52.5206079	mast	communication			DB InfraGO							
+node	7102153054	13.6405161	52.4223970	mast	communication	yes		Deutsche Telekom AG, Vodafone, Telefónica Germany							
+node	7122870444	13.1228203	52.3871907	antenna		yes									
+node	7191582858	13.4005756	52.4845207	mast	communication			Polizei Direktion 5	45						
+node	7242837672	13.5910454	52.4381379	mast	communication	yes		Deutsche Telekom AG							
+node	7280430663	13.3751072	52.4876141	antenna		yes									
+node	7346890500	13.6616023	52.4500530	mast	communication	yes		Deutsche Telekom AG							
+node	7346890501	13.6598441	52.4155134	mast	communication	yes		Deutsche Telekom AG; Vodafon							
+node	7490278449	13.3505215	52.5057522	mast	communication	yes									
+node	7503035070	13.5516914	52.4880610	tower	communication	yes			25						
+node	7527717128	13.3985338	52.5351679	mast	communication	yes									
+node	7541211484	13.5181332	52.4234554	mast	communication	yes		Telefónica Deutschland							
+node	7552402593	13.4496386	52.5364565	antenna											
+node	7552402594	13.4497006	52.5363910	antenna											
+node	7578153698	13.1148955	52.5398435	mast	communication			DB Netz AG							
+node	7765728147	13.6173096	52.4567596	mast	communication	yes		Vodafone	30						
+node	7799289138	13.3969615	52.5007267	mast	communication	yes									
+node	7873264819	13.3450926	52.5073980	mast	communication	yes									
+node	7942389502	13.3406344	52.5429102	antenna		yes									
+node	8013398486	13.3075963	52.4997266	antenna		yes									
+node	8025308923	13.3273333	52.5042885	antenna		yes									
+node	8025308924	13.3273464	52.5037220	antenna		yes									
+node	8025308925	13.3198526	52.5020105	antenna		yes									
+node	8033276005	13.4267523	52.4610207	mast	communication	yes									
+node	8033276006	13.4274670	52.4613699	mast	communication										
+node	8036434712	13.3439550	52.5467565	antenna		yes									
+node	8036481785	13.3500610	52.5429530	antenna		yes									
+node	8036508483	13.3135736	52.5001373	antenna		yes									
+node	8036521270	13.3309892	52.5026289	antenna											
+node	8036550367	13.3452451	52.5371500	antenna		yes									
+node	8043822126	13.3036823	52.4996217	antenna		yes									
+node	8050988333	13.3326790	52.5034518	antenna		yes									
+node	8050988334	13.3333462	52.5038644	antenna		yes									
+node	8050988335	13.3332932	52.5038538	antenna		yes									
+node	8050988336	13.3324183	52.5037910	antenna		yes									
+node	8091070491	13.3302891	52.5060518	antenna		yes									
+node	8091070492	13.3321989	52.5073448	antenna		yes									
+node	8091070493	13.3320067	52.5071025	antenna											
+node	8091070494	13.3320299	52.5069268	antenna		yes									
+node	8091070495	13.3325978	52.5072260	antenna		yes									
+node	8091099568	13.3031774	52.5035424	antenna		yes									
+node	8151384380	13.3894982	52.4903103	antenna		yes									
+node	8244972406	13.3139639	52.4999919	antenna		yes									
+node	8244986326	13.3422652	52.5025121	antenna		yes									
+node	8321783462	13.2949269	52.5010982	antenna		yes									
+node	8334278471	13.2896986	52.5027970	antenna		yes									
+node	8361403535	13.3955567	52.5149763	antenna		yes									
+node	8401216314	13.3831241	52.4856100	mast	communication	yes									
+node	8401264206	13.5721721	52.5537420	antenna		yes									
+node	8434261233	13.3190493	52.5011941	antenna		yes									
+node	8482774161	13.3200377	52.5129600	antenna		yes									
+node	8513460324	13.3667457	52.4775888	antenna	communication			DB Netz AG							
+node	8513460325	13.3663461	52.4776786	antenna	communication			DB Netz AG							
+node	8586682064	13.3098024	52.5111264	antenna		yes									
+node	8607962558	13.2383760	52.6024761	mast	communication	yes									
+node	8617657170	13.3890550	52.5140067	antenna		yes									
+node	8622151995	13.3158374	52.5045203	antenna		yes									
+node	8636264634	13.1051258	52.4663073	mast	communication			Deutsche Telekom AG							
+node	8662439238	13.3930153	52.3770061	mast	communication	yes									
+node	8668613580	13.3418414	52.5024163	antenna		yes									
+node	8676272261	13.3829564	52.5712035	mast	communication	yes									
+node	8712054010	13.3786396	52.5724432	mast	communication	yes									
+node	8719412960	13.4006535	52.4945539	mast	communication	yes						yes			
+node	8728076515	13.3133617	52.5065187	antenna		yes									
+node	8728423793	13.3083607	52.5033432	antenna		yes									
+node	8766060627	13.2630400	52.4885391	mast	communication										
+node	8779504061	13.3854527	52.4798064	mast	communication	yes						yes			
+node	8808956288	13.2892111	52.4946294	antenna		yes									
+node	8809165818	13.3105373	52.5165963	antenna		yes									
+node	8809165819	13.3098587	52.5167464	antenna		yes									
+node	8844714239	13.3647528	52.5268666	antenna		yes									
+node	8866195166	13.3178707	52.5102504	antenna		yes									
+node	8892694564	13.2869849	52.5185981	antenna		yes									
+node	8907427874	13.6613261	52.4162976	mast	communication	yes		Telefónica Germany							
+node	8907427875	13.6604197	52.4175681	mast	communication	yes		Deutsche Telekom AG, Vodafone							
+node	8926227797	13.3533789	52.5505527	antenna		yes									
+node	8926270128	13.3580191	52.5359068	antenna		yes									
+node	8946896389	13.3287844	52.5327383	antenna		yes									
+node	8946896390	13.3279771	52.5333261	antenna		yes									
+node	8948583264	13.6349098	52.4745497	antenna				E-Plus	20						
+node	9020100156	13.3649822	52.5256088	antenna		yes									
+node	9040275152	13.3167259	52.5150461	antenna											
+node	9114814697	13.5748583	52.4143429	mast	communication										
+node	9144647804	13.4033433	52.5368934	mast	communication	yes									
+node	9221621665	13.3928342	52.4933084	antenna		yes						yes			
+node	9244049461	13.3935224	52.5143093	antenna		yes									
+node	9273246916	13.2910646	52.5668476	antenna											
+node	9273299617	13.2911215	52.5668609	antenna											
+node	9273299618	13.2911754	52.5668494	antenna											
+node	9273299619	13.2911958	52.5668192	antenna											
+node	9273299620	13.2911710	52.5667856	antenna											
+node	9273299621	13.2911171	52.5667749	antenna											
+node	9273299622	13.2910646	52.5667882	antenna											
+node	9273299623	13.2910413	52.5668210	antenna											
+node	9273299628	13.2892001	52.5663639	antenna											
+node	9278245895	13.4491700	52.4557806	mast	communication	yes									
+node	9300929347	13.3830193	52.5026084	antenna		yes		Deutsche Telekom AG				yes			
+node	9442820804	13.4359276	52.6073842	tower	communication										
+node	9442966938	13.3853867	52.6263380	mast	communication										
+node	9481018548	13.3533843	52.5029342	antenna		yes									
+node	9500488389	13.2010036	52.4108682	tower	communication										
+node	9507550413	13.3863741	52.4911249	mast	communication	yes						yes			
+node	9507916334	13.3476605	52.4996139	antenna		yes									
+node	9510471785	13.3382640	52.4997282	mast	communication	yes									
+node	9510471786	13.3398284	52.4999928	antenna		yes									
+node	9511992363	13.3679219	52.5271056	antenna											
+node	9542964640	13.3702334	52.5155708	mast	communication	yes						yes			
+node	9605919899	13.4286985	52.4803717	mast	communication	yes						yes			
+node	9608366296	13.3697656	52.5690447	mast		yes									
+node	9611140244	13.3909104	52.4969616	mast	communication	yes									
+node	9623879433	13.3611097	52.5692466	mast	communication	yes									
+node	9626740590	13.3226965	52.4997224	mast	communication	yes									
+node	9626765435	13.3930384	52.5502167	mast	communication	yes									
+node	9629464883	13.2744542	52.5098307	mast	communication	yes									
+node	9629483192	13.2706627	52.5096008	mast	communication	yes									
+node	9629484200	13.2705581	52.5095913	mast	communication	yes									
+node	9629490784	13.2702452	52.5096400	mast	communication	yes									
+node	9629491965	13.2706689	52.5096909	mast	communication	yes									
+node	9629502417	13.3678407	52.5438886	mast	communication	yes									
+node	9633256348	13.3553882	52.5742607	mast	communication	yes									
+node	9634138207	13.5247318	52.5549079	mast	communication			DB InfraGO							
+node	9643761558	13.2271339	52.4606352	mast	communication										
+node	9656223794	13.3622999	52.5623288	mast	communication	yes									
+node	9656223942	13.3624218	52.5623298	mast	communication	yes									
+node	9656223943	13.3780628	52.5529572	mast	communication	yes									
+node	9656229280	13.3789841	52.5552926	mast	communication	yes									
+node	9656233149	13.3777569	52.5643516	mast	communication	yes									
+node	9656233150	13.3790024	52.5553197	mast	communication	yes									
+node	9656260052	13.3623496	52.5623227	mast	communication	yes									
+node	9656264956	13.4539551	52.4827457	mast	communication	yes									
+node	9656269535	13.3802739	52.5601486	mast	communication	yes									
+node	9656270001	13.3789519	52.5553191	mast	communication	yes									
+node	9656278481	13.3772307	52.5525631	mast	communication	yes									
+node	9661628617	13.2403214	52.5258672	mast	communication										
+node	9663213643	13.3848961	52.5562377	mast	communication	yes									
+node	9675667667	13.3660918	52.5220434	mast	communication	yes									
+node	9675677772	13.3725168	52.5422789	mast	communication	yes									
+node	9678396219	13.3607974	52.5762791	mast	communication	yes									
+node	9687983678	13.6369165	52.5081251	mast	communication	yes									
+node	9699875252	13.2948260	52.5011606	mast	communication	yes									
+node	9737157960	13.3015286	52.5136227	mast	communication	yes									
+node	9741656659	13.3626064	52.5678047	mast	communication	yes									
+node	9765617946	13.6909591	52.4510632	mast	communication			DB Netz AG							
+node	9864066419	13.6433957	52.4556381	mast	communication	yes									
+node	9927419665	13.2856050	52.4954307	mast	communication	yes									
+node	9996770698	13.1434612	52.4008990	mast	communication	yes									
+node	10003860028	13.2958294	52.5111651	antenna											
+node	10047927356	13.2636063	52.6326756	mast	communication				34.6						
+node	10091745345	13.1442186	52.4016748	mast	communication	yes									
+node	10156985359	13.6285545	52.4900488	tower	communication										
+node	10287664801	13.4290441	52.5821841	mast	communication	yes									
+node	10559380894	13.1221046	52.3895415	antenna											
+node	10559429362	13.1219571	52.3895599	antenna											
+node	10674345233	13.2767710	52.6410953	mast	communication	yes			36						Standortbescheinigungs-Nr.: 018405
+node	10731113227	13.4115862	52.5929939	mast	communication				40						
+node	10731124177	13.3825145	52.5906575	mast	communication										
+node	10733337445	13.4025212	52.5903442	mast	communication										
+node	10776451910	13.3063573	52.6371950	antenna											
+node	10790511652	13.6701250	52.4171297	mast	communication	yes									
+node	10795317949	13.3649866	52.4852868	mast	communication	yes									
+node	10896803406	13.3763748	52.5042061	antenna		yes			4						
+node	10966276005	13.3862711	52.5066758	antenna		yes			4						
+node	10966276105	13.3860632	52.5070590	antenna		yes			4						
+node	10966276205	13.3796004	52.5073837	antenna		yes			4						
+node	11054025975	13.5111395	52.4935625	mast	communication	yes									
+node	11123640605	13.4133524	52.5379705	antenna		yes			4						
+node	11123649605	13.3896866	52.4829003	antenna		yes			4						
+node	11180724696	13.5708304	52.5138330	antenna	communication	yes									
+node	11285877154	13.2470427	52.6122231	mast	communication			DB InfraGO							
+node	11364409649	13.1964904	52.5417410	mast	communication	yes									
+node	11365948760	13.1986605	52.5466039	antenna		yes									
+node	11543362573	13.1286190	52.3919583	antenna	communication	yes									
+node	11544475728	13.3883657	52.4014034	mast	communication			DB InfraGO							
+node	11544475729	13.3602668	52.4489635	mast	communication			DB InfraGO AG							
+node	11582671112	13.1860776	52.4373480	mast	communication	yes									
+node	11610341204	13.3985120	52.5323975	mast	communication										
+node	11978629251	13.4754918	52.6224656	mast	communication				40			yes	yes		
+node	12040284271	13.4928745	52.5260790	mast	communication										
+node	12202544637	13.4248292	52.5466437	mast	communication	yes									
+node	12202544638	13.3418516	52.4698282	mast	communication	yes									
+node	12202544639	13.3499615	52.4721171	mast	communication	yes									
+node	12202544640	13.3430203	52.4789913	mast	communication	yes									
+node	12202586621	13.3371818	52.4727219	mast	communication	yes									
+node	12202586622	13.3418501	52.4771693	mast	communication	yes									
+node	12202586623	13.3473783	52.4717769	mast	communication	yes									
+node	12202586624	13.3473928	52.4721582	mast	communication	yes									
+node	12202601693	13.3377096	52.4765820	mast	communication	yes									
+node	12202603959	13.3578686	52.4747367	mast	communication	yes									
+node	12202614720	13.3490842	52.4718610	mast	communication	yes									
+node	12202614908	13.3412192	52.4692983	mast	communication	yes									
+node	12222665278	13.1504685	52.5436695	mast	communication	yes									
+node	12315919575	13.1950932	52.5474241	antenna		yes									
+node	12455454365	13.4299214	52.5808160	mast	communication	yes									
+node	12500742984	13.3610868	52.4800183	mast	communication	yes									
+node	12500742985	13.3673396	52.4943096	mast	communication	yes									
+node	12500742986	13.3663391	52.4931931	mast	communication	yes									
+node	12500764328	13.3303893	52.4428920	mast	communication	yes									
+node	12500764329	13.3316592	52.4426081	antenna		yes									
+node	12500852556	13.3907034	52.4971585	antenna		yes									
+node	12500852557	13.3911434	52.4970239	antenna		yes									
+node	12500945246	13.4234390	52.4749051	mast	communication	yes									
+node	12500968936	13.4229337	52.4787386	mast	communication	yes									
+node	12500985626	13.4022049	52.4640077	mast	communication	yes									
+node	12500985627	13.4011667	52.4644706	mast	communication	yes									
+node	12709989037	13.3506861	52.5167764	tower	communication										
+node	12733633402	13.3421854	52.5024685	antenna		yes			4						
+node	12787904186	13.3580604	52.5207369	tower	communication										
+node	12794468807	13.5123312	52.4903106	tower	communication	yes									
+node	12794468833	13.5131316	52.4908994	tower	communication	yes									
+node	12842657213	13.4032731	52.5266463	tower	communication	yes									
+node	12851613326	13.4699758	52.5103827	mast	communication	yes									
+node	12852028098	13.5508328	52.4682518	mast	communication										
+node	12897226870	13.2116282	52.5792251	antenna					10						
+node	12920937529	13.6409404	52.4554310	mast	communication			BWB							
+node	12944820059	13.4403559	52.5128316	mast	communication	yes									
+node	12950183110	13.4236858	52.5141907	mast	communication	yes									
+node	12967075446	13.4186542	52.4660322	mast	communication			DB InfraGO AG							
+node	12967075447	13.4525759	52.4710192	mast	communication			DB InfraGO							
+node	12989266248	13.6837089	52.4416383	mast	communication	yes		telekom							
+node	13075138609	13.3413521	52.5875715	mast	communication										
+node	13142891044	13.4827795	52.5757966	mast	communication	yes									
+node	13142891045	13.4828230	52.5761726	mast	communication	yes									
+node	13159365944	13.4373470	52.5405860	mast	communication										
+node	13243178176	13.4987115	52.5267493	tower	communication	yes									
+node	13265017693	13.3656779	52.5389681	mast	communication	yes									
+node	13308143901	13.4916395	52.5502371	mast	communication	yes									
+node	13322008028	13.4101831	52.5703759	mast	communication	yes									
+node	13385837733	13.6910180	52.4403520	mast	communication	yes									
+node	13424415915	13.2891762	52.5890213	mast	communication										
+node	13481541453	13.2038630	52.6174561	antenna		yes		Vodafone	27			yes	yes		
+node	13481544851	13.2005847	52.6128141	antenna					17			yes	yes		
+node	13782247184	13.4546282	52.5122611	mast	communication	yes									
+node	13799498067	13.3330851	52.5776360	mast	communication	yes									
+node	13914976688	13.3943353	52.5411057	mast	communication	yes									
+node	13955375715	13.1684739	52.5394078	mast	communication			DB InfraGO AG							
+node	14082237949	13.1205602	52.3891822	antenna											
+node	14082237950	13.1203792	52.3892038	antenna											
+node	14082237951	13.1212234	52.3891295	antenna											
+node	14082237952	13.1211924	52.3891328	antenna											
+node	14082237953	13.1211576	52.3891365	antenna											
+node	14082237954	13.1211235	52.3891401	antenna											
+node	14082237955	13.1210815	52.3891384	antenna											
+node	14082237956	13.1210019	52.3891295	antenna											
+node	14087362810	13.3984119	52.4162275	mast	communication			Deutsche Telekom							
+node	14175197477	13.4280597	52.5734108	mast	communication										
+node	14190262248	13.3687808	52.4707671	mast	communication										
+node	14211594813	13.5445015	52.4314834	mast	communication										
+node	14245499747	13.1971571	52.5244080	antenna								yes	yes		
+node	14245923540	13.3682157	52.4244875	antenna					20			yes	yes		
+node	14246312128	13.3389480	52.4846203	antenna		yes			38			yes	yes		
+node	14246326686	13.3388916	52.4844864	antenna								yes	yes		
+node	14246952983	13.3474309	52.4790198	antenna								yes	yes		
+node	14246956177	13.5349448	52.4778036	antenna					20			yes	yes		
+node	14247819057	13.4462260	52.4705370	antenna								yes	yes		
+node	14248011182	13.3001449	52.6219915	antenna					30			yes	yes		
+node	14248278681	13.4205804	52.5331556	antenna					5			yes	yes		
+node	14248281951	13.4195584	52.5327563	antenna		yes						yes	yes		
+node	14248911150	13.4154397	52.3882353	antenna								yes	yes		
+node	14248936158	13.5899387	52.4434724	antenna					38			yes	yes		
+node	14248981393	13.3554887	52.5914159	antenna					30			yes	yes		
+node	14248981395	13.3533269	52.5903471	antenna		yes			27			yes	yes		
+node	14252199651	13.2439706	52.6185790	antenna					26			yes	yes		
+node	14362939553	13.3465968	52.4968412	antenna					38			yes	yes		
+node	14377414329	13.2932913	52.5546612	mast	communication									LoRaWAN-Gateway	
+node	14449201569	13.4474660	52.5040904	mast	communication	yes									
+node	14449201570	13.4474410	52.5045334	mast	communication	yes									
+way	36055031	13.1276605	52.4174707	communications_tower	communication				132					Fernmeldeturm Schäferberg	
+way	119731062	13.2405330	52.4980013	tower	communication										
+way	122572396	13.1391258	52.4711051	tower	communication										
+way	122572400	13.1396449	52.4713962	tower	communication										
+way	127184790	13.6391717	52.4160381	mast	communication			Vodafone	64						
+way	158230486	13.5444701	52.4314815	tower	communication				30						
+way	191551269	13.3949115	52.5718374	chimney		yes									
+way	285103647	13.1049455	52.4062210	tower	communication										
+way	294834819	13.1271333	52.4179461	tower	communication									Stahlgittermast Schäferberg	
+way	304339260	13.3781848	52.5150734	antenna					26						
+way	355340594	13.6106752	52.4532528	mast	communication	yes									
+way	556435241	13.4094228	52.5208247	communications_tower	communication			Deutsche Funkturm GmbH	368					Berliner Fernsehturm	
+way	944281336	13.2959884	52.6530363	tower	communication				117						
+way	1302077762	13.4774208	52.4790501	chimney		yes			29						

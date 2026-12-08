@@ -1,0 +1,174 @@
+Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Every 'estimated' position below is made from phone measurements and is not a surveyed position; in the test against the Luxembourg
+cadastre such estimates lay a median of about 500 m from the nearest true site of their operator (estimated-sites check).
+cell: best-congested-cell-third-disc, centre 52.44087 N 13.58039 E, radius 700 m, peak 43200 to 46800 s
+
+=== 1. Known sites within 2100 m of the centre (64), nearest first
+  site | position | askers of the peak that start within 115 m, 200 m, 300 m | how it is known
+  Vodafone, estimated, copy of 2021, 178 m west of the centre | 52.44139 N 13.57792 E | 9, 82, 111 | from 3 LTE cells and 81 measurements; nearest other estimated site of that operator in this copy 607 m
+  Vodafone, estimated, copy of 2024, 235 m north-east of the centre | 52.44280 N 13.58180 E | 10, 55, 112 | from 1 LTE cells and 103 measurements; nearest other estimated site of that operator in this copy 534 m
+  Telefonica, estimated, copy of 2024, 275 m south-west of the centre | 52.43963 N 13.57689 E | 44, 55, 82 | from 6 LTE cells and 223 measurements; nearest other estimated site of that operator in this copy 598 m
+  Telefonica, estimated, copy of 2024, 324 m north-east of the centre | 52.44264 N 13.58417 E | 7, 37, 134 | from 5 LTE cells and 69 measurements; nearest other estimated site of that operator in this copy 518 m
+  Telefonica, estimated, copy of 2021, 365 m north of the centre | 52.44408 N 13.57930 E | 22, 76, 112 | from 1 LTE cells and 11 measurements; nearest other estimated site of that operator in this copy 446 m
+  Telefonica, estimated, copy of 2024, 541 m north of the centre | 52.44554 N 13.57821 E | 18, 56, 100 | from 4 LTE cells and 33 measurements; nearest other estimated site of that operator in this copy 518 m
+  Telefonica, estimated, copy of 2021, 593 m north-east of the centre | 52.44514 N 13.58562 E | 18, 33, 49 | from 1 LTE cells and 3 measurements; nearest other estimated site of that operator in this copy 446 m
+  Vodafone, estimated, copy of 2024, 607 m south of the centre | 52.43580 N 13.58370 E | 22, 32, 39 | from 1 LTE cells and 112 measurements; nearest other estimated site of that operator in this copy 789 m
+  Vodafone, estimated, copy of 2021, 703 m north of the centre | 52.44718 N 13.58054 E | 5, 20, 21 | from 5 LTE cells and 379 measurements; nearest other estimated site of that operator in this copy 668 m
+  mast mapped in OpenStreetMap (node/14248936158), 711 m north-east of the centre | 52.44347 N 13.58994 E | 0, 0, 18 | tagged for mobile phone use, height tag 38
+  Vodafone, estimated, copy of 2024, 743 m north-west of the centre | 52.44432 N 13.57105 E | 3, 3, 3 | from 9 LTE cells and 464 measurements; nearest other estimated site of that operator in this copy 750 m
+  Vodafone, estimated, copy of 2024, 745 m north of the centre | 52.44756 N 13.58081 E | 0, 17, 21 | from 8 LTE cells and 482 measurements; nearest other estimated site of that operator in this copy 534 m
+  Vodafone, estimated, copy of 2024, 752 m north-east of the centre | 52.44560 N 13.58831 E | 0, 7, 36 | from 6 LTE cells and 754 measurements; nearest other estimated site of that operator in this copy 541 m
+  Vodafone, estimated, copy of 2021, 781 m north-west of the centre | 52.44447 N 13.57054 E | 0, 3, 3 | from 6 LTE cells and 276 measurements; nearest other estimated site of that operator in this copy 607 m
+  Telefonica, estimated, copy of 2021, 785 m north-west of the centre | 52.44568 N 13.57195 E | 0, 3, 25 | from 3 LTE cells and 20 measurements; nearest other estimated site of that operator in this copy 530 m
+  mast mapped in OpenStreetMap (node/7242837672), 785 m south-east of the centre | 52.43814 N 13.59105 E | 0, 10, 13 | tagged for mobile phone use, operator Deutsche Telekom AG
+  Vodafone, estimated, copy of 2021, 907 m north-east of the centre | 52.44620 N 13.59049 E | 0, 0, 0 | from 9 LTE cells and 2103 measurements; nearest other estimated site of that operator in this copy 566 m
+  Telefonica, estimated, copy of 2024, 931 m east of the centre | 52.44231 N 13.59388 E | 0, 0, 0 | from 2 LTE cells and 34 measurements; nearest other estimated site of that operator in this copy 514 m
+  Vodafone, estimated, copy of 2021, 1093 m east of the centre | 52.44251 N 13.59624 E | 0, 0, 0 | from 9 LTE cells and 1106 measurements; nearest other estimated site of that operator in this copy 566 m
+  Vodafone, estimated, copy of 2021, 1198 m west of the centre | 52.43834 N 13.56326 E | 0, 0, 0 | from 8 LTE cells and 127 measurements; nearest other estimated site of that operator in this copy 842 m
+  Telefonica, estimated, copy of 2024, 1206 m north-east of the centre | 52.44687 N 13.59517 E | 0, 0, 0 | from 10 LTE cells and 188 measurements; nearest other estimated site of that operator in this copy 514 m
+  Vodafone, estimated, copy of 2021, 1245 m south of the centre | 52.42970 N 13.58144 E | 0, 0, 0 | from 8 LTE cells and 243 measurements; nearest other estimated site of that operator in this copy 1323 m
+  Vodafone, estimated, copy of 2024, 1298 m east of the centre | 52.44313 N 13.59913 E | 0, 0, 0 | from 3 LTE cells and 507 measurements; nearest other estimated site of that operator in this copy 785 m
+  Telefonica, estimated, copy of 2024, 1331 m west of the centre | 52.43986 N 13.56089 E | 0, 0, 0 | from 6 LTE cells and 77 measurements; nearest other estimated site of that operator in this copy 489 m
+  Telekom, estimated, copy of 2021, 1343 m west of the centre | 52.44014 N 13.56067 E | 0, 0, 0 | from 1 LTE cells and 154 measurements; nearest other estimated site of that operator in this copy 576 m
+  Telekom, estimated, copy of 2024, 1356 m west of the centre | 52.43880 N 13.56074 E | 0, 0, 0 | from 2 LTE cells and 85 measurements; nearest other estimated site of that operator in this copy 249 m
+  Telefonica, estimated, copy of 2021, 1357 m west of the centre | 52.44105 N 13.56043 E | 0, 0, 0 | from 2 LTE cells and 22 measurements; nearest other estimated site of that operator in this copy 277 m
+  Telekom, estimated, copy of 2024, 1380 m west of the centre | 52.44100 N 13.56010 E | 0, 0, 0 | from 1 LTE cells and 111 measurements; nearest other estimated site of that operator in this copy 249 m
+  Vodafone, estimated, copy of 2024, 1391 m west of the centre | 52.43596 N 13.56157 E | 0, 0, 0 | from 8 LTE cells and 533 measurements; nearest other estimated site of that operator in this copy 1123 m
+  Telefonica, estimated, copy of 2021, 1407 m east of the centre | 52.43689 N 13.60005 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 1343 m
+  Vodafone, estimated, copy of 2021, 1468 m north of the centre | 52.45372 N 13.57553 E | 0, 0, 0 | from 3 LTE cells and 304 measurements; nearest other estimated site of that operator in this copy 724 m
+  Telefonica, estimated, copy of 2021, 1469 m north-west of the centre | 52.44842 N 13.56266 E | 0, 0, 0 | from 5 LTE cells and 35 measurements; nearest other estimated site of that operator in this copy 410 m
+  mast mapped in OpenStreetMap (node/294150560), 1483 m south-west of the centre | 52.43488 N 13.56090 E | 0, 0, 0 | tagged for mobile phone use
+  Telekom, estimated, copy of 2021, 1499 m north-west of the centre | 52.44612 N 13.56009 E | 0, 0, 0 | from 1 LTE cells and 68 measurements; nearest other estimated site of that operator in this copy 396 m
+  Telefonica, estimated, copy of 2021, 1509 m north of the centre | 52.45442 N 13.58113 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 317 m
+  Telekom, estimated, copy of 2024, 1516 m north-west of the centre | 52.44613 N 13.55983 E | 0, 0, 0 | from 2 LTE cells and 81 measurements; nearest other estimated site of that operator in this copy 273 m
+  Vodafone, estimated, copy of 2024, 1527 m north of the centre | 52.45443 N 13.57698 E | 0, 0, 0 | from 6 LTE cells and 89 measurements; nearest other estimated site of that operator in this copy 730 m
+  Telefonica, estimated, copy of 2024, 1533 m south-west of the centre | 52.43511 N 13.55991 E | 0, 0, 0 | from 9 LTE cells and 993 measurements; nearest other estimated site of that operator in this copy 533 m
+  Telefonica, estimated, copy of 2024, 1539 m north-west of the centre | 52.44594 N 13.55933 E | 0, 0, 0 | from 3 LTE cells and 323 measurements; nearest other estimated site of that operator in this copy 633 m
+  Telefonica, estimated, copy of 2024, 1543 m north of the centre | 52.45458 N 13.57700 E | 0, 0, 0 | from 6 LTE cells and 104 measurements; nearest other estimated site of that operator in this copy 641 m
+  Vodafone, estimated, copy of 2021, 1544 m north-west of the centre | 52.45140 N 13.56559 E | 0, 0, 0 | from 7 LTE cells and 119 measurements; nearest other estimated site of that operator in this copy 501 m
+  Vodafone, estimated, copy of 2021, 1582 m north-east of the centre | 52.45353 N 13.59098 E | 0, 0, 0 | from 5 LTE cells and 283 measurements; nearest other estimated site of that operator in this copy 817 m
+  Telefonica, estimated, copy of 2021, 1632 m west of the centre | 52.44072 N 13.55639 E | 0, 0, 0 | from 3 LTE cells and 35 measurements; nearest other estimated site of that operator in this copy 277 m
+  Telefonica, estimated, copy of 2021, 1634 m west of the centre | 52.43665 N 13.55736 E | 0, 0, 0 | from 9 LTE cells and 90 measurements; nearest other estimated site of that operator in this copy 457 m
+  Telefonica, estimated, copy of 2021, 1651 m north of the centre | 52.45555 N 13.57685 E | 0, 0, 0 | from 2 LTE cells and 8 measurements; nearest other estimated site of that operator in this copy 317 m
+  Vodafone, estimated, copy of 2021, 1666 m north-west of the centre | 52.44879 N 13.55958 E | 0, 0, 0 | from 1 LTE cells and 5 measurements; nearest other estimated site of that operator in this copy 201 m
+  Telekom, estimated, copy of 2024, 1720 m north-west of the centre | 52.44840 N 13.55830 E | 0, 0, 0 | from 1 LTE cells and 45 measurements; nearest other estimated site of that operator in this copy 134 m
+  Vodafone, estimated, copy of 2024, 1743 m north-west of the centre | 52.45394 N 13.56628 E | 0, 0, 0 | from 6 LTE cells and 196 measurements; nearest other estimated site of that operator in this copy 553 m
+  Telekom, estimated, copy of 2021, 1746 m west of the centre | 52.44413 N 13.55527 E | 0, 0, 0 | from 1 LTE cells and 22 measurements; nearest other estimated site of that operator in this copy 396 m
+  Telekom, estimated, copy of 2021, 1756 m west of the centre | 52.43487 N 13.55651 E | 0, 0, 0 | from 2 LTE cells and 7 measurements; nearest other estimated site of that operator in this copy 651 m
+  Vodafone, estimated, copy of 2024, 1773 m north-east of the centre | 52.45376 N 13.59572 E | 0, 0, 0 | from 8 LTE cells and 439 measurements; nearest other estimated site of that operator in this copy 1039 m
+  Telekom, estimated, copy of 2024, 1803 m north-west of the centre | 52.44790 N 13.55650 E | 0, 0, 0 | from 1 LTE cells and 18 measurements; nearest other estimated site of that operator in this copy 134 m
+  Telefonica, estimated, copy of 2024, 1820 m west of the centre | 52.43950 N 13.55371 E | 0, 0, 0 | from 5 LTE cells and 47 measurements; nearest other estimated site of that operator in this copy 489 m
+  Telekom, estimated, copy of 2024, 1833 m north-east of the centre | 52.45390 N 13.59690 E | 0, 0, 0 | from 1 LTE cells and 6 measurements; nearest other estimated site of that operator in this copy 517 m
+  Telekom, estimated, copy of 2021, 1839 m north-west of the centre | 52.45571 N 13.56850 E | 0, 0, 0 | from 2 LTE cells and 226 measurements; nearest other estimated site of that operator in this copy 646 m
+  Telefonica, estimated, copy of 2024, 1841 m north-east of the centre | 52.45522 N 13.59387 E | 0, 0, 0 | from 3 LTE cells and 170 measurements; nearest other estimated site of that operator in this copy 933 m
+  Vodafone, estimated, copy of 2021, 1850 m north-west of the centre | 52.45030 N 13.55798 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 201 m
+  Telefonica, estimated, copy of 2021, 1873 m north-west of the centre | 52.45107 N 13.55846 E | 0, 0, 0 | from 4 LTE cells and 46 measurements; nearest other estimated site of that operator in this copy 410 m
+  Telefonica, estimated, copy of 2021, 1888 m north-west of the centre | 52.45485 N 13.56467 E | 0, 0, 0 | from 5 LTE cells and 26 measurements; nearest other estimated site of that operator in this copy 596 m
+  Telefonica, estimated, copy of 2024, 1939 m north-west of the centre | 52.45155 N 13.55785 E | 0, 0, 0 | from 4 LTE cells and 466 measurements; nearest other estimated site of that operator in this copy 442 m
+  Telefonica, estimated, copy of 2024, 1997 m north-west of the centre | 52.45473 N 13.56174 E | 0, 0, 0 | from 5 LTE cells and 367 measurements; nearest other estimated site of that operator in this copy 442 m
+  Telefonica, estimated, copy of 2021, 2017 m north of the centre | 52.45892 N 13.57775 E | 0, 0, 0 | from 4 LTE cells and 18 measurements; nearest other estimated site of that operator in this copy 380 m
+  Telekom, estimated, copy of 2024, 2032 m north of the centre | 52.45888 N 13.58538 E | 0, 0, 0 | from 2 LTE cells and 121 measurements; nearest other estimated site of that operator in this copy 959 m
+  Vodafone, estimated, copy of 2021, 2064 m north-west of the centre | 52.45727 N 13.56620 E | 0, 0, 0 | from 5 LTE cells and 127 measurements; nearest other estimated site of that operator in this copy 655 m
+  estimated sites of one operator in the two copies, nearest pairs (is it the same site seen twice?):
+    Vodafone, estimated, copy of 2024, 235 m north-east of the centre -> nearest in the copy of 2021: 307 m away (178 m from the centre)
+    Telefonica, estimated, copy of 2024, 275 m south-west of the centre -> nearest in the copy of 2021: 522 m away (365 m from the centre)
+    Telefonica, estimated, copy of 2024, 324 m north-east of the centre -> nearest in the copy of 2021: 294 m away (593 m from the centre)
+    Telefonica, estimated, copy of 2024, 541 m north of the centre -> nearest in the copy of 2021: 179 m away (365 m from the centre)
+    Vodafone, estimated, copy of 2024, 607 m south of the centre -> nearest in the copy of 2021: 696 m away (1245 m from the centre)
+    Vodafone, estimated, copy of 2024, 743 m north-west of the centre -> nearest in the copy of 2021: 38 m away (781 m from the centre)
+    Vodafone, estimated, copy of 2024, 745 m north of the centre -> nearest in the copy of 2021: 45 m away (703 m from the centre)
+    Vodafone, estimated, copy of 2024, 752 m north-east of the centre -> nearest in the copy of 2021: 163 m away (907 m from the centre)
+    Telefonica, estimated, copy of 2024, 931 m east of the centre -> nearest in the copy of 2021: 644 m away (593 m from the centre)
+    Telefonica, estimated, copy of 2024, 1206 m north-east of the centre -> nearest in the copy of 2021: 677 m away (593 m from the centre)
+    Vodafone, estimated, copy of 2024, 1298 m east of the centre -> nearest in the copy of 2021: 208 m away (1093 m from the centre)
+    Telefonica, estimated, copy of 2024, 1331 m west of the centre -> nearest in the copy of 2021: 136 m away (1357 m from the centre)
+    Telekom, estimated, copy of 2024, 1356 m west of the centre -> nearest in the copy of 2021: 150 m away (1343 m from the centre)
+    Telekom, estimated, copy of 2024, 1380 m west of the centre -> nearest in the copy of 2021: 103 m away (1343 m from the centre)
+    Vodafone, estimated, copy of 2024, 1391 m west of the centre -> nearest in the copy of 2021: 288 m away (1198 m from the centre)
+    Telekom, estimated, copy of 2024, 1516 m north-west of the centre -> nearest in the copy of 2021: 18 m away (1499 m from the centre)
+    Vodafone, estimated, copy of 2024, 1527 m north of the centre -> nearest in the copy of 2021: 127 m away (1468 m from the centre)
+    Telefonica, estimated, copy of 2024, 1533 m south-west of the centre -> nearest in the copy of 2021: 244 m away (1634 m from the centre)
+    Telefonica, estimated, copy of 2024, 1539 m north-west of the centre -> nearest in the copy of 2021: 356 m away (1469 m from the centre)
+    Telefonica, estimated, copy of 2024, 1543 m north of the centre -> nearest in the copy of 2021: 108 m away (1651 m from the centre)
+    Telekom, estimated, copy of 2024, 1720 m north-west of the centre -> nearest in the copy of 2021: 281 m away (1499 m from the centre)
+    Vodafone, estimated, copy of 2024, 1743 m north-west of the centre -> nearest in the copy of 2021: 287 m away (1544 m from the centre)
+    Vodafone, estimated, copy of 2024, 1773 m north-east of the centre -> nearest in the copy of 2021: 323 m away (1582 m from the centre)
+    Telekom, estimated, copy of 2024, 1803 m north-west of the centre -> nearest in the copy of 2021: 314 m away (1499 m from the centre)
+    Telefonica, estimated, copy of 2024, 1820 m west of the centre -> nearest in the copy of 2021: 227 m away (1632 m from the centre)
+    Telekom, estimated, copy of 2024, 1833 m north-east of the centre -> nearest in the copy of 2021: 1941 m away (1839 m from the centre)
+    Telefonica, estimated, copy of 2024, 1841 m north-east of the centre -> nearest in the copy of 2021: 870 m away (1509 m from the centre)
+    Telefonica, estimated, copy of 2024, 1939 m north-west of the centre -> nearest in the copy of 2021: 68 m away (1873 m from the centre)
+    Telefonica, estimated, copy of 2024, 1997 m north-west of the centre -> nearest in the copy of 2021: 200 m away (1888 m from the centre)
+    Telekom, estimated, copy of 2024, 2032 m north of the centre -> nearest in the copy of 2021: 1200 m away (1839 m from the centre)
+  the table does not mark small cells and has no band column; the mapped masts carry no band, sector or power tags
+
+=== 2. Where the 381 askers of the peak start
+  distance of the origin from the cell centre: up to 175 m 29, up to 350 m 179, up to 525 m 244, up to 700 m 381
+  by the road of the first road piece: Müggelheimer Straße 58; Gartenstraße 42; Charlottenstraße 23; Mayschweg 21; Karlstraße 18; Grüne Trift 16; Wendenschloßstraße 16; Landjägerstraße 15; Allendeweg 15; Luisenstraße 14; Neptunweg 14; Alt-Köpenick 13
+  by direction from the centre: north 71; north-east 55; east 60; south-east 36; south 32; south-west 9; west 50; north-west 68
+
+=== 3. Each known site inside the cell as a possible MBS position: a 700 m cell drawn around the site
+  (for comparison, around the search centre: 404 car trips start in the peak, 381 of them askers; 15.8 km of car road)
+  site | distance from the askers of the present cell to the site: median, 90th percentile, farthest | car trips of the peak starting within 700 m of the site | askers of the present cell within 700 m of the site | car road of the present cell within 700 m of the site | nearest disc of the search grid: offset, seconds lost to the edge at 12:00, trips starting inside that leave, edge roads in effect, teleports inside or near, place in the search
+  Vodafone, estimated, copy of 2021, 178 m west of the centre | 467, 722, 855 m | 425 | 334 of 381 | 0.79 | 178 m, 83.7 s, 381, 4.4, 0, 3 of 2646 ranked discs, by its worst hour 12:00 with 83.7 s
+  Vodafone, estimated, copy of 2024, 235 m north-east of the centre | 389, 668, 812 m | 511 | 357 of 381 | 0.93 | 169 m, 71.7 s, 428, 5.5, 0, 15 of 2646 ranked discs, by its worst hour 13:00 with 73.8 s
+  Telefonica, estimated, copy of 2024, 275 m south-west of the centre | 592, 804, 887 m | 786 | 264 of 381 | 0.72 | 173 m, 74.6 s, 348, 6.9, 0, 12 of 2646 ranked discs, by its worst hour 12:00 with 74.6 s
+  Telefonica, estimated, copy of 2024, 324 m north-east of the centre | 474, 690, 819 m | 552 | 343 of 381 | 0.94 | 181 m, 68.9 s, 519, 6.3, 0, 8 of 2646 ranked discs, by its worst hour 20:00 with 77.9 s
+  Telefonica, estimated, copy of 2021, 365 m north of the centre | 462, 877, 1015 m | 465 | 308 of 381 | 0.72 | 68 m, 71.7 s, 428, 5.5, 0, 15 of 2646 ranked discs, by its worst hour 13:00 with 73.8 s
+  Telefonica, estimated, copy of 2024, 541 m north of the centre | 585, 1053, 1194 m | 486 | 279 of 381 | 0.59 | 222 m, 71.7 s, 428, 5.5, 0, 15 of 2646 ranked discs, by its worst hour 13:00 with 73.8 s
+  Telefonica, estimated, copy of 2021, 593 m north-east of the centre | 588, 845, 1042 m | 531 | 248 of 381 | 0.65 | 119 m, 68.9 s, 519, 6.3, 0, 8 of 2646 ranked discs, by its worst hour 20:00 with 77.9 s
+  Vodafone, estimated, copy of 2024, 607 m south of the centre | 698, 1173, 1301 m | 321 | 199 of 381 | 0.61 | 190 m, 39.6 s, 240, 4.4, 0, not ranked in any hour (a floor of the rule is not met)
+  the search centre itself: 83.7 s lost to the edge at 12:00, 381 trips, 4.4 edge roads in effect, place 3 of 2646
+  (overlapping discs are counted in the places; the trip counts of the first column miss no trip, since the cut keeps the roads up to 800 m beyond the cell)
+
+=== 4. Spots where most askers start within one SBS footprint (found from the origins; not known sites)
+  footprint radius 115 m (assumed; configs, [radio] sbs_radius_m): spot | askers inside | roads they start on | longest road piece they start on (m) | distance from the cell centre | distance from each possible MBS position | nearest known site
+    52.44029 N 13.57791 E | 55 | Gartenstraße 38, Luisenstraße 9, Karlstraße 8 | 398 | 181 m west | 123 m (Vodafone, 2021); 385 m (Vodafone, 2024); 101 m (Telefonica, 2024); 500 m (Telefonica, 2024); 432 m (Telefonica, 2021); 585 m (Telefonica, 2024); 752 m (Telefonica, 2021); 636 m (Vodafone, 2024) | 101 m to: Telefonica, estimated, copy of 2024, 275 m south-west of the centre
+    52.44343 N 13.58043 E | 38 | Müggelheimer Straße 16, Landjägerstraße 15, Karlstraße 7 | 259 | 285 m north | 283 m (Vodafone, 2021); 116 m (Vodafone, 2024); 487 m (Telefonica, 2024); 269 m (Telefonica, 2024); 106 m (Telefonica, 2021); 280 m (Telefonica, 2024); 401 m (Telefonica, 2021); 877 m (Vodafone, 2024) | 106 m to: Telefonica, estimated, copy of 2021, 365 m north of the centre
+    52.43644 N 13.58431 E | 30 | Mayschweg 19, Finkeldeweg 6, Kürißweg 5 | 111 | 560 m south-east | 702 m (Vodafone, 2021); 728 m (Vodafone, 2024); 616 m (Telefonica, 2024); 690 m (Telefonica, 2024); 916 m (Telefonica, 2021); 1095 m (Telefonica, 2024); 972 m (Telefonica, 2021); 82 m (Vodafone, 2024) | 82 m to: Vodafone, estimated, copy of 2024, 607 m south of the centre
+    52.44478 N 13.58518 E | 30 | Neptunweg 14, (no name: 283006427#1) 10, Wendenschloßstraße 6 | 184 | 543 m north-east | 621 m (Vodafone, 2021); 318 m (Vodafone, 2024); 804 m (Telefonica, 2024); 247 m (Telefonica, 2024); 407 m (Telefonica, 2021); 482 m (Telefonica, 2024); 50 m (Telefonica, 2021); 1004 m (Vodafone, 2024) | 50 m to: Telefonica, estimated, copy of 2021, 593 m north-east of the centre
+    (an origin is the point at half length of the first road piece, so on a long piece the askers are in fact spread along it)
+    askers inside none of these spots: 153 of 381 (counted beyond twice the radius of every spot)
+  footprint radius 200 m (a second value, to show how much the count depends on the assumed radius): spot | askers inside | roads they start on | longest road piece they start on (m) | distance from the cell centre | distance from each possible MBS position | nearest known site
+    52.44130 N 13.57795 E | 78 | Gartenstraße 42, Luisenstraße 14, Wendenschloßstraße 10 | 398 | 173 m west | 11 m (Vodafone, 2021); 310 m (Vodafone, 2024); 200 m (Telefonica, 2024); 449 m (Telefonica, 2024); 323 m (Telefonica, 2021); 472 m (Telefonica, 2024); 674 m (Telefonica, 2021); 726 m (Vodafone, 2024) | 11 m to: Vodafone, estimated, copy of 2021, 178 m west of the centre
+    52.44063 N 13.58528 E | 51 | Müggelheimer Straße 15, Müggelheimer Damm 9, Pohlestraße 9 | 251 | 333 m east | 507 m (Vodafone, 2021); 338 m (Vodafone, 2024); 581 m (Telefonica, 2024); 236 m (Telefonica, 2024); 559 m (Telefonica, 2021); 728 m (Telefonica, 2024); 502 m (Telefonica, 2021); 548 m (Vodafone, 2024) | 236 m to: Telefonica, estimated, copy of 2024, 324 m north-east of the centre
+    52.44549 N 13.57689 E | 45 | Alt-Köpenick 13, Spindlergasse 8, Böttcherstraße 6 | 102 | 567 m north-west | 461 m (Vodafone, 2021); 449 m (Vodafone, 2024); 653 m (Telefonica, 2024); 588 m (Telefonica, 2024); 227 m (Telefonica, 2021); 90 m (Telefonica, 2024); 595 m (Telefonica, 2021); 1174 m (Vodafone, 2024) | 90 m to: Telefonica, estimated, copy of 2024, 541 m north of the centre
+    52.43712 N 13.58421 E | 29 | Mayschweg 21, Kürißweg 5, Finkeldeweg 3 | 111 | 491 m south-east | 640 m (Vodafone, 2021); 653 m (Vodafone, 2024); 570 m (Telefonica, 2024); 615 m (Telefonica, 2024); 844 m (Telefonica, 2021); 1022 m (Telefonica, 2024); 898 m (Telefonica, 2021); 151 m (Vodafone, 2024) | 151 m to: Vodafone, estimated, copy of 2024, 607 m south of the centre
+    (an origin is the point at half length of the first road piece, so on a long piece the askers are in fact spread along it)
+    askers inside none of these spots: 21 of 381 (counted beyond twice the radius of every spot)
+
+=== 5. For each possible MBS position: the known sites nearest to the paper's SBS distances of 300 m and 700 m
+  MBS at: Vodafone, estimated, copy of 2021, 178 m west of the centre
+    nearest to 300 m: Telefonica, estimated, copy of 2021, 365 m north of the centre -> 313 m from this MBS (+13 m against the paper), askers within 115 m: 22
+    nearest to 700 m: Telefonica, estimated, copy of 2021, 593 m north-east of the centre -> 669 m from this MBS (-31 m against the paper), askers within 115 m: 18
+    other estimated sites of Vodafone in the same copy within 2100 m of the centre, distance from this MBS: 607 m, 668 m, 1008 m, 1053 m, 1251 m, 1323 m, 1381 m, 1393 m, 1493 m, 1616 m, 1679 m, 1938 m
+  MBS at: Vodafone, estimated, copy of 2024, 235 m north-east of the centre
+    nearest to 300 m: Telefonica, estimated, copy of 2021, 593 m north-east of the centre -> 368 m from this MBS (+68 m against the paper), askers within 115 m: 18
+    nearest to 700 m: Telefonica, estimated, copy of 2021, 785 m north-west of the centre -> 742 m from this MBS (+42 m against the paper), askers within 115 m: 0
+    other estimated sites of Vodafone in the same copy within 2100 m of the centre, distance from this MBS: 534 m, 541 m, 750 m, 789 m, 1178 m, 1335 m, 1543 m, 1572 m, 1628 m
+  MBS at: Telefonica, estimated, copy of 2024, 275 m south-west of the centre
+    nearest to 300 m: Vodafone, estimated, copy of 2021, 178 m west of the centre -> 209 m from this MBS (-91 m against the paper), askers within 115 m: 9
+    nearest to 700 m: Vodafone, estimated, copy of 2021, 781 m north-west of the centre -> 691 m from this MBS (-9 m against the paper), askers within 115 m: 0
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 598 m, 665 m, 1088 m, 1193 m, 1259 m, 1385 m, 1481 m, 1576 m, 1664 m, 1854 m, 1971 m, 2084 m
+  MBS at: Telefonica, estimated, copy of 2024, 324 m north-east of the centre
+    nearest to 300 m: mast mapped in OpenStreetMap (node/14248936158), 711 m north-east of the centre -> 403 m from this MBS (+103 m against the paper), askers within 115 m: 0
+    nearest to 700 m: mast mapped in OpenStreetMap (node/7242837672), 785 m south-east of the centre -> 685 m from this MBS (-15 m against the paper), askers within 115 m: 0
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 518 m, 598 m, 661 m, 883 m, 1415 m, 1546 m, 1613 m, 1728 m, 1850 m, 2033 m, 2045 m, 2100 m
+  MBS at: Telefonica, estimated, copy of 2021, 365 m north of the centre
+    nearest to 300 m: Vodafone, estimated, copy of 2021, 178 m west of the centre -> 313 m from this MBS (+13 m against the paper), askers within 115 m: 9
+    nearest to 700 m: mast mapped in OpenStreetMap (node/14248936158), 711 m north-east of the centre -> 726 m from this MBS (+26 m against the paper), askers within 115 m: 0
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 446 m, 530 m, 1157 m, 1230 m, 1287 m, 1326 m, 1557 m, 1602 m, 1616 m, 1621 m, 1655 m, 1705 m
+  MBS at: Telefonica, estimated, copy of 2024, 541 m north of the centre
+    nearest to 300 m: Vodafone, estimated, copy of 2024, 745 m north of the centre -> 285 m from this MBS (-15 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Vodafone, estimated, copy of 2024, 752 m north-east of the centre -> 687 m from this MBS (-13 m against the paper), askers within 115 m: 0
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 518 m, 665 m, 1009 m, 1125 m, 1162 m, 1284 m, 1336 m, 1514 m, 1516 m, 1537 m, 1702 m, 1796 m
+  MBS at: Telefonica, estimated, copy of 2021, 593 m north-east of the centre
+    nearest to 300 m: mast mapped in OpenStreetMap (node/14248936158), 711 m north-east of the centre -> 347 m from this MBS (+47 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Vodafone, estimated, copy of 2021, 178 m west of the centre -> 669 m from this MBS (-31 m against the paper), askers within 115 m: 9
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 446 m, 931 m, 1077 m, 1303 m, 1343 m, 1603 m, 1624 m, 1772 m, 1788 m, 1961 m, 2047 m, 2141 m
+  MBS at: Vodafone, estimated, copy of 2024, 607 m south of the centre
+    nearest to 300 m: mast mapped in OpenStreetMap (node/7242837672), 785 m south-east of the centre -> 563 m from this MBS (+263 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Telefonica, estimated, copy of 2024, 324 m north-east of the centre -> 762 m from this MBS (+62 m against the paper), askers within 115 m: 7
+    other estimated sites of Vodafone in the same copy within 2100 m of the centre, distance from this MBS: 789 m, 1134 m, 1280 m, 1323 m, 1329 m, 1505 m, 2123 m, 2159 m, 2340 m
+  (an estimated site of the MBS's own operator in the other copy is left out: it may be the same real site seen twice)
+  every such SBS candidate is another operator's or a neighbouring macro site, not a small cell: no open source read in this trial lists small cells for Berlin

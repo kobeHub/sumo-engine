@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Edge measures per 900 s for every edge that carried a vehicle in the interval.
+     The file name takes the output prefix of the config that loads this file. -->
+<additional xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/additional_file.xsd">
+    <edgeData id="edge_900s" period="900" file="edgedata-900s.xml" excludeEmpty="true"/>
+</additional>

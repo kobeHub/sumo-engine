@@ -1,0 +1,112 @@
+Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Every 'estimated' position below is made from phone measurements and is not a surveyed position; in the test against the Luxembourg
+cadastre such estimates lay a median of about 500 m from the nearest true site of their operator (estimated-sites check).
+cell: best-congested-cell-pichelsberg, centre 52.50526 N 13.22248 E, radius 700 m, peak 54000 to 57600 s
+
+=== 1. Known sites within 2100 m of the centre (32), nearest first
+  site | position | askers of the peak that start within 115 m, 200 m, 300 m | how it is known
+  mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre | 52.50604 N 13.21949 E | 0, 0, 46 | not tagged for mobile phone use, operator Rundfunk Berlin Brandenburg, height tag 230, name UKW- und Fernsehsendemast Scholzplatz
+  Vodafone, estimated, copy of 2021, 360 m west of the centre | 52.50500 N 13.21719 E | 0, 34, 34 | from 4 LTE cells and 47 measurements; nearest other estimated site of that operator in this copy 524 m
+  Vodafone, estimated, copy of 2024, 378 m east of the centre | 52.50514 N 13.22805 E | 9, 23, 41 | from 4 LTE cells and 55 measurements; nearest other estimated site of that operator in this copy 1074 m
+  Telekom, estimated, copy of 2021, 416 m north-east of the centre | 52.50864 N 13.22513 E | 16, 87, 132 | from 5 LTE cells and 414 measurements; nearest other estimated site of that operator in this copy 1258 m
+  Telefonica, estimated, copy of 2024, 605 m north-west of the centre | 52.50917 N 13.21628 E | 11, 25, 94 | from 3 LTE cells and 165 measurements; nearest other estimated site of that operator in this copy 943 m
+  Vodafone, estimated, copy of 2021, 708 m north-west of the centre | 52.50944 N 13.21462 E | 0, 11, 71 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 524 m
+  Vodafone, estimated, copy of 2024, 915 m north of the centre | 52.51330 N 13.21960 E | 0, 0, 0 | from 1 LTE cells and 4 measurements; nearest other estimated site of that operator in this copy 676 m
+  Telefonica, estimated, copy of 2021, 1060 m west of the centre | 52.50812 N 13.20758 E | 0, 0, 0 | from 5 LTE cells and 49 measurements; nearest other estimated site of that operator in this copy 964 m
+  Telefonica, estimated, copy of 2024, 1233 m east of the centre | 52.50739 N 13.24030 E | 0, 0, 0 | from 6 LTE cells and 159 measurements; nearest other estimated site of that operator in this copy 1403 m
+  Telefonica, estimated, copy of 2021, 1233 m east of the centre | 52.50761 N 13.24023 E | 0, 0, 0 | from 6 LTE cells and 113 measurements; nearest other estimated site of that operator in this copy 1135 m
+  Telekom, estimated, copy of 2024, 1364 m north of the centre | 52.51752 N 13.22228 E | 0, 0, 0 | from 3 LTE cells and 29 measurements; nearest other estimated site of that operator in this copy 500 m
+  Telekom, estimated, copy of 2024, 1416 m north-east of the centre | 52.51078 N 13.24127 E | 0, 0, 0 | from 3 LTE cells and 69 measurements; nearest other estimated site of that operator in this copy 185 m
+  Telekom, estimated, copy of 2021, 1459 m east of the centre | 52.50773 N 13.24359 E | 0, 0, 0 | from 3 LTE cells and 411 measurements; nearest other estimated site of that operator in this copy 688 m
+  mast mapped in OpenStreetMap (way/119731062), 1468 m south-east of the centre | 52.49800 N 13.24053 E | 0, 0, 0 | not tagged for mobile phone use
+  Vodafone, estimated, copy of 2021, 1511 m east of the centre | 52.50704 N 13.24454 E | 0, 0, 0 | from 2 LTE cells and 23 measurements; nearest other estimated site of that operator in this copy 248 m
+  Telefonica, estimated, copy of 2024, 1513 m north-west of the centre | 52.51219 N 13.20329 E | 0, 0, 0 | from 13 LTE cells and 291 measurements; nearest other estimated site of that operator in this copy 943 m
+  Vodafone, estimated, copy of 2024, 1551 m north of the centre | 52.51920 N 13.22200 E | 0, 0, 0 | from 1 LTE cells and 26 measurements; nearest other estimated site of that operator in this copy 676 m
+  Vodafone, estimated, copy of 2021, 1573 m south-west of the centre | 52.49741 N 13.20321 E | 0, 0, 0 | from 1 LTE cells and 3 measurements; nearest other estimated site of that operator in this copy 1271 m
+  Telekom, estimated, copy of 2024, 1601 m north-east of the centre | 52.51150 N 13.24374 E | 0, 0, 0 | from 2 LTE cells and 11 measurements; nearest other estimated site of that operator in this copy 185 m
+  Telekom, estimated, copy of 2024, 1649 m east of the centre | 52.50914 N 13.24593 E | 0, 0, 0 | from 4 LTE cells and 257 measurements; nearest other estimated site of that operator in this copy 302 m
+  mast mapped in OpenStreetMap (node/3033535927), 1708 m west of the centre | 52.50779 N 13.19766 E | 0, 0, 0 | not tagged for mobile phone use
+  Vodafone, estimated, copy of 2021, 1711 m east of the centre | 52.50865 N 13.24706 E | 0, 0, 0 | from 1 LTE cells and 346 measurements; nearest other estimated site of that operator in this copy 248 m
+  Telefonica, estimated, copy of 2021, 1819 m west of the centre | 52.50318 N 13.19591 E | 0, 0, 0 | from 6 LTE cells and 63 measurements; nearest other estimated site of that operator in this copy 964 m
+  Telekom, estimated, copy of 2024, 1847 m north of the centre | 52.52180 N 13.22000 E | 0, 0, 0 | from 1 LTE cells and 4 measurements; nearest other estimated site of that operator in this copy 500 m
+  Telekom, estimated, copy of 2024, 1857 m west of the centre | 52.49860 N 13.19740 E | 0, 0, 0 | from 1 LTE cells and 35 measurements; nearest other estimated site of that operator in this copy 333 m
+  Telekom, estimated, copy of 2021, 1887 m north-west of the centre | 52.51432 N 13.19897 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 734 m
+  Vodafone, estimated, copy of 2024, 1918 m east of the centre | 52.51029 N 13.24951 E | 0, 0, 0 | from 7 LTE cells and 94 measurements; nearest other estimated site of that operator in this copy 179 m
+  Telekom, estimated, copy of 2024, 1991 m north-east of the centre | 52.51450 N 13.24760 E | 0, 0, 0 | from 1 LTE cells and 18 measurements; nearest other estimated site of that operator in this copy 425 m
+  Vodafone, estimated, copy of 2021, 2001 m east of the centre | 52.49960 N 13.25045 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 920 m
+  Vodafone, estimated, copy of 2024, 2003 m east of the centre | 52.51188 N 13.24993 E | 0, 0, 0 | from 3 LTE cells and 85 measurements; nearest other estimated site of that operator in this copy 179 m
+  Telekom, estimated, copy of 2021, 2007 m north-west of the centre | 52.51980 N 13.20498 E | 0, 0, 0 | from 1 LTE cells and 2 measurements; nearest other estimated site of that operator in this copy 511 m
+  Telekom, estimated, copy of 2024, 2067 m north-west of the centre | 52.51260 N 13.19450 E | 0, 0, 0 | from 1 LTE cells and 112 measurements; nearest other estimated site of that operator in this copy 1224 m
+  estimated sites of one operator in the two copies, nearest pairs (is it the same site seen twice?):
+    Vodafone, estimated, copy of 2024, 378 m east of the centre -> nearest in the copy of 2021: 737 m away (360 m from the centre)
+    Telefonica, estimated, copy of 2024, 605 m north-west of the centre -> nearest in the copy of 2021: 602 m away (1060 m from the centre)
+    Vodafone, estimated, copy of 2024, 915 m north of the centre -> nearest in the copy of 2021: 546 m away (708 m from the centre)
+    Telefonica, estimated, copy of 2024, 1233 m east of the centre -> nearest in the copy of 2021: 25 m away (1233 m from the centre)
+    Telekom, estimated, copy of 2024, 1364 m north of the centre -> nearest in the copy of 2021: 1007 m away (416 m from the centre)
+    Telekom, estimated, copy of 2024, 1416 m north-east of the centre -> nearest in the copy of 2021: 375 m away (1459 m from the centre)
+    Telefonica, estimated, copy of 2024, 1513 m north-west of the centre -> nearest in the copy of 2021: 538 m away (1060 m from the centre)
+    Vodafone, estimated, copy of 2024, 1551 m north of the centre -> nearest in the copy of 2021: 1196 m away (708 m from the centre)
+    Telekom, estimated, copy of 2024, 1601 m north-east of the centre -> nearest in the copy of 2021: 420 m away (1459 m from the centre)
+    Telekom, estimated, copy of 2024, 1649 m east of the centre -> nearest in the copy of 2021: 223 m away (1459 m from the centre)
+    Telekom, estimated, copy of 2024, 1847 m north of the centre -> nearest in the copy of 2021: 1043 m away (2007 m from the centre)
+    Telekom, estimated, copy of 2024, 1857 m west of the centre -> nearest in the copy of 2021: 1752 m away (1887 m from the centre)
+    Vodafone, estimated, copy of 2024, 1918 m east of the centre -> nearest in the copy of 2021: 247 m away (1711 m from the centre)
+    Telekom, estimated, copy of 2024, 1991 m north-east of the centre -> nearest in the copy of 2021: 801 m away (1459 m from the centre)
+    Vodafone, estimated, copy of 2024, 2003 m east of the centre -> nearest in the copy of 2021: 408 m away (1711 m from the centre)
+    Telekom, estimated, copy of 2024, 2067 m north-west of the centre -> nearest in the copy of 2021: 359 m away (1887 m from the centre)
+  the table does not mark small cells and has no band column; the mapped masts carry no band, sector or power tags
+
+=== 2. Where the 364 askers of the peak start
+  distance of the origin from the cell centre: up to 175 m 0, up to 350 m 58, up to 525 m 122, up to 700 m 364
+  by the road of the first road piece: Heerstraße 108; Am Postfenn 51; Havelchaussee 46; Am Rupenhorn 34; Angerburger Allee 27; Glockenturmstraße 23; Tharauer Allee 21; Kiplingweg 14; Schirwindter Allee 6; Kranzallee 6; Passenheimer Straße 5; Scottweg 4
+  by direction from the centre: north 103; north-east 60; east 55; south-east 0; south 41; south-west 0; west 34; north-west 71
+
+=== 3. Each known site inside the cell as a possible MBS position: a 700 m cell drawn around the site
+  (for comparison, around the search centre: 379 car trips start in the peak, 364 of them askers; 17.8 km of car road)
+  site | distance from the askers of the present cell to the site: median, 90th percentile, farthest | car trips of the peak starting within 700 m of the site | askers of the present cell within 700 m of the site | car road of the present cell within 700 m of the site | nearest disc of the search grid: offset, seconds lost to the edge at 15:00, trips starting inside that leave, edge roads in effect, teleports inside or near, place in the search
+  mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre | 448, 758, 876 m | 400 | 316 of 364 | 0.81 | 175 m, 31.4 s, 300, 7.4, 0, 2055 of 2646 ranked discs, by its worst hour 15:00 with 31.4 s
+  Vodafone, estimated, copy of 2021, 360 m west of the centre | 562, 938, 1038 m | 271 | 231 of 364 | 0.63 | 23 m, 31.4 s, 300, 7.4, 0, 2055 of 2646 ranked discs, by its worst hour 15:00 with 31.4 s
+  Vodafone, estimated, copy of 2024, 378 m east of the centre | 674, 1023, 1023 m | 348 | 184 of 364 | 0.50 | 36 m, 58.7 s, 351, 6.3, 0, 124 of 2646 ranked discs, by its worst hour 15:00 with 58.7 s
+  Telekom, estimated, copy of 2021, 416 m north-east of the centre | 396, 971, 974 m | 401 | 243 of 364 | 0.56 | 163 m, 67.1 s, 479, 5.9, 0, 33 of 2646 ranked discs, by its worst hour 15:00 with 67.1 s
+  Telefonica, estimated, copy of 2024, 605 m north-west of the centre | 470, 1020, 1171 m | 353 | 234 of 364 | 0.55 | 112 m, 29.1 s, 358, 5.5, 0, 2159 of 2646 ranked discs, by its worst hour 16:00 with 30.0 s
+  the search centre itself: 89.7 s lost to the edge at 15:00, 364 trips, 7.1 edge roads in effect, place 1 of 2646
+  (overlapping discs are counted in the places; the trip counts of the first column miss no trip, since the cut keeps the roads up to 800 m beyond the cell)
+
+=== 4. Spots where most askers start within one SBS footprint (found from the origins; not known sites)
+  footprint radius 115 m (assumed; configs, [radio] sbs_radius_m): spot | askers inside | roads they start on | longest road piece they start on (m) | distance from the cell centre | distance from each possible MBS position | nearest known site
+    52.50783 N 13.22235 E | 58 | Heerstraße 58 | 646 | 286 m north | 278 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 471 m (Vodafone, 2021); 489 m (Vodafone, 2024); 209 m (Telekom, 2021); 438 m (Telefonica, 2024) | 209 m to: Telekom, estimated, copy of 2021, 416 m north-east of the centre
+    52.50761 N 13.21354 E | 46 | Havelchaussee 46 | 1628 | 661 m north-west | 441 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 382 m (Vodafone, 2021); 1023 m (Vodafone, 2024); 795 m (Telekom, 2021); 254 m (Telefonica, 2024) | 216 m to: Vodafone, estimated, copy of 2021, 708 m north-west of the centre
+    52.50038 N 13.22052 E | 41 | Am Postfenn 41 | 1492 | 560 m south | 634 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 562 m (Vodafone, 2021); 736 m (Vodafone, 2024); 971 m (Telekom, 2021); 1020 m (Telefonica, 2024) | 562 m to: Vodafone, estimated, copy of 2021, 360 m west of the centre
+    52.50671 N 13.22794 E | 27 | Heerstraße 15, Am Postfenn 7, (no name: 4469399#4) 3 | 124 | 404 m east | 579 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 755 m (Vodafone, 2021); 175 m (Vodafone, 2024); 287 m (Telekom, 2021); 838 m (Telefonica, 2024) | 175 m to: Vodafone, estimated, copy of 2024, 378 m east of the centre
+    (an origin is the point at half length of the first road piece, so on a long piece the askers are in fact spread along it)
+    askers inside none of these spots: 139 of 364 (counted beyond twice the radius of every spot)
+  footprint radius 200 m (a second value, to show how much the count depends on the assumed radius): spot | askers inside | roads they start on | longest road piece they start on (m) | distance from the cell centre | distance from each possible MBS position | nearest known site
+    52.50694 N 13.23002 E | 62 | Heerstraße 20, Kiplingweg 14, Am Postfenn 7 | 467 | 545 m east | 722 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 897 m (Vodafone, 2021); 241 m (Vodafone, 2024); 382 m (Telekom, 2021); 965 m (Telefonica, 2024) | 241 m to: Vodafone, estimated, copy of 2024, 378 m east of the centre
+    52.50783 N 13.22235 E | 58 | Heerstraße 58 | 646 | 286 m north | 278 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 471 m (Vodafone, 2021); 489 m (Vodafone, 2024); 209 m (Telekom, 2021); 438 m (Telefonica, 2024) | 209 m to: Telekom, estimated, copy of 2021, 416 m north-east of the centre
+    52.50761 N 13.21354 E | 46 | Havelchaussee 46 | 1628 | 661 m north-west | 441 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 382 m (Vodafone, 2021); 1023 m (Vodafone, 2024); 795 m (Telekom, 2021); 254 m (Telefonica, 2024) | 216 m to: Vodafone, estimated, copy of 2021, 708 m north-west of the centre
+    52.50038 N 13.22052 E | 41 | Am Postfenn 41 | 1492 | 560 m south | 634 m (Rundfunk Berlin Brandenburg, OpenStreetMap); 562 m (Vodafone, 2021); 736 m (Vodafone, 2024); 971 m (Telekom, 2021); 1020 m (Telefonica, 2024) | 562 m to: Vodafone, estimated, copy of 2021, 360 m west of the centre
+    (an origin is the point at half length of the first road piece, so on a long piece the askers are in fact spread along it)
+    askers inside none of these spots: 0 of 364 (counted beyond twice the radius of every spot)
+
+=== 5. For each possible MBS position: the known sites nearest to the paper's SBS distances of 300 m and 700 m
+  MBS at: mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre
+    nearest to 300 m: Vodafone, estimated, copy of 2021, 360 m west of the centre -> 194 m from this MBS (-106 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Vodafone, estimated, copy of 2024, 915 m north of the centre -> 808 m from this MBS (+108 m against the paper), askers within 115 m: 0
+  MBS at: Vodafone, estimated, copy of 2021, 360 m west of the centre
+    nearest to 300 m: mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre -> 194 m from this MBS (-106 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Telekom, estimated, copy of 2021, 416 m north-east of the centre -> 674 m from this MBS (-26 m against the paper), askers within 115 m: 16
+    other estimated sites of Vodafone in the same copy within 2100 m of the centre, distance from this MBS: 524 m, 1271 m, 1871 m, 2068 m, 2337 m
+  MBS at: Vodafone, estimated, copy of 2024, 378 m east of the centre
+    nearest to 300 m: Telekom, estimated, copy of 2021, 416 m north-east of the centre -> 437 m from this MBS (+137 m against the paper), askers within 115 m: 16
+    nearest to 700 m: mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre -> 589 m from this MBS (-111 m against the paper), askers within 115 m: 0
+    other estimated sites of Vodafone in the same copy within 2100 m of the centre, distance from this MBS: 1074 m, 1566 m, 1617 m, 1664 m
+  MBS at: Telekom, estimated, copy of 2021, 416 m north-east of the centre
+    nearest to 300 m: Vodafone, estimated, copy of 2024, 378 m east of the centre -> 437 m from this MBS (+137 m against the paper), askers within 115 m: 9
+    nearest to 700 m: Vodafone, estimated, copy of 2021, 708 m north-west of the centre -> 719 m from this MBS (+19 m against the paper), askers within 115 m: 0
+    other estimated sites of Telekom in the same copy within 2100 m of the centre, distance from this MBS: 1258 m, 1847 m, 1884 m
+  MBS at: Telefonica, estimated, copy of 2024, 605 m north-west of the centre
+    nearest to 300 m: mast mapped in OpenStreetMap (node/308003199), 221 m north-west of the centre -> 411 m from this MBS (+111 m against the paper), askers within 115 m: 0
+    nearest to 700 m: Telekom, estimated, copy of 2021, 416 m north-east of the centre -> 603 m from this MBS (-97 m against the paper), askers within 115 m: 16
+    other estimated sites of Telefonica in the same copy within 2100 m of the centre, distance from this MBS: 943 m, 1642 m
+  (an estimated site of the MBS's own operator in the other copy is left out: it may be the same real site seen twice)
+  every such SBS candidate is another operator's or a neighbouring macro site, not a small cell: no open source read in this trial lists small cells for Berlin

@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-08 10:30:33.510083 by cutRoutes.py UNKNOWN
+<configuration>
+    <routes-output value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.buses.rou.xml"/>
+    <stops-output value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.bus-stops.add.xml"/>
+    <additional-input value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml"/>
+    <orig-net value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin.net.xml"/>
+    <network value="/home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.net.xml"/>
+    <routeFiles value="/home/agentu/projects/sumo-engine/scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <vType id="bus" vClass="bus"/>
+    <route color="240,215,34" edges="74098861 495004062 495004061 42990004.57 74098888 -74098830#3 74098794#2 -143563234#0.54 -143563234#0.67 -143563234#0.86 126559980 308798032 340729935 340730417#0 25001572 340720294#0 30134883#1 182618035 182618036 440078640#2 155191380#0 182618037#1 182618037#2 109804590#1 109804590#2 109804590#3 19048488#0 19048488#1 340606518#0 340606518#1" id="200_10621">
+        <stop busStop="agg_10189_0_10621_0_10195_36" duration="20.0" parking="true" until="20.0"/>
+        <stop busStop="agg_10189_1_10621_1" duration="20.0" parking="true" until="80.0"/>
+        <stop busStop="agg_10170_15_10189_2_10621_2" duration="20.0" parking="true" until="200.0"/>
+        <stop busStop="10621_3" duration="20.0" parking="true" until="260.0"/>
+        <stop busStop="10621_4" duration="20.0" parking="true" until="320.0"/>
+        <stop busStop="10621_5" duration="20.0" parking="true" until="440.0"/>
+        <stop busStop="10621_6" duration="20.0" parking="true" until="500.0"/>
+    </route>
+    <route color="240,215,34" edges="25134568#1 25134568#2 8113953" id="240_10725">
+        <stop busStop="10725_29" duration="20.0" parking="true" until="60.0"/>
+        <stop busStop="10725_30" duration="20.0" parking="true" until="120.0"/>
+    </route>
+    <route color="240,215,34" edges="4687244#1 4787404#1" id="N50_12015">
+        <stop busStop="12015_24" duration="20.0" parking="true" until="60.0"/>
+        <stop busStop="12015_25" duration="20.0" parking="true" until="120.0"/>
+    </route>
+    <route color="240,215,34" edges="-30134942#0 -25134568#2 -25134568#1" id="240_10735">
+        <stop busStop="agg_10735_0_10735_1" duration="20.0" parking="true" until="20.0"/>
+        <stop busStop="10735_2" duration="20.0" parking="true" until="140.0"/>
+    </route>
+    <route color="240,215,34" edges="74098861 495004062 495004061 42990004.57 74098888 -74098830#3 74098794#2 -143563234#0.54 -143563234#0.67 -143563234#0.86 126559980 308798032 340729935 340730417#0 25001572 340720294#0 4685622#1 4685622#2 4685622#3 4685622#4" id="158_10189">
+        <stop busStop="agg_10189_0_10621_0_10195_36" duration="20.0" parking="true" until="20.0"/>
+        <stop busStop="agg_10189_1_10621_1" duration="20.0" parking="true" until="80.0"/>
+        <stop busStop="agg_10170_15_10189_2_10621_2" duration="20.0" parking="true" until="200.0"/>
+        <stop busStop="10189_3" duration="20.0" parking="true" until="260.0"/>
+        <stop busStop="10189_4" duration="20.0" parking="true" until="320.0"/>
+        <stop busStop="10189_5" duration="20.0" parking="true" until="440.0"/>
+    </route>
+    <route color="240,215,34" edges="340727847#0 340727847#1 340729184 126559980 308798032 340729935 340730417#0 25001572 340720294#0 151743498#2 482787618 125693713 420112508 420112509#0 420112509#1 420112505#2 -336572466#0 -187894716#1 -187894716#0 -420105284#0 -39352164#1 -39352164#0 8113953" id="156_10170">
+        <stop busStop="10170_14" duration="20.0" parking="true" until="120.0"/>
+        <stop busStop="agg_10170_15_10189_2_10621_2" duration="20.0" parking="true" until="180.0"/>
+        <stop busStop="10170_16" duration="20.0" parking="true" until="300.0"/>
+        <stop busStop="10170_17" duration="20.0" parking="true" until="360.0"/>
+        <stop busStop="10170_18" duration="20.0" parking="true" until="420.0"/>
+        <stop busStop="10170_19" duration="20.0" parking="true" until="540.0"/>
+        <stop busStop="10170_20" duration="20.0" parking="true" until="600.0"/>
+        <stop busStop="10170_21" duration="20.0" parking="true" until="600.0"/>
+    </route>
+    <route color="240,215,34" edges="724607625#1 420112512#0 420112512#1 175916647 175916650#0 51547602#1 340720877 340720882#1 340720882#2 495040303 4685619 308798030 340722319 42990004 42990004.57 74098888 74175213 448931476 1209368202 74098861" id="158_10195">
+        <stop busStop="10195_31" duration="20.0" parking="true" until="180.0"/>
+        <stop busStop="10195_32" duration="20.0" parking="true" until="240.0"/>
+        <stop busStop="agg_10162_6_10195_33" duration="20.0" parking="true" until="300.0"/>
+        <stop busStop="agg_10162_7_10195_34" duration="20.0" parking="true" until="360.0"/>
+        <stop busStop="10195_35" duration="20.0" parking="true" until="420.0"/>
+        <stop busStop="agg_10189_0_10621_0_10195_36" duration="20.0" parking="true" until="480.0"/>
+    </route>
+    <route color="240,215,34" edges="30134941 39352164#1 39352164#2 420105285#2 187894716#1 336572467 -420112510#0 -420112509#1 -420112509#0 -420112508 -420112507 -125693712 -420112504 51547602#1 340720877 340720882#1 340720882#2 495040303 4685619 308798030 340722319 143561452 48443400#1 340726966#0" id="156_10162">
+        <stop busStop="10162_0" duration="20.0" parking="true" until="20.0"/>
+        <stop busStop="10162_1" duration="20.0" parking="true" until="80.0"/>
+        <stop busStop="10162_2" duration="20.0" parking="true" until="140.0"/>
+        <stop busStop="10162_3" duration="20.0" parking="true" until="260.0"/>
+        <stop busStop="10162_4" duration="20.0" parking="true" until="320.0"/>
+        <stop busStop="10162_5" duration="20.0" parking="true" until="380.0"/>
+        <stop busStop="agg_10162_6_10195_33" duration="20.0" parking="true" until="440.0"/>
+        <stop busStop="agg_10162_7_10195_34" duration="20.0" parking="true" until="470.0"/>
+        <stop busStop="10162_8" duration="20.0" parking="true" until="560.0"/>
+    </route>
+    <flow begin="1740.00" end="85740.00" id="200_10621" line="200" period="600.0" route="200_10621" type="bus">
+        <param key="name" value="200: Michelangelostr. (Berlin) [Bushafen] => S+U Zoologischer Garten/Jebensstr. (Berlin)"/>
+        <param key="short_name" value="200"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="3140.00" end="16580.00" id="N50_12015" line="N50" period="1800.0" route="N50_12015" type="bus">
+        <param key="name" value="N50: U Tierpark (Berlin) => Berlin, Hugenottenplatz"/>
+        <param key="short_name" value="N50"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="4340.00" end="88340.00" id="240_10725" line="240" period="600.0" route="240_10725" type="bus">
+        <param key="name" value="240: S Ostbahnhof (Berlin) => S Storkower Str. (Berlin)"/>
+        <param key="short_name" value="240"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="16260.00" end="85860.00" id="240_10735" line="240" period="600.0" route="240_10735" type="bus">
+        <param key="name" value="240: S Storkower Str. (Berlin) => S Ostbahnhof (Berlin)"/>
+        <param key="short_name" value="240"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="17880.00" end="86280.00" id="158_10189" line="158" period="1200.0" route="158_10189" type="bus">
+        <param key="name" value="158: Michelangelostr. (Berlin) [Bushafen] => S Buch (Berlin) [Am Sandhaus]"/>
+        <param key="short_name" value="158"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="19400.00" end="86600.00" id="156_10170" line="156" period="780.0" route="156_10170" type="bus">
+        <param key="name" value="156: Stadion Buschallee/Hansastr. (Berlin) => S Storkower Str. (Berlin)"/>
+        <param key="short_name" value="156"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="19560.00" end="84360.00" id="156_10162" line="156" period="870.0" route="156_10162" type="bus">
+        <param key="name" value="156: S Storkower Str. (Berlin) => Stadion Buschallee/Hansastr. (Berlin)"/>
+        <param key="short_name" value="156"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+    <flow begin="20720.00" end="87920.00" id="158_10195" line="158" period="1200.0" route="158_10195" type="bus">
+        <param key="name" value="158: S Buch (Berlin) [Am Sandhaus] => Michelangelostr. (Berlin) [Bushafen]"/>
+        <param key="short_name" value="158"/>
+        <param key="completeness" value="1.00"/>
+    </flow>
+</routes>

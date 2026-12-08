@@ -1,0 +1,60 @@
+# Cell scenario cut from BeST around shortlisted disc rank 3; written by tools/propose_cell_scenario.py.
+# Every value is a proposal for the researcher; 'assumed' marks assumptions of this trial (D19).
+[paths]
+scenario = "scenarios/best-congested-cell-rank-3"
+baseline_vehroute = "runs/best-baseline-day/vehroute.xml.gz"
+runs = "runs/best-congested-cell-rank-3"
+output_tag = "-rank-3"
+[cell]
+centre_x = 5600.0                 # network coordinates of BeST; 52.54584 N 13.20019 E
+centre_y = 18550.0
+radius_m = 700.0                 # D16
+[cut]
+buffer_m = 800.0                 # roads kept around the cell, so that traffic enters it as in the full run
+polygon_vertices = 72
+[window]
+begin_s = 26100                   # 45 min of warm-up
+end_s = 33600                     # 20 min after the peak hour, for the last tasks to end
+route_margin_s = 3600                # trips that departed up to this long before the window are cut in
+peak_begin_s = 28800
+peak_end_s = 32400
+[observations]
+detector_period_s = 60
+edge_output_period_s = 60
+[sim]
+step_length_s = 1                    # as shipped
+seed = 251920                        # as in the baseline day
+demand_factor = 1.0                  # as shipped; see the demand factor check
+time_to_teleport_s = 120             # as shipped
+[loop]
+state_window_s = 90                  # the twin's view: mean over this long of the per-step edge speeds
+min_speed_mps = 0.5
+just_outside_m = 500.0               # 'the same main road just outside': the edge reached this far beyond the cell
+offline_window_min = 3
+answer_delay_s = 600                 # one task takes 9 to 12 min
+copy_spread_s = 300
+[mbs]                                # ESTIMATED site of Telefonica from OpenCelliD (CC BY-SA 4.0), 850 m from the disc centre; position error of such estimates: median about 500 m
+x = 5613.2
+y = 17700.0
+[[sbs.sites]]                        # estimated site of Telekom (OpenCelliD, CC BY-SA 4.0), 375 m from the MBS; paper: 300 m
+name = "SBS at 375 m"
+x = 5895.9                          # 0 car trips start inside the footprint in the peak hour
+y = 17453.3
+radius_m = 115.0                     # assumed: the illustration of the 2026-12-04 report
+[[sbs.sites]]                        # estimated site of Telekom (OpenCelliD, CC BY-SA 4.0), 638 m from the MBS; paper: 700 m
+name = "SBS at 638 m"
+x = 5042.8                          # 0 car trips start inside the footprint in the peak hour
+y = 17413.7
+radius_m = 115.0                     # assumed: the illustration of the 2026-12-04 report
+[follower_check]
+shares = [0.0, 0.25, 0.5, 0.75, 1.0]
+answer_delays_s = [0, 600]
+seeds = [251920, 251921, 251922, 251923, 251924, 251925, 251926, 251927]
+cases_demand_factor_and_asker_multiplier = [[1.0, 1], [1.0, 2], [1.0, 3]]   # the multiplier adds copies of askers; a parameter of the check, not of the scenario
+askers = ["cell", "sbs"]
+state_check_demand_factors = [1.0, 1.25]   # the last block of the check (other pictures of the state, and no state at all); 1.25 is the last factor before the collapse in the demand factor check
+parallel_runs = 12
+[demand_check]
+demand_factors = [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.5, 2.0]
+seeds = [251920, 251921, 251922]
+parallel_runs = 12

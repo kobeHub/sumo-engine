@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Comparison day of BeST as shipped, on SUMO 1.22.0 (the release named in the BeST README), to explain the difference from the README figures. Not the pinned engine (D8 pins 1.28.0).
+     Inputs, time, processing and seed are copied unchanged from the shipped berlin.sumocfg
+     (best-scenario-v2.zip, sha256 e553b8aa...c705; repository commit 962052b).
+     Only the outputs differ: edge data per 900 s, trip info, and routes with exit times
+     (the last is what tools/route/cutRoutes.py needs to cut a district). -->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file value="../../scenarios/best-scenario-data/unpacked/berlin.net.xml"/>
+        <route-files value="../../scenarios/best-scenario-data/unpacked/berlin.rou.gz,../../scenarios/best-scenario-data/unpacked/berlin_bus.rou.xml"/>
+        <additional-files value="../../scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml,baseline-day.edgedata.add.xml"/>
+    </input>
+    <output>
+        <output-prefix value="../../runs/best-baseline-day-sumo-1.22.0/"/>
+        <log value="console.log"/>
+        <summary-output value="summary.xml.gz"/>
+        <summary-output.period value="60"/>
+        <statistic-output value="statistics.xml"/>
+        <tripinfo-output value="tripinfo.xml.gz"/>
+        <vehroute-output value="vehroute.xml.gz"/>
+        <vehroute-output.exit-times value="true"/>
+        <vehroute-output.route-length value="true"/>
+    </output>
+    <time>
+        <begin value="0.0"/>
+        <end value="86400.0"/>
+    </time>
+    <processing>
+        <route-steps value="200"/>
+        <no-internal-links value="false"/>
+        <ignore-junction-blocker value="20"/>
+        <time-to-teleport value="120.0"/>
+        <time-to-teleport.highways value="0"/>
+        <eager-insert value="false"/>
+    </processing>
+    <random_number>
+        <random value="false"/>
+        <seed value="251920"/>
+    </random_number>
+    <report>
+        <no-step-log value="true"/>
+        <duration-log.statistics value="true"/>
+    </report>
+</configuration>

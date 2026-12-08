@@ -1,0 +1,68 @@
+scenario: configs/congested-cell-scenario-third-disc.toml | seeds [251920, 251921, 251922, 251923, 251924, 251925, 251926, 251927]
+every asker of the cell follows, answer delay 0 s; time with the picture minus time with the speed-limit control, same seed: mean +- standard error (s)
+
+demand factor 1.0: how the mean speed of an edge is taken | window s | A. time to the cell's edge | B. time to the place just outside
+  step-mean | 90 | -16.3 +- 7.9 (faster than the control by more than two standard errors) | -24.9 +- 12.1 (faster than the control by more than two standard errors)
+  step-mean | 180 | -15.3 +- 9.7 | -26.6 +- 10.1 (faster than the control by more than two standard errors)
+  vehicle-weighted | 90 | -6.2 +- 9.2 | -23.3 +- 8.4 (faster than the control by more than two standard errors)
+  vehicle-weighted | 180 | -17.4 +- 7.9 (faster than the control by more than two standard errors) | -31.0 +- 6.7 (faster than the control by more than two standard errors)
+  vehicle-weighted | 600 | -7.0 +- 8.4 | -29.4 +- 8.6 (faster than the control by more than two standard errors)
+  vehicle-weighted | 1800 | -8.5 +- 6.8 | -31.2 +- 7.5 (faster than the control by more than two standard errors)
+  of the 12 comparisons: faster than the control by more than two standard errors 8, slower by more than two 0, within two 4
+
+demand factor 1.25: how the mean speed of an edge is taken | window s | A. time to the cell's edge | B. time to the place just outside
+  step-mean | 90 | -334.1 +- 11.2 (faster than the control by more than two standard errors) | -216.1 +- 8.2 (faster than the control by more than two standard errors)
+  step-mean | 180 | -320.9 +- 14.5 (faster than the control by more than two standard errors) | -231.8 +- 14.4 (faster than the control by more than two standard errors)
+  vehicle-weighted | 90 | -327.8 +- 8.5 (faster than the control by more than two standard errors) | -215.2 +- 15.0 (faster than the control by more than two standard errors)
+  vehicle-weighted | 180 | -338.7 +- 15.8 (faster than the control by more than two standard errors) | -252.5 +- 14.3 (faster than the control by more than two standard errors)
+  vehicle-weighted | 600 | -311.2 +- 11.6 (faster than the control by more than two standard errors) | -310.7 +- 17.3 (faster than the control by more than two standard errors)
+  vehicle-weighted | 1800 | -327.0 +- 15.9 (faster than the control by more than two standard errors) | -241.0 +- 15.0 (faster than the control by more than two standard errors)
+  of the 12 comparisons: faster than the control by more than two standard errors 12, slower by more than two 0, within two 0
+
+answer 600 s old minus fresh answer, same seed and same share of followers (state: step-mean over 90 s): mean +- standard error (s);
+positive: the old answer is slower
+  askers multiplied by | share of followers | A. time to the cell's edge | B. time to the place just outside
+  1 (demand factor 1.0) | 0.25 | -2.6 +- 2.5 | -1.3 +- 2.3
+  1 (demand factor 1.0) | 0.5 | +8.5 +- 4.4 | +3.4 +- 3.2
+  1 (demand factor 1.0) | 0.75 | -6.4 +- 6.0 | +11.2 +- 8.3
+  1 (demand factor 1.0) | 1.0 | +18.5 +- 6.4 (more than two standard errors) | +14.3 +- 7.9
+  2 (demand factor 1.0) | 0.25 | +21.9 +- 8.9 (more than two standard errors) | +27.7 +- 5.5 (more than two standard errors)
+  2 (demand factor 1.0) | 0.5 | +42.2 +- 6.8 (more than two standard errors) | +38.5 +- 9.8 (more than two standard errors)
+  2 (demand factor 1.0) | 0.75 | +55.3 +- 7.5 (more than two standard errors) | +71.2 +- 7.1 (more than two standard errors)
+  2 (demand factor 1.0) | 1.0 | +84.4 +- 9.3 (more than two standard errors) | +82.0 +- 5.9 (more than two standard errors)
+  3 (demand factor 1.0) | 0.25 | +28.4 +- 13.6 (more than two standard errors) | +20.3 +- 21.3
+  3 (demand factor 1.0) | 0.5 | +30.6 +- 13.8 (more than two standard errors) | +38.6 +- 21.2
+  3 (demand factor 1.0) | 0.75 | +76.8 +- 12.6 (more than two standard errors) | +102.8 +- 17.5 (more than two standard errors)
+  3 (demand factor 1.0) | 1.0 | +72.6 +- 15.6 (more than two standard errors) | +113.6 +- 20.9 (more than two standard errors)
+
+demand factor 1.0, reading B: the road on which each asker leaves the cell (name of the last edge inside); askers per run (mean over the seeds) and their mean time to the place just outside (s)
+  road | no followers | all follow, speed-limit control | all follow, state (step-mean over 90 s)
+  Müggelheimer Straße | 147.0 askers, 392 s | 147.0 askers, 495 s | 146.5 askers, 472 s
+  Kirchstraße | 99.0 askers, 288 s | 98.0 askers, 307 s | 98.8 askers, 295 s
+  Pablo-Neruda-Straße | 30.0 askers, 256 s | 17.0 askers, 238 s | 17.9 askers, 243 s
+  Grüne Trift | 30.0 askers, 235 s | 20.0 askers, 229 s | 23.8 askers, 243 s
+  Wendenschloßstraße | 28.0 askers, 194 s | 54.0 askers, 314 s | 39.2 askers, 205 s
+  Müggelheimer Damm | 16.0 askers, 227 s | 23.0 askers, 243 s | 32.9 askers, 251 s
+  Mayschweg | 12.0 askers, 177 s | 9.0 askers, 139 s | 8.9 askers, 138 s
+  Lüdersstraße | 10.0 askers, 154 s | 8.0 askers, 136 s | 7.4 askers, 137 s
+  Berlewitzweg | 3.0 askers, 340 s | 0.0 askers | 0.1 askers, 179 s
+  Am Amtsgraben | 3.0 askers, 199 s | 0.0 askers | 0.6 askers, 129 s
+  Finkeldeweg | 2.0 askers, 88 s | 2.0 askers, 88 s | 2.0 askers, 89 s
+  Laurenzstraße | 1.0 askers, 68 s | 1.0 askers, 72 s | 1.0 askers, 68 s
+  (not at the edge by the end) | 0.0 askers | 2.0 askers | 2.0 askers
+
+demand factor 1.25, reading B: the road on which each asker leaves the cell (name of the last edge inside); askers per run (mean over the seeds) and their mean time to the place just outside (s)
+  road | no followers | all follow, speed-limit control | all follow, state (step-mean over 90 s)
+  Müggelheimer Straße | 180.0 askers, 1291 s | 180.0 askers, 1470 s | 142.2 askers, 1500 s
+  Kirchstraße | 123.0 askers, 612 s | 121.0 askers, 769 s | 79.6 askers, 299 s
+  Grüne Trift | 39.0 askers, 441 s | 25.0 askers, 338 s | 54.2 askers, 723 s
+  Pablo-Neruda-Straße | 35.0 askers, 462 s | 20.0 askers, 739 s | 60.1 askers, 675 s
+  Wendenschloßstraße | 34.0 askers, 506 s | 68.0 askers, 1159 s | 36.1 askers, 375 s
+  Müggelheimer Damm | 21.0 askers, 382 s | 30.0 askers, 402 s | 70.1 askers, 572 s
+  Mayschweg | 13.0 askers, 339 s | 10.0 askers, 250 s | 9.9 askers, 201 s
+  Lüdersstraße | 12.0 askers, 195 s | 9.0 askers, 173 s | 10.2 askers, 232 s
+  Am Amtsgraben | 5.0 askers, 327 s | 0.0 askers | 0.2 askers, 172 s
+  Berlewitzweg | 3.0 askers, 577 s | 0.0 askers | 0.1 askers, 312 s
+  Finkeldeweg | 2.0 askers, 86 s | 2.0 askers, 86 s | 2.0 askers, 88 s
+  Laurenzstraße | 1.0 askers, 69 s | 1.0 askers, 68 s | 1.0 askers, 68 s
+  (not at the edge by the end) | 0.0 askers | 2.0 askers | 2.0 askers

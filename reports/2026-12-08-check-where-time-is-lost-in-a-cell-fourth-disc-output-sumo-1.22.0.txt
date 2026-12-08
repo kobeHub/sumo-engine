@@ -1,0 +1,44 @@
+scenario: scenarios/best-congested-cell-fourth-disc | built with SUMO Eclipse SUMO netconvert Version 1.22.0 | edge output of runs/best-congested-cell-fourth-disc/plain-run-1/edgedata.xml, peak 50400 to 54000 s
+time lost in the peak, all road pieces of the cut: 205.8 vehicle hours; on pieces inside the cell: 104.0
+
+the 12 road pieces with most time lost:
+  piece | road | length m | lanes | limit km/h | distance from the cell centre m | inside the cell | what stands at its end | vehicles entering in the peak | mean speed km/h | speed against the limit | time lost, vehicle hours | share of all time lost in the cut | of it standing, vehicle hours
+  28299348#0 | Landsberger Allee | 86 | 5 | 50 | 313 | yes | traffic_light | 1054 | 7.9 | 0.16 | 10.18 | 0.05 | 8.02
+  420112505#2 | Storkower Straße | 197 | 1 | 50 | 217 | yes | traffic_light | 327 | 6.2 | 0.12 | 9.60 | 0.05 | 8.06
+  288762494#0 | Landsberger Allee | 93 | 5 | 50 | 362 | yes | traffic_light | 1131 | 9.8 | 0.20 | 9.05 | 0.04 | 7.28
+  175916787#0 | Weißenseer Weg | 462 | 2 | 60 | 1472 | no | traffic_light | 0 | 25.5 | 0.42 | 8.07 | 0.04 | 5.75
+  4687244#1 | Weißenseer Weg | 359 | 2 | 60 | 1515 | no | traffic_light | 95 | 23.3 | 0.39 | 7.02 | 0.03 | 4.91
+  4685638#1 | Landsberger Allee | 188 | 3 | 50 | 511 | yes | traffic_light | 1046 | 20.2 | 0.40 | 5.96 | 0.03 | 3.86
+  288762495 | Landsberger Allee | 98 | 4 | 50 | 452 | yes | traffic_light | 1127 | 14.9 | 0.30 | 5.46 | 0.03 | 3.01
+  336572467 | Storkower Straße | 89 | 1 | 50 | 396 | yes | traffic_light | 246 | 4.2 | 0.08 | 5.11 | 0.02 | 4.45
+  38575179#0 | (no name: 38575179#0) | 58 | 4 | 50 | 620 | yes | traffic_light | 810 | 8.9 | 0.18 | 4.70 | 0.02 | 3.45
+  458998067#0 | (no name: 458998067#0) | 43 | 4 | 50 | 623 | yes | traffic_light | 679 | 7.2 | 0.14 | 3.90 | 0.02 | 2.77
+  194074079#0 | Hohenschönhauser Straße | 120 | 2 | 50 | 1385 | no | traffic_light | 552 | 13.2 | 0.26 | 3.87 | 0.02 | 2.70
+  341080390 | (no name: 341080390) | 41 | 4 | 50 | 669 | yes | traffic_light | 860 | 8.5 | 0.17 | 3.82 | 0.02 | 2.67
+
+the piece with most time lost: 28299348#0 (Landsberger Allee); junction at its end: cluster_1509747291_1509747296_1639656845_27195160_27195163_2901664437_4366528232_4366528237_4366528241_456484596_456484735, type traffic_light, 313 m (piece) from the cell centre
+  roads into the junction: Landsberger Allee (5 lanes); Landsberger Allee (5 lanes); Storkower Straße (1 lanes); Storkower Straße (1 lanes)
+  roads out of the junction: Storkower Straße (1 lanes); Storkower Straße (1 lanes); Landsberger Allee (3 lanes); Landsberger Allee (3 lanes)
+  lanes of the piece and where each may go (s straight, l or L left, r or R right, t turn back):
+    lane 0: r to Storkower Straße
+    lane 1: s to Landsberger Allee
+    lane 2: s to Landsberger Allee
+    lane 3: s to Landsberger Allee
+    lane 4: l to Storkower Straße
+  signal plan in the network file: id joinedS_169
+    program 0, type actuated, 11 phases, sum of the phase durations 104 s
+    phase duration s | signals of this piece's connections (G green, g green but must give way, y yellow, r red) | all signals
+      38 | Gg | GGGgrrGgrr
+      3 | yg | yyygrrygrr
+      10 | rG | rGrGrrrGrr
+      3 | ry | ryryrrryrr
+      6 | rr | rrrrrrrrrr
+      15 | rr | rrrrGGrrrr
+      3 | rr | rrrryyrrrr
+      4 | rr | rrrrrrrrrr
+      15 | rr | rrrrrrrrGG
+      3 | rr | rrrrrrrryy
+      4 | rr | rrrrrrrrrr
+    this piece has green in phases that sum to 51 s of 104 s (an actuated program may lengthen or shorten phases in the run)
+
+road pieces named after the roads over which most askers leave, all of them in the cut:

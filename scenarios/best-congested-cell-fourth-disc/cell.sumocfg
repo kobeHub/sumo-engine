@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Congested cell on BeST. Built by tools/build_cell_scenario.py from congested-cell-scenario-fourth-disc.toml; do not edit by hand.
+     Processing options are those of the shipped berlin.sumocfg. Outputs take the prefix given on the command line. -->
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+    <input>
+        <net-file value="cell.net.xml"/>
+        <route-files value="cell.cars.rou.xml,cell.buses.rou.xml"/>
+        <additional-files value="cell.vtypes.add.xml,cell.bus-stops.add.xml,cell.edge-output.add.xml,cell.detectors.add.xml"/>
+    </input>
+    <output>
+        <tripinfo-output value="tripinfo.xml"/>
+        <statistic-output value="statistics.xml"/>
+        <vehroute-output value="vehroute.xml"/>
+        <vehroute-output.exit-times value="true"/>
+    </output>
+    <time>
+        <begin value="47700"/>
+        <end value="55200"/>
+        <step-length value="1"/>
+    </time>
+    <processing>
+        <route-steps value="200"/>
+        <no-internal-links value="false"/>
+        <ignore-junction-blocker value="20"/>
+        <time-to-teleport value="120"/>
+        <time-to-teleport.highways value="0"/>
+        <eager-insert value="false"/>
+        <scale value="1.0"/>
+    </processing>
+    <random_number>
+        <random value="false"/>
+        <seed value="251920"/>
+    </random_number>
+    <report>
+        <no-step-log value="true"/>
+        <duration-log.statistics value="true"/>
+    </report>
+</configuration>

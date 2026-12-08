@@ -1,0 +1,2 @@
+2026-12-06T14:51:17-06:00
+us.telecommunications-appurtenance-antenna.gml fetched 2026-12-06T15:22:28-06:00 from https://download.data.public.lu/resources/inspire-annex-iii-utility-and-governmental-services-gsm-antennas-cadastre/20261105-075603/us.telecommunications-appurtenance-antenna.gml (dataset record: reports/2026-12-06-congested-cell-sources/fetched/luxembourg-opendata-search-gsm.json)

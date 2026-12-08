@@ -1,0 +1,191 @@
+runs: 816 (0 failed) | 8 seeds [251920, 251921, 251922, 251923, 251924, 251925, 251926, 251927] | follower shares [0.0, 0.25, 0.5, 0.75, 1.0] | answer delays [0, 600] s
+times are means over the askers of the peak, then mean over the seeds, with the lowest and highest seed in brackets;
+an asker that has not reached the edge (or the place just outside) by the end of the run counts with the time spent until then;
+a difference is against the run of the same seed without followers: mean over the seeds +- its standard error
+(standard deviation over the seeds / square root of their number). A difference within two standard errors of zero is not told from noise here.
+
+=== demand factor 1.0, askers multiplied by 1 (the scenario as built); askers: every car trip that starts inside the cell (710 in the peak; 22112 vehicles in the run)
+   without followers: time to the cell's edge 142.1 [135.1, 151.1] s, to the place just outside 223.3 [215.6, 233.3] s, teleports 3.9 [1.0, 6.0], askers not at the edge by the end 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 14.0 [9.0, 20.0] | 140.1 [134.5, 145.7] | -1.9 +- 1.5 | 139.8 [130.6, 148.7] | -0.4 +- 2.2 | 140.3 [135.8, 144.9] | 2.8 [0.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 26.5 [19.0, 35.0] | 139.4 [134.9, 145.1] | -2.7 +- 1.5 | 138.3 [129.6, 149.8] | -1.7 +- 1.4 | 140.3 [133.4, 151.9] | 2.9 [1.0, 5.0] | 0.0 [0.0, 0.0]
+     0.75 | 44.1 [33.0, 53.0] | 139.6 [136.5, 143.3] | -2.4 +- 2.5 | 140.6 [133.6, 146.0] | -2.0 +- 2.8 | 136.6 [126.9, 147.8] | 3.9 [1.0, 7.0] | 0.0 [0.0, 0.0]
+     1.0 | 56.1 [45.0, 69.0] | 139.9 [136.4, 144.6] | -2.2 +- 1.9 | 139.9 [136.4, 144.6] | -2.2 +- 1.9 | - | 3.6 [2.0, 5.0] | 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 13.1 [10.0, 20.0] | 140.7 [136.0, 148.5] | -1.4 +- 1.2 | 141.3 [133.4, 156.9] | +1.1 +- 1.5 | 140.5 [135.5, 146.1] | 3.8 [0.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 30.6 [24.0, 44.0] | 140.6 [133.7, 152.3] | -1.4 +- 2.4 | 140.0 [131.3, 160.3] | +0.1 +- 2.7 | 141.0 [133.3, 153.9] | 3.5 [1.0, 7.0] | 0.0 [0.0, 0.0]
+     0.75 | 45.5 [41.0, 57.0] | 139.8 [136.3, 144.6] | -2.3 +- 1.6 | 140.6 [134.8, 149.5] | -2.0 +- 1.9 | 137.1 [128.8, 148.7] | 3.0 [0.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 59.9 [50.0, 70.0] | 141.8 [135.9, 158.6] | -0.2 +- 2.4 | 141.8 [135.9, 158.6] | -0.2 +- 2.4 | - | 3.2 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 45.0 [35.0, 55.0] | 221.1 [216.7, 225.6] | -2.3 +- 1.6 | 222.4 [214.5, 231.7] | +1.6 +- 2.0 | 220.7 [216.1, 225.3] | 3.0 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 93.0 [83.0, 105.0] | 222.5 [219.3, 226.7] | -0.9 +- 2.6 | 221.2 [212.2, 226.6] | +0.3 +- 2.9 | 223.5 [218.1, 229.7] | 2.8 [2.0, 4.0] | 0.0 [0.0, 0.0]
+     0.75 | 142.4 [126.0, 152.0] | 221.3 [215.8, 225.7] | -2.0 +- 2.8 | 222.4 [217.8, 229.3] | -1.0 +- 3.1 | 218.1 [209.4, 226.5] | 3.6 [2.0, 7.0] | 0.0 [0.0, 0.0]
+     1.0 | 192.5 [184.0, 201.0] | 222.8 [216.6, 227.5] | -0.6 +- 2.6 | 222.8 [216.6, 227.5] | -0.6 +- 2.6 | - | 3.0 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 47.1 [33.0, 61.0] | 222.7 [218.1, 227.4] | -0.7 +- 2.4 | 224.6 [214.2, 235.6] | +3.8 +- 2.5 | 222.1 [216.9, 227.8] | 3.5 [0.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 99.4 [92.0, 107.0] | 226.6 [218.1, 234.4] | +3.2 +- 2.5 | 226.6 [218.1, 240.1] | +5.7 +- 2.6 | 226.3 [218.1, 235.1] | 2.9 [2.0, 5.0] | 0.0 [0.0, 0.0]
+     0.75 | 151.5 [143.0, 162.0] | 224.9 [222.3, 235.0] | +1.6 +- 2.0 | 226.6 [222.0, 235.9] | +3.2 +- 2.2 | 220.1 [213.9, 232.4] | 3.1 [0.0, 5.0] | 0.0 [0.0, 0.0]
+     1.0 | 202.8 [197.0, 212.0] | 228.7 [223.0, 233.1] | +5.4 +- 2.7 | 228.7 [223.0, 233.1] | +5.4 +- 2.7 | - | 3.1 [1.0, 6.0] | 0.0 [0.0, 0.0]
+
+=== demand factor 1.0, askers multiplied by 1 (the scenario as built); askers: car trips that start inside a small-cell footprint (14 in the peak; 22112 vehicles in the run)
+   without followers: time to the cell's edge 128.3 [105.4, 145.6] s, to the place just outside 188.5 [164.1, 203.9] s, teleports 3.9 [1.0, 6.0], askers not at the edge by the end 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 115.3 [57.3, 202.7] | +0.0 +- 0.0 | 130.8 [114.3, 150.8] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 132.0 [83.0, 211.0] | +0.0 +- 0.0 | 130.0 [95.3, 160.4] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 133.9 [94.6, 156.7] | +0.0 +- 0.0 | 119.3 [78.0, 170.0] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | - | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 115.3 [57.3, 202.7] | +0.0 +- 0.0 | 130.8 [114.3, 150.8] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 132.0 [83.0, 211.0] | +0.0 +- 0.0 | 130.0 [95.3, 160.4] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 133.9 [94.6, 156.7] | +0.0 +- 0.0 | 119.3 [78.0, 170.0] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | 128.3 [105.4, 145.6] | +0.0 +- 0.0 | - | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 188.5 [164.1, 203.9] | +0.0 +- 0.0 | 192.6 [119.3, 291.7] | +0.0 +- 0.0 | 187.7 [167.5, 209.5] | 3.9 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.1 [0.0, 1.0] | 189.4 [164.1, 203.9] | +0.8 +- 0.8 | 198.3 [132.7, 288.2] | +1.9 +- 1.9 | 188.3 [141.9, 221.6] | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.1 [0.0, 1.0] | 189.4 [164.1, 203.9] | +0.8 +- 0.8 | 197.2 [152.9, 229.9] | +1.3 +- 1.3 | 174.5 [128.2, 231.5] | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.1 [0.0, 1.0] | 189.4 [164.1, 203.9] | +0.8 +- 0.8 | 189.4 [164.1, 203.9] | +0.8 +- 0.8 | - | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.1 [0.0, 1.0] | 188.0 [164.1, 203.9] | -0.5 +- 0.5 | 193.6 [119.3, 291.7] | +1.0 +- 1.0 | 186.6 [167.5, 209.5] | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.1 [0.0, 1.0] | 188.0 [164.1, 203.9] | -0.5 +- 0.5 | 198.1 [132.7, 288.2] | +1.8 +- 1.8 | 186.6 [141.9, 221.6] | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.1 [0.0, 1.0] | 188.0 [164.1, 203.9] | -0.5 +- 0.5 | 195.6 [152.9, 219.6] | -0.3 +- 0.3 | 173.2 [128.2, 231.5] | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.1 [0.0, 1.0] | 188.0 [164.1, 203.9] | -0.5 +- 0.5 | 188.0 [164.1, 203.9] | -0.5 +- 0.5 | - | 3.8 [1.0, 6.0] | 0.0 [0.0, 0.0]
+
+=== demand factor 1.0, askers multiplied by 2 (a parameter of this check, not demand of the scenario); askers: every car trip that starts inside the cell (1420 in the peak; 22769 vehicles in the run)
+   without followers: time to the cell's edge 254.4 [246.1, 267.6] s, to the place just outside 335.6 [327.7, 348.7] s, teleports 9.1 [4.0, 15.0], askers not at the edge by the end 51.5 [44.0, 58.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 41.6 [33.0, 49.0] | 251.3 [243.0, 266.0] | -3.1 +- 3.7 | 254.4 [236.9, 283.8] | +2.0 +- 4.7 | 250.4 [241.7, 261.0] | 7.1 [3.0, 11.0] | 47.2 [43.0, 55.0]
+     0.5 | 84.5 [70.0, 105.0] | 247.0 [219.6, 265.2] | -7.4 +- 6.2 | 247.7 [219.8, 269.3] | -5.9 +- 6.4 | 246.3 [216.5, 264.0] | 8.6 [4.0, 17.0] | 45.1 [37.0, 53.0]
+     0.75 | 116.8 [98.0, 123.0] | 244.6 [218.2, 262.2] | -9.8 +- 5.0 | 245.7 [214.9, 263.7] | -10.6 +- 5.5 | 241.5 [211.0, 279.6] | 7.6 [3.0, 11.0] | 44.6 [36.0, 53.0]
+     1.0 | 153.9 [141.0, 165.0] | 233.7 [207.2, 267.3] | -20.7 +- 7.0 | 233.7 [207.2, 267.3] | -20.7 +- 7.0 | - | 7.9 [5.0, 11.0] | 37.4 [28.0, 47.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 38.6 [32.0, 44.0] | 254.5 [244.6, 269.9] | +0.1 +- 2.5 | 255.9 [228.5, 292.9] | +3.4 +- 4.1 | 254.2 [240.2, 263.4] | 7.9 [3.0, 12.0] | 47.2 [40.0, 60.0]
+     0.5 | 75.1 [60.0, 89.0] | 246.2 [210.0, 267.8] | -8.1 +- 6.4 | 246.4 [197.3, 274.2] | -7.2 +- 7.3 | 246.1 [222.6, 262.1] | 11.5 [4.0, 30.0] | 44.4 [37.0, 53.0]
+     0.75 | 108.4 [91.0, 122.0] | 244.8 [223.2, 260.8] | -9.6 +- 3.7 | 247.0 [225.0, 263.7] | -9.2 +- 3.8 | 238.3 [207.7, 277.2] | 8.0 [6.0, 12.0] | 46.6 [43.0, 50.0]
+     1.0 | 150.8 [124.0, 179.0] | 239.6 [202.8, 265.9] | -14.8 +- 9.4 | 239.6 [202.8, 265.9] | -14.8 +- 9.4 | - | 8.6 [5.0, 13.0] | 40.4 [28.0, 52.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 104.2 [94.0, 111.0] | 335.0 [315.2, 350.2] | -0.5 +- 4.8 | 336.5 [317.4, 365.0] | +2.7 +- 4.6 | 334.7 [313.5, 351.0] | 9.6 [4.0, 17.0] | 50.4 [39.0, 60.0]
+     0.5 | 219.1 [211.0, 234.0] | 327.4 [304.8, 341.6] | -8.2 +- 4.1 | 328.0 [311.9, 346.0] | -7.0 +- 5.8 | 326.8 [297.7, 343.1] | 6.0 [4.0, 9.0] | 44.8 [43.0, 47.0]
+     0.75 | 340.6 [326.0, 360.0] | 323.0 [277.0, 349.9] | -12.6 +- 8.9 | 326.1 [274.8, 345.9] | -11.3 +- 9.4 | 313.8 [283.8, 361.8] | 7.8 [5.0, 14.0] | 42.4 [29.0, 48.0]
+     1.0 | 436.4 [419.0, 455.0] | 313.7 [287.8, 336.6] | -21.9 +- 7.5 | 313.7 [287.8, 336.6] | -21.9 +- 7.5 | - | 8.5 [6.0, 12.0] | 34.4 [8.0, 46.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 105.0 [95.0, 117.0] | 335.6 [326.4, 344.4] | +0.0 +- 2.9 | 342.3 [320.1, 353.4] | +8.5 +- 3.9 | 333.7 [318.8, 343.5] | 6.9 [5.0, 15.0] | 49.0 [44.0, 58.0]
+     0.5 | 213.1 [191.0, 229.0] | 336.7 [321.1, 349.3] | +1.2 +- 4.5 | 339.8 [322.8, 360.6] | +4.7 +- 5.7 | 333.7 [316.6, 351.5] | 9.2 [3.0, 13.0] | 51.6 [40.0, 65.0]
+     0.75 | 318.5 [303.0, 335.0] | 340.5 [336.4, 345.7] | +4.9 +- 2.7 | 344.0 [337.1, 350.7] | +6.5 +- 3.0 | 330.3 [305.9, 343.3] | 10.5 [5.0, 15.0] | 47.0 [41.0, 56.0]
+     1.0 | 430.2 [402.0, 453.0] | 332.3 [284.0, 355.0] | -3.2 +- 9.7 | 332.3 [284.0, 355.0] | -3.2 +- 9.7 | - | 10.6 [4.0, 21.0] | 44.8 [32.0, 59.0]
+
+=== demand factor 1.0, askers multiplied by 2 (a parameter of this check, not demand of the scenario); askers: car trips that start inside a small-cell footprint (28 in the peak; 22134 vehicles in the run)
+   without followers: time to the cell's edge 125.9 [113.2, 137.1] s, to the place just outside 185.4 [173.2, 196.4] s, teleports 3.9 [1.0, 8.0], askers not at the edge by the end 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 125.8 [88.6, 166.3] | +0.0 +- 0.0 | 127.2 [109.2, 142.7] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 122.5 [91.0, 157.6] | +0.0 +- 0.0 | 130.6 [124.0, 139.5] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 128.9 [106.3, 156.1] | +0.0 +- 0.0 | 119.2 [93.2, 160.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | - | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 125.8 [88.6, 166.3] | +0.0 +- 0.0 | 127.2 [109.2, 142.7] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 122.5 [91.0, 157.6] | +0.0 +- 0.0 | 130.6 [124.0, 139.5] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 128.9 [106.3, 156.1] | +0.0 +- 0.0 | 119.2 [93.2, 160.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | 125.9 [113.2, 137.1] | +0.0 +- 0.0 | - | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 192.2 [144.1, 249.3] | +0.0 +- 0.0 | 184.9 [162.9, 201.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 181.9 [141.2, 218.2] | +0.0 +- 0.0 | 189.7 [178.1, 202.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 188.5 [166.0, 219.2] | +0.0 +- 0.0 | 178.7 [142.5, 222.8] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.1 [0.0, 1.0] | 186.6 [173.2, 201.6] | +1.2 +- 1.2 | 186.6 [173.2, 201.6] | +1.2 +- 1.2 | - | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 192.2 [144.1, 249.3] | +0.0 +- 0.0 | 184.9 [162.9, 201.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 181.9 [141.2, 218.2] | +0.0 +- 0.0 | 189.7 [178.1, 202.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 188.5 [166.0, 219.2] | +0.0 +- 0.0 | 178.7 [142.5, 222.8] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | 185.4 [173.2, 196.4] | +0.0 +- 0.0 | - | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+
+=== demand factor 1.0, askers multiplied by 3 (a parameter of this check, not demand of the scenario); askers: every car trip that starts inside the cell (2130 in the peak; 23342 vehicles in the run)
+   without followers: time to the cell's edge 380.1 [373.4, 387.0] s, to the place just outside 463.7 [457.1, 470.2] s, teleports 44.8 [23.0, 63.0], askers not at the edge by the end 153.6 [151.0, 159.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 65.2 [56.0, 81.0] | 370.7 [350.7, 382.4] | -9.3 +- 3.7 | 357.1 [307.0, 423.2] | -12.1 +- 3.9 | 375.4 [362.2, 388.9] | 40.8 [20.0, 60.0] | 154.6 [147.0, 162.0]
+     0.5 | 134.2 [124.0, 150.0] | 354.7 [336.2, 360.9] | -25.3 +- 3.2 | 349.0 [328.2, 372.8] | -25.3 +- 4.2 | 360.1 [344.2, 377.5] | 25.4 [16.0, 35.0] | 150.9 [143.0, 158.0]
+     0.75 | 196.0 [157.0, 226.0] | 351.0 [343.5, 368.3] | -29.1 +- 2.2 | 354.0 [342.9, 372.7] | -29.0 +- 2.3 | 341.9 [316.9, 355.6] | 35.1 [21.0, 56.0] | 149.1 [141.0, 158.0]
+     1.0 | 266.1 [257.0, 285.0] | 353.4 [334.7, 378.6] | -26.7 +- 5.2 | 353.4 [334.7, 378.6] | -26.7 +- 5.2 | - | 25.9 [8.0, 62.0] | 148.5 [140.0, 156.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 66.2 [54.0, 74.0] | 368.2 [353.8, 384.0] | -11.8 +- 4.8 | 358.3 [316.1, 418.7] | -10.9 +- 4.8 | 371.7 [358.7, 383.8] | 35.9 [16.0, 52.0] | 153.2 [140.0, 162.0]
+     0.5 | 123.0 [111.0, 142.0] | 359.3 [347.2, 372.3] | -20.8 +- 3.8 | 352.6 [336.1, 372.0] | -21.6 +- 4.3 | 365.5 [342.3, 394.3] | 32.2 [12.0, 50.0] | 151.8 [145.0, 157.0]
+     0.75 | 183.1 [166.0, 203.0] | 361.4 [344.1, 381.1] | -18.7 +- 4.5 | 364.3 [340.8, 382.9] | -18.8 +- 4.3 | 352.8 [327.0, 382.6] | 31.5 [15.0, 52.0] | 151.5 [146.0, 160.0]
+     1.0 | 247.6 [227.0, 275.0] | 367.4 [355.4, 388.4] | -12.6 +- 3.6 | 367.4 [355.4, 388.4] | -12.6 +- 3.6 | - | 39.5 [17.0, 65.0] | 147.0 [131.0, 159.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 188.1 [176.0, 215.0] | 451.1 [438.2, 461.1] | -12.7 +- 3.9 | 435.3 [401.0, 473.8] | -18.3 +- 5.3 | 456.4 [429.1, 478.1] | 41.0 [10.0, 71.0] | 154.8 [149.0, 161.0]
+     0.5 | 363.4 [351.0, 375.0] | 437.2 [417.9, 453.6] | -26.5 +- 5.5 | 432.4 [413.2, 461.9] | -26.2 +- 5.5 | 441.6 [413.1, 466.0] | 23.2 [4.0, 49.0] | 150.5 [136.0, 159.0]
+     0.75 | 534.8 [511.0, 562.0] | 429.7 [395.5, 454.5] | -34.1 +- 7.5 | 433.4 [399.2, 458.0] | -33.7 +- 7.3 | 418.6 [384.8, 465.7] | 18.1 [11.0, 26.0] | 148.0 [128.0, 167.0]
+     1.0 | 707.4 [674.0, 733.0] | 418.6 [391.6, 442.5] | -45.1 +- 7.2 | 418.6 [391.6, 442.5] | -45.1 +- 7.2 | - | 14.9 [8.0, 24.0] | 135.8 [124.0, 149.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 174.8 [157.0, 194.0] | 459.5 [441.0, 483.8] | -4.2 +- 4.8 | 448.9 [406.3, 506.7] | -4.6 +- 5.8 | 463.1 [444.3, 493.2] | 46.1 [24.0, 74.0] | 155.6 [150.0, 167.0]
+     0.5 | 352.0 [316.0, 376.0] | 456.8 [439.0, 467.1] | -6.9 +- 3.7 | 453.3 [434.5, 472.6] | -5.3 +- 4.7 | 459.9 [431.7, 479.4] | 41.9 [13.0, 64.0] | 156.0 [150.0, 160.0]
+     0.75 | 525.2 [497.0, 556.0] | 456.8 [440.3, 469.2] | -6.9 +- 4.2 | 460.6 [438.1, 478.4] | -6.4 +- 4.2 | 445.4 [427.4, 463.4] | 40.6 [27.0, 52.0] | 157.9 [149.0, 167.0]
+     1.0 | 707.1 [674.0, 745.0] | 450.2 [428.8, 482.9] | -13.5 +- 7.2 | 450.2 [428.8, 482.9] | -13.5 +- 7.2 | - | 35.8 [11.0, 66.0] | 155.0 [150.0, 164.0]
+
+=== demand factor 1.0, askers multiplied by 3 (a parameter of this check, not demand of the scenario); askers: car trips that start inside a small-cell footprint (42 in the peak; 22139 vehicles in the run)
+   without followers: time to the cell's edge 119.2 [108.8, 126.2] s, to the place just outside 179.3 [167.1, 184.8] s, teleports 3.5 [1.0, 6.0], askers not at the edge by the end 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 115.2 [88.2, 141.6] | +0.0 +- 0.0 | 121.5 [106.6, 132.8] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 117.6 [95.8, 134.7] | +0.0 +- 0.0 | 122.3 [99.9, 146.9] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 123.3 [114.0, 128.7] | +0.0 +- 0.0 | 106.7 [80.3, 146.9] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | - | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   A. same edge road, way inside the cell: time to the cell's edge; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 115.2 [88.2, 141.6] | +0.0 +- 0.0 | 121.5 [106.6, 132.8] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 117.6 [95.8, 134.7] | +0.0 +- 0.0 | 122.3 [99.9, 146.9] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 123.3 [114.0, 128.7] | +0.0 +- 0.0 | 106.7 [80.3, 146.9] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.0 [0.0, 0.0] | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | 119.2 [108.8, 126.2] | +0.0 +- 0.0 | - | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 0 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.2 [0.0, 1.0] | 180.0 [167.1, 184.8] | +0.6 +- 0.4 | 181.4 [144.2, 217.3] | +1.8 +- 1.4 | 180.9 [162.7, 193.4] | 3.9 [1.0, 8.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.2 [0.0, 1.0] | 180.0 [167.1, 184.8] | +0.7 +- 0.5 | 180.5 [149.6, 197.2] | +2.0 +- 1.3 | 181.2 [157.2, 213.1] | 3.8 [1.0, 7.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.4 [0.0, 1.0] | 180.4 [170.1, 184.8] | +1.1 +- 0.5 | 184.2 [172.3, 190.9] | +1.2 +- 0.7 | 169.0 [137.7, 212.6] | 3.6 [1.0, 7.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.4 [0.0, 1.0] | 180.4 [170.1, 184.8] | +1.1 +- 0.5 | 180.4 [170.1, 184.8] | +1.1 +- 0.5 | - | 3.6 [1.0, 7.0] | 0.0 [0.0, 0.0]
+   B. same place just outside, any edge road: time to that place; answer delay 600 s
+     share of followers | routes changed | all askers s | difference s | followers s | difference of the same askers s | other askers s | teleports | askers not there by the end
+     0.25 | 0.0 [0.0, 0.0] | 179.3 [167.1, 184.8] | +0.0 +- 0.0 | 179.6 [144.2, 213.2] | +0.0 +- 0.0 | 180.7 [162.7, 193.4] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.5 | 0.1 [0.0, 1.0] | 179.9 [167.1, 186.5] | +0.5 +- 0.5 | 179.4 [149.6, 193.6] | +0.8 +- 0.8 | 181.8 [158.1, 213.1] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     0.75 | 0.1 [0.0, 1.0] | 179.9 [167.1, 186.5] | +0.5 +- 0.5 | 183.6 [172.3, 189.6] | +0.6 +- 0.6 | 168.4 [137.4, 212.6] | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+     1.0 | 0.1 [0.0, 1.0] | 179.9 [167.1, 186.5] | +0.5 +- 0.5 | 179.9 [167.1, 186.5] | +0.5 +- 0.5 | - | 3.5 [1.0, 6.0] | 0.0 [0.0, 0.0]
+
+=== other pictures of the state: demand factor 1.0, askers as built, every asker of the cell follows, answer delay 0 s;
+    difference against the run of the same seed without followers, mean over the seeds +- standard error
+    without followers: time to the cell's edge 142.1 [135.1, 151.1] s, to the place just outside 223.3 [215.6, 233.3] s, teleports 3.9 [1.0, 6.0], askers not at the edge by the end 0.0 [0.0, 0.0]
+    how the mean speed of an edge is taken | window s | A. time to the cell's edge: all askers s | difference s | routes changed | B. time to the place just outside: all askers s | difference s | routes changed | teleports (A, B)
+    step-mean | 90 | 139.9 [136.4, 144.6] | -2.2 +- 1.9 | 56.1 [45.0, 69.0] | 222.8 [216.6, 227.5] | -0.6 +- 2.6 | 192.5 [184.0, 201.0] | 3.6 [2.0, 5.0], 3.0 [1.0, 6.0]
+    the speed limits, no state (control) | - | 138.4 [135.4, 144.2] | -3.6 +- 1.4 | 49.0 [49.0, 49.0] | 231.4 [219.7, 238.7] | +8.0 +- 2.3 | 175.0 [175.0, 175.0] | 2.9 [1.0, 6.0], 3.8 [1.0, 7.0]
+    step-mean | 180 | 141.7 [136.3, 152.8] | -0.4 +- 0.9 | 51.5 [44.0, 64.0] | 224.7 [219.4, 229.5] | +1.4 +- 2.1 | 181.0 [172.0, 193.0] | 4.8 [1.0, 8.0], 3.0 [1.0, 5.0]
+    vehicle-weighted | 90 | 139.0 [134.1, 142.5] | -3.1 +- 1.6 | 64.1 [56.0, 77.0] | 223.0 [218.8, 226.2] | -0.4 +- 3.1 | 207.1 [196.0, 223.0] | 3.1 [2.0, 5.0], 3.4 [1.0, 7.0]
+    vehicle-weighted | 180 | 138.1 [135.4, 141.2] | -3.9 +- 2.2 | 49.0 [42.0, 57.0] | 221.1 [217.3, 225.2] | -2.2 +- 2.2 | 186.8 [176.0, 203.0] | 3.1 [0.0, 5.0], 3.1 [1.0, 6.0]
+    vehicle-weighted | 600 | 140.8 [134.4, 153.8] | -1.2 +- 1.2 | 39.5 [33.0, 45.0] | 221.8 [217.8, 226.6] | -1.5 +- 2.0 | 163.2 [155.0, 179.0] | 3.2 [1.0, 5.0], 3.9 [0.0, 7.0]
+    vehicle-weighted | 1800 | 140.0 [134.8, 146.3] | -2.1 +- 1.3 | 32.4 [28.0, 36.0] | 221.8 [216.5, 231.3] | -1.6 +- 2.0 | 153.0 [142.0, 169.0] | 4.4 [1.0, 9.0], 3.8 [1.0, 7.0]
+
+=== other pictures of the state: demand factor 1.25, askers as built, every asker of the cell follows, answer delay 0 s;
+    difference against the run of the same seed without followers, mean over the seeds +- standard error
+    without followers: time to the cell's edge 379.4 [349.7, 427.9] s, to the place just outside 478.2 [438.2, 547.7] s, teleports 137.1 [77.0, 237.0], askers not at the edge by the end 55.4 [48.0, 64.0]
+    how the mean speed of an edge is taken | window s | A. time to the cell's edge: all askers s | difference s | routes changed | B. time to the place just outside: all askers s | difference s | routes changed | teleports (A, B)
+    step-mean | 90 | 373.8 [333.5, 445.3] | -5.7 +- 8.6 | 86.5 [75.0, 106.0] | 456.1 [404.8, 481.2] | -22.1 +- 12.2 | 310.6 [289.0, 334.0] | 132.0 [97.0, 247.0], 136.8 [75.0, 201.0]
+    the speed limits, no state (control) | - | 371.1 [349.9, 387.1] | -8.3 +- 9.0 | 54.5 [54.0, 55.0] | 486.6 [467.1, 530.7] | +8.4 +- 15.6 | 190.5 [189.0, 192.0] | 149.2 [112.0, 208.0], 149.6 [95.0, 212.0]
+    step-mean | 180 | 369.3 [347.3, 391.2] | -10.2 +- 7.0 | 79.2 [69.0, 90.0] | 447.6 [419.9, 480.8] | -30.6 +- 15.2 | 291.6 [249.0, 340.0] | 121.8 [78.0, 218.0], 127.0 [63.0, 159.0]
+    vehicle-weighted | 90 | 368.5 [321.1, 425.8] | -10.9 +- 7.5 | 94.1 [84.0, 106.0] | 449.5 [409.9, 507.5] | -28.7 +- 8.7 | 335.2 [314.0, 365.0] | 139.1 [100.0, 225.0], 122.1 [84.0, 261.0]
+    vehicle-weighted | 180 | 369.6 [340.9, 404.1] | -9.8 +- 3.4 | 88.8 [65.0, 103.0] | 447.2 [411.2, 522.3] | -31.0 +- 8.3 | 311.8 [279.0, 346.0] | 115.6 [65.0, 186.0], 134.2 [62.0, 250.0]
+    vehicle-weighted | 600 | 360.2 [339.1, 389.7] | -19.2 +- 11.1 | 69.1 [55.0, 86.0] | 438.2 [406.1, 484.1] | -40.0 +- 12.3 | 290.2 [256.0, 340.0] | 126.8 [85.0, 170.0], 112.4 [83.0, 221.0]
+    vehicle-weighted | 1800 | 380.6 [338.1, 444.9] | +1.2 +- 5.2 | 67.1 [53.0, 84.0] | 430.5 [394.1, 478.1] | -47.7 +- 8.1 | 289.8 [242.0, 342.0] | 148.0 [82.0, 283.0], 106.5 [64.0, 198.0]

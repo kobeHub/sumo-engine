@@ -1,0 +1,661 @@
+place	name	lon	lat
+suburb	Karlshorst	13.523585	52.484340
+suburb	Schmöckwitz	13.648855	52.375665
+suburb	Adlershof	13.547550	52.437893
+suburb	Bohnsdorf	13.570665	52.402243
+suburb	Schöneberg	13.355190	52.482157
+suburb	Niederschöneweide	13.517877	52.454820
+suburb	Oberschöneweide	13.523476	52.462456
+suburb	Wilmersdorf	13.320330	52.487115
+suburb	Schmargendorf	13.292996	52.478902
+suburb	Charlottenburg	13.309683	52.515747
+suburb	Westend	13.255666	52.513321
+suburb	Halensee	13.292999	52.497226
+suburb	Grunewald	13.263754	52.487347
+suburb	Wartenberg	13.517582	52.575395
+suburb	Mahlsdorf	13.613162	52.508699
+suburb	Blankenburg	13.453383	52.593892
+quarter	Biesdorf-Nord	13.555406	52.523621
+suburb	Blankenfelde	13.388447	52.618627
+suburb	Friedrichshagen	13.626272	52.449380
+suburb	Zehlendorf	13.258930	52.434322
+suburb	Gatow	13.180134	52.485641
+suburb	Dahlem	13.281098	52.457380
+suburb	Friedenau	13.329642	52.472075
+suburb	Steglitz	13.322287	52.457257
+suburb	Kladow	13.140052	52.460293
+quarter	Tegelort	13.229525	52.572215
+suburb	Tegel	13.279046	52.587389
+suburb	Buckow	13.428950	52.418662
+suburb	Staaken	13.143367	52.532271
+suburb	Heiligensee	13.229579	52.612255
+suburb	Frohnau	13.287866	52.632392
+suburb	Lichterfelde	13.313864	52.437293
+suburb	Neukölln	13.435350	52.481150
+suburb	Hermsdorf	13.311031	52.618334
+suburb	Lübars	13.353020	52.614647
+suburb	Wittenau	13.323320	52.591237
+suburb	Charlottenburg-Nord	13.296266	52.540525
+suburb	Siemensstadt	13.256893	52.539808
+quarter	Biesdorf-Süd	13.560663	52.498534
+suburb	Marzahn	13.563142	52.542948
+neighbourhood	Friedrichsfelde Ost	13.530865	52.520578
+suburb	Friedrichsfelde	13.520546	52.502936
+suburb	Reinickendorf	13.345596	52.571186
+suburb	Borsigwalde	13.302274	52.584062
+suburb	Waidmannslust	13.322533	52.608035
+quarter	Schönholz	13.380638	52.574818
+suburb	Wedding	13.348165	52.548949
+suburb	Märkisches Viertel	13.356532	52.599312
+suburb	Konradshöhe	13.223198	52.585684
+neighbourhood	Saatwinkel	13.246400	52.562013
+suburb	Tiergarten	13.357260	52.509778
+suburb	Hansaviertel	13.341872	52.519123
+suburb	Falkenhagener Feld	13.166894	52.552403
+suburb	Haselhorst	13.231156	52.541323
+suburb	Wilhelmsruh	13.362206	52.588012
+neighbourhood	Schulzendorf	13.256304	52.608122
+suburb	Buch	13.499929	52.636672
+suburb	Altglienicke	13.542586	52.411865
+suburb	Rosenthal	13.375519	52.598319
+suburb	Niederschönhausen	13.401397	52.585806
+suburb	Gropiusstadt	13.466183	52.424949
+suburb	Mitte	13.404060	52.517885
+suburb	Gesundbrunnen	13.384846	52.550920
+suburb	Prenzlauer Berg	13.428565	52.539847
+suburb	Französisch Buchholz	13.428110	52.610513
+suburb	Wilhelmstadt	13.197346	52.518917
+suburb	Britz	13.442340	52.448332
+quarter	Schönow	13.270713	52.410827
+neighbourhood	Neubabelsberg	13.112648	52.402093
+suburb	Lankwitz	13.345486	52.433698
+suburb	Nikolassee	13.198145	52.426249
+suburb	Grünau	13.580563	52.415427
+suburb	Alt-Treptow	13.459874	52.492563
+suburb	Plänterwald	13.478808	52.479544
+suburb	Friedrichshain	13.450290	52.512215
+suburb	Kreuzberg	13.411914	52.497644
+suburb	Baumschulenweg	13.481548	52.461694
+neighbourhood	Bahnhofsiedlung	13.749129	52.436959
+suburb	Klein Glienicke	13.102565	52.409442
+suburb	Köpenick	13.575415	52.445049
+suburb	Rummelsburg	13.483514	52.501370
+suburb	Seehof	13.288599	52.408209
+suburb	Johannisthal	13.504547	52.445911
+suburb	Lichtenberg	13.495046	52.519672
+suburb	Weißensee	13.463002	52.554619
+neighbourhood	Die Hufen im Seefelde	13.542583	52.391676
+suburb	Sacrow	13.101175	52.432557
+suburb	Alt-Hohenschönhausen	13.502549	52.550409
+suburb	Stadtrandsiedlung Malchow	13.463285	52.571019
+suburb	Biesdorf	13.555013	52.510992
+neighbourhood	Friedrichswerder	13.398148	52.514498
+quarter	Dorotheenstadt	13.388447	52.518661
+quarter	Friedrichstadt	13.389904	52.509749
+quarter	Luisenstadt	13.415880	52.507184
+quarter	Spandauer Vorstadt	13.399544	52.525751
+neighbourhood	Scheunenviertel	13.407867	52.525807
+suburb	Wannsee	13.158937	52.421148
+suburb	Hakenfelde	13.196769	52.560991
+suburb	Fennpfuhl	13.473469	52.528785
+suburb	Hellersdorf	13.604873	52.536696
+suburb	Malchow	13.482093	52.579867
+suburb	Neu-Hohenschönhausen	13.514065	52.566331
+suburb	Falkenberg	13.540030	52.569300
+neighbourhood	Rixdorf	13.445609	52.474095
+quarter	Giesensdorf	13.311195	52.421091
+borough	Mitte	13.388822	52.517012
+borough	Friedrichshain-Kreuzberg	13.444285	52.501115
+suburb	Heinersdorf	13.437015	52.572825
+suburb	Pankow	13.406333	52.567178
+suburb	Karow	13.483698	52.613239
+suburb	Müggelheim	13.664349	52.412967
+suburb	Kaulsdorf	13.580990	52.510132
+suburb	Lichtenrade	13.405791	52.396083
+suburb	Mariendorf	13.390028	52.440080
+suburb	Marienfelde	13.366592	52.412577
+suburb	Tempelhof	13.386448	52.463292
+suburb	Moabit	13.342542	52.530102
+suburb	Rahnsdorf	13.701802	52.435873
+neighbourhood	Postsiedlung	13.475502	52.411229
+quarter	Nordisches Viertel	13.407290	52.552365
+suburb	Rudow	13.498618	52.414680
+borough	Reinickendorf	13.295287	52.604763
+suburb	Spandau	13.197792	52.535788
+borough	Pankow	13.435316	52.597917
+borough	Lichtenberg	13.511893	52.532161
+borough	Marzahn-Hellersdorf	13.587663	52.522523
+borough	Neukölln	13.461765	52.445967
+borough	Steglitz-Zehlendorf	13.229974	52.429205
+borough	Treptow-Köpenick	13.600185	52.417893
+quarter	Donaukiez	13.433869	52.483503
+quarter	Flughafenkiez	13.429945	52.481660
+quarter	Kungerkiez	13.447374	52.490200
+quarter	Reuterkiez	13.429626	52.489437
+neighbourhood	Rollbergsiedlung	13.433014	52.476868
+quarter	Komponistenviertel	13.457653	52.548321
+neighbourhood	Eiche Süd	13.593485	52.550162
+quarter	Mahlsdorf Nord	13.631658	52.522973
+quarter	Mahlsdorf Süd	13.611831	52.487654
+quarter	Sprengelkiez	13.356980	52.542215
+neighbourhood	Gartenstadt Falkenberg	13.565691	52.410965
+neighbourhood	Siedlung Grüneck	13.527088	52.413901
+neighbourhood	Stadtquartier Friesenstraße	13.392749	52.485407
+quarter	Kollwitzkiez	13.418925	52.534576
+neighbourhood	Cité Pasteur	13.304484	52.556496
+quarter	Afrikanisches Viertel	13.339327	52.554284
+quarter	Brüsseler Kiez	13.351976	52.546344
+quarter	Leopoldkiez	13.360917	52.551513
+quarter	Kaulsdorf Süd	13.577059	52.493544
+neighbourhood	Müggelhort	13.675855	52.431183
+neighbourhood	Gensinger Viertel	13.530278	52.512411
+neighbourhood	Richardkiez	13.445407	52.473704
+quarter	Schillerkiez	13.422278	52.476496
+neighbourhood	Fischerinsel	13.407340	52.513446
+neighbourhood	Reihenhäuser Kalinka	13.527750	52.511055
+neighbourhood	Kolonie Alpenberge	13.524257	52.638410
+neighbourhood	Schwanebeck West	13.522983	52.631330
+quarter	Südende	13.353667	52.449576
+neighbourhood	Spindlersfeld	13.564485	52.448464
+quarter	Weiße Siedlung	13.465655	52.474060
+neighbourhood	Böhmisches Dorf	13.444623	52.475977
+neighbourhood	Cité Guynemer	13.298890	52.567635
+neighbourhood	Cité Joffre	13.309454	52.553142
+neighbourhood	Altstadt Köpenick	13.576966	52.446694
+quarter	Schweizer Viertel	13.296728	52.425715
+quarter	Gartenstadt Neu-Tempelhof	13.381323	52.476357
+quarter	Stralau	13.471181	52.495052
+neighbourhood	Holzhauser Markt	13.311516	52.582337
+quarter	Dammvorstadt	13.576645	52.454932
+neighbourhood	Botschaftsviertel	13.354788	52.507910
+quarter	Grüne Stadt	13.439191	52.535497
+quarter	Winsviertel	13.425715	52.534423
+neighbourhood	Blumenviertel	13.458158	52.534166
+quarter	Bötzowkiez	13.434331	52.531912
+neighbourhood	Barnimkiez	13.425066	52.525620
+quarter	Hausburgviertel	13.452842	52.523561
+quarter	Samariterviertel	13.465502	52.517283
+neighbourhood	Albrechts Teerofen	13.161627	52.395767
+quarter	Stolpe (Wannsee)	13.141389	52.412500
+neighbourhood	Nikolskoe	13.117115	52.424283
+neighbourhood	Blumenwinkel	13.448784	52.567405
+quarter	Gleimviertel	13.407609	52.547270
+quarter	Rote Insel	13.361776	52.483074
+neighbourhood	Spreeeck	13.732340	52.416476
+suburb	Schlachtensee	13.214100	52.438460
+neighbourhood	Siedlung Obstallee	13.167744	52.520767
+neighbourhood	Rudolf-Wissell-Siedlung	13.159768	52.522722
+quarter	Heerstraße Nord	13.163071	52.521628
+quarter	Englisches Viertel	13.345319	52.557701
+quarter	Helmholtzkiez	13.419032	52.543039
+neighbourhood	Invalidensiedlung	13.284202	52.657917
+quarter	Heimatviertel	13.522789	52.486016
+neighbourhood	Parkstadt Karlshorst	13.509526	52.482156
+quarter	Bismarckviertel	13.338375	52.462421
+quarter	Europacity	13.369190	52.528899
+neighbourhood	Buch III Nord	13.501168	52.634746
+neighbourhood	Buch II	13.500461	52.629832
+neighbourhood	Buch I	13.497364	52.625373
+neighbourhood	Buch IV	13.492611	52.627494
+neighbourhood	Buch III Süd	13.495080	52.632224
+neighbourhood	Nordbahnkiez	13.389963	52.564767
+quarter	Tiroler Viertel	13.407124	52.560265
+quarter	Mühlenviertel	13.447215	52.542258
+neighbourhood	Getreideviertel	13.559851	52.519745
+neighbourhood	Havelufer-Quartier	13.210441	52.557124
+neighbourhood	Gartenstadt Atlantic	13.388413	52.550934
+neighbourhood	Bremer Höhe	13.414373	52.544614
+quarter	Komponistenviertel	13.334099	52.438566
+neighbourhood	Maxgärten	13.366564	52.549632
+neighbourhood	Neu-Buckow	13.410754	52.420981
+neighbourhood	Buckow-Nord	13.467525	52.434565
+quarter	Berlin-Ahrensfelde	13.567187	52.569081
+neighbourhood	Siedlung Wendenheide	13.555271	52.446544
+neighbourhood	Wasserstadt Spindlersfeld	13.564839	52.451022
+neighbourhood	Kietzer Vorstadt	13.579682	52.440525
+neighbourhood	Siedlung Kämmereiheide	13.599286	52.443836
+quarter	Salvador-Allende-Viertel II	13.601489	52.439971
+quarter	Kietzer Feld	13.589205	52.432558
+quarter	Dammfeld	13.577716	52.462922
+neighbourhood	Piepertswinkel	13.570262	52.470281
+quarter	Rudolfkiez	13.457894	52.500799
+neighbourhood	Wolfsgarten	13.590843	52.465805
+neighbourhood	Falkenberg	13.564841	52.403115
+quarter	Kosmosviertel	13.525709	52.402957
+neighbourhood	Hirschgarten	13.605237	52.453538
+neighbourhood	Siedlung Müggeleck	13.680649	52.438154
+neighbourhood	Ilse-Kiez	13.517951	52.489475
+quarter	Prinzenviertel	13.519341	52.481062
+quarter	Weitlingkiez	13.499957	52.505459
+quarter	Landstadt Gatow	13.129093	52.472996
+borough	Tempelhof-Schöneberg	13.389331	52.448771
+borough	Charlottenburg-Wilmersdorf	13.284268	52.501792
+neighbourhood	Harzer Kiez	13.451735	52.480666
+neighbourhood	Campus Efeuweg	13.471863	52.427950
+neighbourhood	Neuland II	13.437606	52.431310
+neighbourhood	Neuland I	13.443046	52.428313
+quarter	Buckow 1	13.426441	52.420239
+quarter	Buckow 2	13.463626	52.438043
+neighbourhood	Siedlung Marienwerder	13.422532	52.420422
+neighbourhood	Gartenheimsiedlung Grenzland	13.395136	52.414393
+neighbourhood	Arkenberge	13.401636	52.640928
+neighbourhood	Steinstücken	13.129703	52.389503
+neighbourhood	Wohngebiet Landsberger Tor	13.573557	52.542674
+neighbourhood	Weiße Taube	13.510374	52.536722
+neighbourhood	Quartier HUGOS	13.410072	52.440406
+neighbourhood	Grünau-Ost	13.588103	52.409677
+neighbourhood	Wohnstadt Carl Legien	13.432798	52.546565
+neighbourhood	Siedlung am Schillerpark	13.349539	52.560134
+quarter	Hufeisensiedlung	13.447352	52.448232
+neighbourhood	Krugpfuhlsiedlung	13.452207	52.448890
+quarter	Thermometersiedlung	13.315151	52.413476
+neighbourhood	Weiße Stadt	13.351733	52.568727
+quarter	Schwarzwaldsiedlung	13.333457	52.608473
+neighbourhood	Siedlung Daheim	13.398696	52.428247
+neighbourhood	Stadtrandsiedlung Marienfelde I	13.351103	52.405076
+quarter	Großwohnsiedlung Waldsassener Straße	13.352483	52.410952
+neighbourhood	Wohnpark Mariendorf	13.377764	52.443540
+quarter	John-Locke-Siedlung	13.400630	52.392865
+quarter	Volksparksiedlung Lichtenrade	13.420169	52.392106
+quarter	Großsiedlung Kamenzer Damm	13.358928	52.431936
+neighbourhood	Buckower Felder	13.435716	52.415240
+neighbourhood	Hans-Martin-Helbich-Siedlung	13.433813	52.418021
+quarter	Neues Gartenfeld	13.242678	52.551404
+quarter	Paul-Hertz-Siedlung	13.298907	52.537503
+neighbourhood	Buckower Höfe	13.444177	52.418824
+neighbourhood	Waterkant	13.225744	52.557480
+quarter	Oberspree	13.535425	52.451138
+quarter	Salvador-Allende-Viertel I	13.590606	52.443787
+quarter	Köllnische Vorstadt	13.567117	52.443795
+quarter	Louise-Schröder-Siedlung	13.152502	52.532005
+quarter	Schillerhöhe	13.359137	52.558735
+quarter	High-Deck-Siedlung	13.474447	52.464082
+neighbourhood	Pfarrland-Siedlung	13.514777	52.417255
+neighbourhood	Spring-Siedlung	13.399541	52.500952
+neighbourhood	Eichenring	13.509718	52.623135
+neighbourhood	Kietz	13.576830	52.442595
+neighbourhood	Siedlung an der Waßmannsdorfer Chaussee	13.494295	52.406580
+quarter	Wendenschloß	13.590623	52.420285
+quarter	Kölner Viertel	13.541915	52.403236
+quarter	Waldsiedlung Krumme Lanke	13.240230	52.448945
+neighbourhood	Gartenstadt Zehlendorf	13.250590	52.426913
+quarter	Freie Scholle	13.301180	52.601716
+quarter	Tiefwerder	13.209815	52.519710
+quarter	Friedrich-Wilhelm-Stadt	13.379435	52.522706
+neighbourhood	Alt-Kladow	13.144079	52.453199
+neighbourhood	Alt-Staaken	13.140413	52.530455
+neighbourhood	Alt-Marzahn	13.559868	52.543578
+quarter	Kissingenviertel	13.422733	52.567215
+neighbourhood	Alt-Buckow	13.432637	52.422501
+neighbourhood	Göhrener Ei	13.421323	52.540969
+neighbourhood	Große Lettekolonie	13.370195	52.563273
+neighbourhood	Kleine Lettekolonie	13.373805	52.562000
+neighbourhood	Nikolaiviertel	13.406773	52.516787
+neighbourhood	Alt-Biesdorf	13.554996	52.509074
+quarter	Onkel Toms Hütte	13.256832	52.450331
+neighbourhood	Alt-Kaulsdorf	13.581070	52.507968
+neighbourhood	Alt-Lichtenrade	13.409967	52.391363
+neighbourhood	Alt-Mariendorf	13.387162	52.439321
+neighbourhood	Alt-Heinersdorf	13.440268	52.567276
+neighbourhood	Alt-Bohnsdorf	13.555594	52.399481
+neighbourhood	Alt-Buch	13.499032	52.635489
+neighbourhood	Alt-Karow	13.482979	52.611987
+neighbourhood	Alt-Reinickendorf	13.352326	52.575128
+neighbourhood	City West	13.335315	52.504244
+quarter	Rheinisches Viertel	13.530745	52.483353
+neighbourhood	Alt-Blankenburg	13.456121	52.593197
+neighbourhood	Alt-Lübars	13.356763	52.620618
+neighbourhood	Alt-Marienfelde	13.367266	52.412302
+neighbourhood	Siedlung Paddenpuhl	13.363974	52.573470
+neighbourhood	Alt-Wittenau	13.324941	52.592399
+neighbourhood	Alt-Tegel	13.277992	52.588282
+neighbourhood	Alt-Heiligensee	13.212510	52.607513
+neighbourhood	Stadtrandsiedlung Marienfelde II	13.358124	52.401336
+neighbourhood	Stadtrandsiedlung Marienfelde III	13.358185	52.404091
+neighbourhood	Lilienthal Siedlung	13.327167	52.415813
+neighbourhood	Kleinhaussiedlung am Steinberg	13.299068	52.593271
+quarter	Rosenthaler Vorstadt	13.402454	52.531254
+quarter	Florakiez	13.400995	52.565786
+neighbourhood	Alt-Pankow	13.408066	52.570494
+neighbourhood	Stralauer Vorstadt	13.423979	52.518217
+neighbourhood	Neu-Cölln am Wasser	13.411402	52.512810
+neighbourhood	Königsstadt	13.420229	52.525410
+quarter	Oranienburger Vorstadt	13.388482	52.532090
+quarter	Boxhagener Kiez	13.460401	52.510588
+quarter	Kaulsdorf-Nord	13.583400	52.521912
+neighbourhood	Rummelsburger Ufer	13.479782	52.498524
+neighbourhood	Streusiedlung Mahlsdorf II	13.602472	52.508702
+neighbourhood	Lichtenberger Gartenheim	13.611819	52.518465
+quarter	Ostseeviertel	13.499086	52.568786
+quarter	Mühlengrund	13.511654	52.561771
+quarter	Vincent-van-Gogh-Straße	13.524158	52.565477
+quarter	Krummer Pfuhl	13.512171	52.572050
+neighbourhood	TheodorPark	13.618299	52.501982
+neighbourhood	Hohenschönhausen II	13.497314	52.549147
+neighbourhood	Hohenschönhausen I	13.507651	52.547667
+neighbourhood	Flusspferdhofsiedlung	13.490245	52.538327
+neighbourhood	Villenviertel am Orankesee	13.485115	52.548283
+quarter	Märkisches Viertel	13.492289	52.539879
+neighbourhood	Gartenstadt Karlshorst	13.540952	52.490620
+neighbourhood	Wilhelmsberg	13.475187	52.535485
+neighbourhood	Wohnsiedlung Dingelstädter Straße	13.520168	52.538554
+neighbourhood	Gartenstadt	13.520656	52.554854
+neighbourhood	Bruno-Taut-Siedlung	13.506188	52.552523
+neighbourhood	Finnenhaussiedlung	13.146589	52.456795
+neighbourhood	Niles-Siedlung	13.491034	52.571326
+quarter	Märchenviertel	13.589860	52.463878
+neighbourhood	Alt-Müggelheim	13.662594	52.411879
+neighbourhood	Wohnpark Ludwigshöhe	13.651147	52.414839
+neighbourhood	Margaretenhöhe	13.496329	52.584731
+neighbourhood	Stadtrandsiedlung Mittelheide	13.590726	52.462323
+quarter	Graefekiez	13.416049	52.491007
+neighbourhood	Uhlenhorst	13.586524	52.472188
+neighbourhood	Siedlung Elsengrund	13.590946	52.460301
+neighbourhood	Krampenburg	13.649166	52.386677
+quarter	Zeitungsviertel	13.391060	52.502962
+neighbourhood	Siedlung Schönhorst	13.705467	52.424444
+quarter	Bergmannkiez	13.392230	52.489989
+neighbourhood	An der Regattastrecke	13.593945	52.410548
+quarter	Wrangelkiez	13.443595	52.498666
+quarter	Frauenviertel	13.506248	52.402838
+neighbourhood	Frankfurter Allee Süd	13.480807	52.510763
+neighbourhood	Wohngebiet am Landschaftspark Herzberge	13.510659	52.523459
+quarter	Victoriastadt	13.476610	52.504859
+neighbourhood	Bornitz-Viertel	13.490441	52.519767
+neighbourhood	Rosenfelder Ring	13.512502	52.512209
+neighbourhood	Alt-Friedrichsfelde	13.518143	52.505804
+quarter	Sewanviertel	13.509319	52.497514
+neighbourhood	Splanemannsiedlung	13.520852	52.494192
+neighbourhood	Waldsiedlung Wuhlheide	13.509697	52.477500
+neighbourhood	Schorfheideviertel	13.578082	52.568196
+quarter	Carlsgarten	13.532892	52.475778
+neighbourhood	Quartier Oberweißbacher Straße	13.571986	52.558644
+quarter	Marzahn-Ost	13.578807	52.551277
+quarter	Marzahn-Mitte	13.554108	52.554110
+quarter	Springpfuhl	13.543342	52.530525
+neighbourhood	Stadtrandsiedlung Falkenberg	13.555718	52.569624
+quarter	Marzahn-Süd	13.559108	52.538450
+neighbourhood	Schleipfuhl	13.611814	52.530755
+quarter	Alte Hellersdorfer Straße	13.591437	52.543335
+quarter	Gelbes Viertel	13.593369	52.528965
+quarter	Kienberg-Viertel	13.588221	52.538018
+quarter	Rotes Viertel	13.590753	52.521315
+quarter	Branitzer Karree	13.621105	52.535109
+neighbourhood	Grabenviertel	13.595453	52.534765
+quarter	Rathaus-Viertel	13.610841	52.532802
+neighbourhood	Siedlung Daheim	13.395489	52.423514
+neighbourhood	Wohnpark St. Marien	13.423399	52.464235
+neighbourhood	Bärensiedlung	13.414822	52.462956
+quarter	Kastanienallee	13.604629	52.532292
+quarter	Hellersdorfer Graben	13.610751	52.535147
+neighbourhood	Siedlung am Schlierbacher Weg	13.403030	52.417632
+quarter	Neu-Britz	13.438860	52.463728
+neighbourhood	Neue Heimstatt	13.409162	52.419561
+neighbourhood	Töpchiner Dreieck	13.420030	52.411709
+quarter	Körnerkiez	13.436166	52.470568
+neighbourhood	Ideal-Siedlung	13.443589	52.455652
+neighbourhood	Siedlung der Düfte	13.432629	52.456190
+neighbourhood	Parksiedlung Spruch	13.407397	52.422096
+neighbourhood	Neue Scholle	13.415873	52.419516
+neighbourhood	Majakowskiring	13.402810	52.574909
+quarter	Nordend	13.402318	52.593159
+quarter	Ludwig-Hoffmann-Quartier	13.490575	52.641436
+quarter	Karow-Nord	13.487923	52.618336
+quarter	Buchholz-West	13.421591	52.606691
+quarter	Eldenaer Viertel	13.465001	52.520967
+neighbourhood	Cité Berthezène	13.324415	52.561656
+quarter	Cité Foch	13.320111	52.601207
+neighbourhood	Kriegsheimstätten-Siedlung	13.346569	52.614851
+neighbourhood	AEG-Siedlung	13.345664	52.610971
+neighbourhood	Vogtland	13.352026	52.615794
+neighbourhood	Lindenhof	13.361884	52.457536
+neighbourhood	Alt-Hermsdorf	13.318517	52.615170
+quarter	Borsigsiedlung	13.239711	52.623384
+neighbourhood	Seebadviertel	13.325082	52.614857
+neighbourhood	Kurviertel	13.298185	52.620561
+neighbourhood	Waldseeviertel	13.319550	52.623780
+quarter	Akazienkiez	13.350060	52.487387
+quarter	Bayerisches Viertel	13.339562	52.489952
+neighbourhood	Ceciliengärten	13.341772	52.474052
+neighbourhood	Kielgan-Viertel	13.354322	52.501937
+neighbourhood	Winterfeldtkiez	13.354478	52.495861
+quarter	Nollendorfkiez	13.351724	52.497797
+neighbourhood	Friedenauer Höhe	13.337665	52.477491
+quarter	Stresow	13.205775	52.530900
+quarter	Klosterfelde	13.188583	52.533855
+quarter	Spandau-West	13.187016	52.538179
+neighbourhood	Kolk	13.207849	52.539722
+neighbourhood	Quartier Havelspitze	13.218667	52.557373
+neighbourhood	Georg-Ramin-Siedlung	13.192376	52.537663
+quarter	Bocksfelde	13.187001	52.513105
+quarter	Altstadt	13.204480	52.537245
+neighbourhood	Quartier Schultheiss	13.210587	52.546590
+quarter	Neustadt	13.201977	52.547098
+quarter	Pichelsdorf	13.198982	52.510971
+neighbourhood	Pichelswerder	13.206409	52.508170
+quarter	Wasserstadt Spandau	13.218720	52.556124
+neighbourhood	Quartier Nordhafen	13.212476	52.553641
+neighbourhood	Gartenviertel	13.230927	52.549667
+quarter	Weinmeisterhöhe	13.183433	52.505392
+quarter	Reichsforschungssiedlung Haselhorst	13.236568	52.544641
+quarter	Quartier Haveleck	13.228341	52.556169
+neighbourhood	Halske Sonnengärten	13.252076	52.546407
+neighbourhood	Siemenssiedlung am Hohenzollernkanal IV	13.245534	52.554837
+neighbourhood	Siemenssiedlung am Hohenzollernkanal III	13.258590	52.550461
+neighbourhood	Quartier Pulvermühle	13.226858	52.545428
+neighbourhood	Quartier Parkstraße	13.211633	52.548459
+neighbourhood	Quartier Eiswerder	13.218707	52.548744
+neighbourhood	Quartier Am Salzhof	13.228865	52.550929
+neighbourhood	Speicherballett	13.213951	52.550529
+quarter	Maselake-Zentrum	13.209386	52.558103
+quarter	Alt-Siemensstadt	13.268950	52.536652
+quarter	Großsiedlung Siemensstadt	13.275425	52.539219
+neighbourhood	Siedlung Heimat	13.269208	52.540941
+quarter	Maselake Nord	13.213951	52.562997
+neighbourhood	Pepitahöfe	13.211891	52.563990
+quarter	Siedlung Siemensstadt	13.263104	52.545108
+neighbourhood	Siedlung Saatwinkler Damm	13.262424	52.547741
+neighbourhood	Mühlenviertel	13.139820	52.533474
+neighbourhood	Siedlung Rohrdamm-West	13.259399	52.543459
+neighbourhood	Siedlung Havelblick	13.178758	52.492191
+neighbourhood	Siemens-Siedlung	13.139069	52.542462
+neighbourhood	Siedlung Neu-Jerusalem	13.126573	52.527700
+quarter	Albrechtshof	13.137218	52.550462
+neighbourhood	Wohnpark Hohenlohe	13.130380	52.551089
+quarter	Siedlung Hahneberg	13.131263	52.521287
+quarter	Siedlung Seegefeld Ost	13.126124	52.553376
+quarter	Gartenstadt Staaken	13.147008	52.541292
+quarter	Hohengatow	13.177740	52.472883
+neighbourhood	Siedlung Windmühlenberg	13.175480	52.485343
+neighbourhood	Eigenheimsiedlung	13.132610	52.543128
+neighbourhood	Siedlung Habichtswald	13.141714	52.481114
+neighbourhood	Fliegerhorstsiedlung	13.144170	52.479281
+neighbourhood	Alt-Gatow	13.182215	52.486480
+neighbourhood	Alt-Lichterfelde	13.315076	52.437382
+quarter	Weinviertel	13.348139	52.438921
+neighbourhood	Zietenmannsche Viertel	13.338822	52.426902
+quarter	Thüringer Viertel	13.341766	52.419336
+quarter	Späthsfelde	13.480799	52.449285
+quarter	Westfälisches Viertel	13.337998	52.523532
+quarter	Beusselkiez	13.328082	52.529399
+quarter	Lichterfelde West	13.301603	52.440264
+neighbourhood	Alt-Lankwitz	13.354418	52.438750
+neighbourhood	Manfred-von-Richthofen-Kiez	13.383419	52.484133
+quarter	Johannisthal-Süd	13.497552	52.438444
+neighbourhood	Lützowviertel	13.357701	52.504075
+quarter	Lichterfelde Ost	13.325475	52.426645
+neighbourhood	Alt-Tempelhof	13.385586	52.465914
+neighbourhood	Alt-Moabit	13.338983	52.526072
+neighbourhood	Petruswerk-Siedlung	13.414580	52.388864
+quarter	Stephankiez	13.346600	52.532965
+neighbourhood	Eisenbahnsiedlung	13.512589	52.450422
+quarter	Adlershof-Süd	13.553432	52.435811
+quarter	Adlershof-Nord	13.549213	52.441333
+quarter	Huttenkiez	13.318074	52.528461
+neighbourhood	Gagfah-Siedlung	13.539957	52.440995
+neighbourhood	Siedlung Sachsenberg	13.550026	52.412694
+neighbourhood	Waldsiedlung Adlershof	13.543101	52.442482
+neighbourhood	Siedlung X	13.470553	52.454092
+neighbourhood	Siedlung Daheim	13.467096	52.450437
+neighbourhood	Kolonialbeamtensiedlung	13.505233	52.451203
+neighbourhood	Alt-Johannisthal	13.506177	52.442521
+quarter	Schliemann-Siedlung	13.505349	52.433078
+neighbourhood	Komponisten-Viertel	13.500753	52.444101
+neighbourhood	Altglienicker Höhe	13.527560	52.415942
+neighbourhood	Siedlung Eigenheim II	13.529931	52.400580
+neighbourhood	Altglienicker Grund	13.529341	52.408848
+neighbourhood	Werner-Berndt-Siedlung	13.548597	52.434871
+neighbourhood	Spreetal	13.550243	52.423014
+neighbourhood	Siedlung Wegedorn	13.539780	52.412518
+neighbourhood	Siedlung Eigene Scholle	13.384231	52.595298
+neighbourhood	Die Winkelwiesen	13.377654	52.592185
+neighbourhood	Am Kappgraben	13.499166	52.616408
+quarter	Soldiner Kiez	13.383314	52.558528
+quarter	Friedrich-Ebert-Siedlung	13.332237	52.558544
+quarter	Munizipalviertel	13.452424	52.552465
+quarter	Gründerviertel	13.444398	52.550907
+neighbourhood	Stadtrandsiedlung Buch	13.493454	52.619565
+neighbourhood	Bruno-Siedlung	13.473809	52.553527
+neighbourhood	Siedlung Elisabeth-Aue	13.405820	52.614225
+neighbourhood	Wilke-Siedlung	13.410530	52.616238
+neighbourhood	Siedlung Martha-Aue	13.407083	52.614778
+neighbourhood	Stadtrandsiedlung Blankenfelde	13.385052	52.631271
+neighbourhood	Kolonie Mariental	13.382276	52.634101
+neighbourhood	Kaulsdorf-Nord II	13.585319	52.526069
+neighbourhood	Kaulsdorf-Nord I	13.582932	52.519332
+neighbourhood	Wonnegauviertel	13.209222	52.428545
+quarter	Gartenstadt	13.315676	52.469692
+quarter	Rheingauviertel	13.315827	52.473055
+neighbourhood	Fünf Morgen	13.269566	52.452884
+neighbourhood	Oskar Helene Park	13.267050	52.448286
+neighbourhood	Siedlung Am Mühlenberg	13.273468	52.437717
+neighbourhood	Öko-Siedlung	13.278919	52.439540
+quarter	Bürgerhaussiedlung	13.214332	52.414775
+quarter	Gérard’sche Siedlung	13.233816	52.416738
+neighbourhood	Siedlung am Fischtalgrund	13.260029	52.448061
+neighbourhood	Am Petersberg	13.261407	52.457605
+neighbourhood	Gartenstadt Düppel	13.220662	52.425165
+neighbourhood	Siedlung Schlachtensee I	13.214541	52.432577
+neighbourhood	Siedlung Schlachtensee II	13.216938	52.433536
+neighbourhood	Siedlung Eichkamp	13.264210	52.494758
+neighbourhood	Studentendorf Schlachtensee	13.215474	52.428995
+neighbourhood	BerlinCampus	13.485594	52.494724
+neighbourhood	Siedlung Heerstraße	13.260707	52.504614
+neighbourhood	Kiekemal	13.606065	52.475885
+neighbourhood	Stadtrandsiedlung	13.544179	52.506387
+quarter	Crellekiez	13.361057	52.490042
+quarter	Stadtrandsiedlung Marienfelde	13.354644	52.404350
+neighbourhood	Siedlung Eisengrund	13.598419	52.500157
+neighbourhood	Siedlung Meier	13.528961	52.420354
+quarter	Andreasviertel	13.432554	52.515106
+quarter	Richard-Sorge-Viertel	13.447544	52.521266
+quarter	Charitéviertel	13.378505	52.528060
+quarter	Tempelhofer Vorstadt	13.390657	52.495129
+neighbourhood	Chamissokiez	13.391098	52.487999
+neighbourhood	Heine-Viertel	13.413024	52.508406
+quarter	Mediaspree	13.444980	52.504080
+neighbourhood	Marinesiedlung	13.206666	52.438780
+neighbourhood	Alt-Hellersdorf	13.593840	52.539092
+neighbourhood	Stadtgut Hellersdorf	13.596064	52.541722
+neighbourhood	Cecilienstraße	13.571147	52.525790
+neighbourhood	Ringelnatz-Siedlung	13.575996	52.528919
+neighbourhood	Landhaussiedlung	13.505862	52.416030
+quarter	Blumenviertel	13.497485	52.425641
+neighbourhood	Mariengarten	13.368003	52.426282
+neighbourhood	Telefunkensiedlung	13.258052	52.411828
+quarter	Ruhleben	13.237570	52.523680
+quarter	Arkonakiez	13.401775	52.537496
+neighbourhood	Schwyzer Kiez	13.357371	52.560422
+neighbourhood	Falkenhorst	13.589079	52.395401
+quarter	Wehrmathen	13.521969	52.397814
+neighbourhood	Thiekesiedlung	13.515029	52.399149
+neighbourhood	Siedlung an der Schönefelder Straße	13.498341	52.401677
+neighbourhood	Siedlung Rehpfuhl	13.523818	52.407775
+neighbourhood	Waldrandsiedlung	13.477173	52.406655
+neighbourhood	Preußensiedlung	13.555582	52.412970
+neighbourhood	Siedlung am Zwickauer Damm	13.471841	52.416105
+neighbourhood	Siedlung an der Groß-Ziethener Chaussee	13.483948	52.413710
+neighbourhood	Falkenhöhe	13.535260	52.404084
+neighbourhood	Ärztinnenviertel	13.540682	52.406094
+neighbourhood	Siedlung Weiß	13.526325	52.425041
+neighbourhood	Siedlung am Adlergestell	13.539747	52.438896
+neighbourhood	Kleinsiedlung am Malchower Weg	13.504794	52.558498
+neighbourhood	Siedlung Boba II	13.531878	52.417946
+neighbourhood	Wohnanlage Zinsgutstraße	13.559081	52.436362
+neighbourhood	Siedlung Genossenschaftsstraße I	13.545925	52.439217
+neighbourhood	Siedlung Gemeinschaftsstraße I	13.542688	52.440296
+quarter	WISTA	13.531713	52.432260
+neighbourhood	Gut Champignon	13.554602	52.504506
+quarter	Biesenhorst I	13.555355	52.486202
+quarter	Grüne Aue	13.574101	52.503547
+quarter	Habichtshorst	13.564806	52.501436
+neighbourhood	Paradiessiedlung	13.566843	52.511817
+quarter	Anlage Blankenburg	13.444696	52.586665
+quarter	Witzleben	13.290174	52.507148
+quarter	Güntzelkiez	13.324782	52.489972
+quarter	Danckelmannkiez	13.291937	52.517209
+quarter	Alt-Lietzow	13.312128	52.518094
+quarter	Fasanenkiez	13.321269	52.497681
+neighbourhood	Wilhelmsaue	13.325762	52.485269
+neighbourhood	Siedlungs- und Gartenanlage Frohsinn	13.412302	52.603161
+neighbourhood	Siedlung Schildow Waldeck	13.380487	52.629250
+neighbourhood	Neuland III-IV	13.440931	52.433601
+quarter	Neuland	13.441141	52.430773
+neighbourhood	Westfalenviertel	13.173138	52.546821
+quarter	Siegener Viertel	13.180662	52.545444
+neighbourhood	Siedlung Rathenow	13.367797	52.614842
+neighbourhood	Stadtrandsiedlung im Falkenhagener Feld	13.153719	52.557301
+neighbourhood	Siemens-Siedlung Spekte	13.149604	52.550830
+neighbourhood	Andreas-Rabe-Siedlung	13.357551	52.614497
+quarter	Siedlung Charlottenburg-Nord	13.285982	52.537544
+neighbourhood	Wagnerviertel	13.330608	52.475699
+quarter	Spreestadt Charlottenburg	13.326108	52.518475
+neighbourhood	Anlage Gravenstein	13.445570	52.606745
+neighbourhood	Thielecksiedlung	13.280357	52.442783
+neighbourhood	Instrumentenviertel	13.425035	52.591942
+neighbourhood	Siedlung am Gehrensee	13.558412	52.573719
+quarter	Malerviertel	13.342933	52.468673
+neighbourhood	Am PoloTeich	13.286145	52.644463
+neighbourhood	Siedlung Barbarossahöhe	13.277305	52.626111
+neighbourhood	Ernst-Reuter-Siedlung	13.386986	52.536700
+neighbourhood	Weiter Blick	13.177302	52.483376
+quarter	Brunnenviertel	13.390512	52.542510
+neighbourhood	Wohnsiedlung Hakenfelde	13.215519	52.569573
+quarter	Gartensiedlung Grünau	13.564961	52.425674
+neighbourhood	Siedlung an der Bohnsdorfer Straße	13.576273	52.416812
+neighbourhood	Siedlung am Wansdorfer Platz	13.205883	52.558573
+quarter	Waldsiedlung Hakenfelde	13.207288	52.570112
+neighbourhood	Wohnsiedlung Havelmarina	13.214412	52.577367
+neighbourhood	Quartier WIR	13.476933	52.558814
+neighbourhood	Grüne Freiheit	13.136743	52.532896
+quarter	Metropolitan Park	13.134388	52.533410
+neighbourhood	Schöneberger Dreieck	13.348542	52.479820
+quarter	Ostpreußenviertel	13.242432	52.507977
+quarter	Villenkolonie Westend	13.269897	52.516671
+quarter	Tegel-Süd	13.278555	52.574544
+neighbourhood	Pichelsberg	13.221445	52.510429
+quarter	Neu-Westend	13.258312	52.518882
+neighbourhood	Greenpark	13.445018	52.458038
+neighbourhood	Kolonistensiedlung	13.549416	52.538721
+quarter	Parkviertel	13.156105	52.464844
+neighbourhood	Südlicher Dorfanger	13.555412	52.508203
+neighbourhood	Jesselkiez	13.318801	52.489835
+quarter	Reichenberger kiez	13.429898	52.495827
+neighbourhood	Lehrter Kiez	13.361103	52.526715
+quarter	Travekiez	13.470872	52.511373
+neighbourhood	Laskerkiez	13.462944	52.499905
+quarter	Weserkiez	13.443170	52.483347
+neighbourhood	Gierkekiez	13.300972	52.514978
+neighbourhood	Möckernkiez	13.383026	52.496298
+neighbourhood	Ritterkiez	13.404597	52.503076
+quarter	Vinetakiez	13.421640	52.559092
+quarter	Antonkiez	13.365501	52.546765
+quarter	Humann-Kiez	13.422128	52.549924
+quarter	Hausotter-Kiez	13.372019	52.568162
+quarter	Arminiuskiez	13.335463	52.528843
+quarter	Lettekiez	13.371086	52.560734
+neighbourhood	Monumentenkiez	13.369103	52.488240
+neighbourhood	Waldpanorama	13.488228	52.643949
+neighbourhood	Klosterviertel	13.412294	52.517432
+quarter	Düppel	13.233783	52.428758
+neighbourhood	Hygge Höfe	13.594527	52.508844

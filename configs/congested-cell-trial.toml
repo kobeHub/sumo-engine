@@ -1,0 +1,59 @@
+# Parameters of the congested-cell trial of 2026-12-06.
+# Every script in reports/2026-12-06-check-*.py and tools/ reads its numbers from here.
+# "assumed, D<n>" marks a working assumption on an open decision row of
+# DTSD-Journal/02-scope/decisions.md; none of them is decided by this file.
+
+[versions]
+sumo = "1.28.0"                      # assumed, D8 (1.29.0 exists since 2026-12-03 and is not used)
+best_repository = "https://github.com/mosaic-addons/best-scenario"
+best_commit = "962052bcec79360681a8b1330fe60bca88ed9ca3"
+best_zip_url = "https://www.dcaiti.tu-berlin.de/research/simulation/downloads/get/best-scenario-v2.zip"
+best_zip_sha256 = "e553b8aa8cc76337472694b94be20f6ee1807cb3d6b177aefd86497e4618c705"
+
+[paths]                              # relative to the sumo-engine folder
+best_data = "scenarios/best-scenario-data/unpacked"
+baseline_run = "runs/best-baseline-day"
+derived = "runs/derived"
+cell_scenario = "scenarios/best-congested-cell"
+
+[baseline]
+seed = 251920                        # the seed shipped in berlin.sumocfg, unchanged
+edge_period_s = 900
+
+[disc]
+radius_m = 700.0                     # assumed, D16 (macro radius "at least 700 m") and D19
+grid_step_m = 350.0                  # half a radius, so neighbouring discs overlap
+sample_step_m = 25.0                 # edges are cut into pieces of this length to find the part inside a disc
+min_road_km = 5.0                    # discs with less car road inside are not ranked (water, forest, airfield)
+
+[ranking]                            # floors of the ranking rule; assumptions of this trial, not levels of "a jam"
+min_starts_per_hour = 300            # car trips that start inside the disc and leave it, in the ranked hour
+min_edge_roads_in_effect = 4.0       # inverse sum of squared shares of those trips over the edge roads
+max_teleports_in_disc_hour = 0       # a disc-hour in which SUMO teleports a vehicle from a road inside the disc or near it is not ranked
+teleport_margin_m = 800.0            # "near": up to this far beyond the disc's edge, the strip the cut scenario keeps around the cell
+through_share_ceiling = 0.6          # used only in the comparison of rules, not in the rule proposed
+
+[radio]
+sbs_distances_m = [300.0, 700.0]     # ICC paper, kept by D16
+sbs_radius_m = 115.0                 # assumed: the illustration of the 2026-12-04 report; not fixed on record
+
+[task]
+duration_s = [524, 704]              # one task at the ICC request times (2026-12-06 brief, Section 6)
+
+[estimated_sites]                    # site positions ESTIMATED from the OpenCelliD cell table (CC BY-SA 4.0), two public copies
+folder = "scenarios/opencellid-public-copies"
+copy_2021 = "cell_towers-2021-02.csv.xz"      # snapshot of February 2021
+copy_2024 = "cellid-2024-06.pmtiles"          # map tiles made from the full table, file dated 2024-06-15
+tile_zoom = 14                                # the zoom level at which the tile file keeps every row
+boxes = { berlin = [13.05, 52.30, 13.80, 52.70], luxembourg = [5.70, 49.40, 6.55, 50.20] }   # lon min, lat min, lon max, lat max
+country_codes = { berlin = 262, luxembourg = 270 }
+min_samples_per_cell = 2             # assumed: cells with fewer measurements are left out of a site's position
+merge_distance_m = 100.0             # assumed: stations of one operator estimated closer than this count as one site
+operators_germany = { "Telekom" = [1, 6, 78], "Vodafone" = [2, 4, 9], "Telefonica" = [3, 5, 7, 8, 11, 12, 20], "1&1 (Drillisch Netz)" = [23] }   # regulator's list of 2026-11-12
+operators_luxembourg = { "POST Luxembourg" = [1], "Proximus Luxembourg (Tango)" = [77], "Orange Luxembourg" = [99] }   # ITU list of 2023-11-15
+
+[cell_scenario]                      # choices for the cut scenario that follow from the outputs of this trial
+shortlist_rank = 1                   # the disc the scenario is cut around (reports/2026-12-06-check-disc-search-output.txt)
+closure_edge = "32204598#1"          # Salvador-Allende-Straße, 129 m from the centre; picked from the candidate table of check-cell-scenario: every passing trip has a way round inside the cell
+closure_begin_s = 62100              # 17:15, a quarter hour into the peak
+closure_end_s = 63900                # 17:45

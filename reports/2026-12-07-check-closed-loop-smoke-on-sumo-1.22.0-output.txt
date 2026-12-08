@@ -1,0 +1,5 @@
+closed loop on SUMO 1.22.0, cut scenario, seed and settings as printed; one run each
+run | backend | share of askers that follow | askers | s to the edge | s to the target | routes changed | route changes that failed | teleports | simulated s per wall-clock s
+  libsumo | libsumo | 0.0 | 384 | 162.64 | 252.97 | 0 | 0 | 1 | 386 (seed 251920, state step-mean over 90 s, every edge queried each step: True, edges 630)
+  traci | traci | 0.0 | 384 | 162.64 | 252.97 | 0 | 0 | 1 | 160 (seed 251920, state step-mean over 90 s, every edge queried each step: True, edges 630)
+  share-1 | libsumo | 1.0 | 384 | 154.80 | 246.36 | 164 | 0 | 3 | 369 (seed 251920, state step-mean over 90 s, every edge queried each step: True, edges 630)

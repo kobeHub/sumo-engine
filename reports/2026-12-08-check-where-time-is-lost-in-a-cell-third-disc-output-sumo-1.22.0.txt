@@ -1,0 +1,40 @@
+scenario: scenarios/best-congested-cell-third-disc | built with SUMO Eclipse SUMO netconvert Version 1.22.0 | edge output of runs/best-congested-cell-third-disc/plain-run-1/edgedata.xml, peak 43200 to 46800 s
+time lost in the peak, all road pieces of the cut: 140.5 vehicle hours; on pieces inside the cell: 31.4
+
+the 12 road pieces with most time lost:
+  piece | road | length m | lanes | limit km/h | distance from the cell centre m | inside the cell | what stands at its end | vehicles entering in the peak | mean speed km/h | speed against the limit | time lost, vehicle hours | share of all time lost in the cut | of it standing, vehicle hours
+  30803243#0 | Köllnischer Platz | 43 | 2 | 50 | 826 | no | traffic_light | 728 | 4.8 | 0.10 | 6.50 | 0.05 | 5.50
+  42063768#2 | Wendenschloßstraße | 550 | 1 | 50 | 890 | no | priority | 335 | 19.9 | 0.40 | 6.25 | 0.04 | 4.63
+  180797805#0 | Oberspreestraße | 175 | 2 | 50 | 984 | no | priority | 778 | 19.1 | 0.38 | 4.49 | 0.03 | 3.17
+  853248690 | Grünauer Straße | 52 | 2 | 50 | 844 | no | traffic_light | 464 | 5.3 | 0.11 | 4.45 | 0.03 | 3.74
+  283006425#0 | Wendenschloßstraße | 82 | 2 | 50 | 165 | yes | traffic_light | 97 | 1.9 | 0.04 | 4.33 | 0.03 | 3.21
+  238053690#0 | Oberspreestraße | 124 | 2 | 50 | 1395 | no | traffic_light | 513 | 12.0 | 0.24 | 4.21 | 0.03 | 3.18
+  857864204 | Oberspreestraße | 20 | 3 | 50 | 880 | no | traffic_light | 791 | 4.6 | 0.09 | 3.97 | 0.03 | 3.45
+  44824013 | Lange Brücke | 81 | 2 | 10 | 722 | no | priority | 715 | 6.3 | 0.63 | 3.92 | 0.03 | 1.88
+  722090385 | Lange Brücke | 34 | 2 | 30 | 793 | no | priority | 728 | 8.1 | 0.27 | 2.67 | 0.02 | 2.17
+  288073794#0 | Bahnhofstraße | 65 | 3 | 50 | 1296 | no | traffic_light | 716 | 13.5 | 0.27 | 2.66 | 0.02 | 1.57
+  204977490#0 | Ottomar-Geschke-Straße | 73 | 2 | 50 | 1322 | no | traffic_light | 454 | 10.5 | 0.21 | 2.63 | 0.02 | 1.73
+  283006415#0 | Glienicker Straße | 42 | 3 | 50 | 1304 | no | traffic_light | 552 | 8.5 | 0.17 | 2.51 | 0.02 | 1.71
+
+the piece with most time lost: 30803243#0 (Köllnischer Platz); junction at its end: cluster_150731280_1543145111_1543145115_1543145142_1543145146_2855739050_2855739053_2855739058_2855739072_6017306911_8068545704_94947120, type traffic_light, 826 m (piece) from the cell centre
+  roads into the junction: Gutenbergstraße (1 lanes); Köllnischer Platz (2 lanes); Grünauer Straße (2 lanes); Oberspreestraße (3 lanes)
+  roads out of the junction: 140964912#1 (1 lanes); Gutenbergstraße (1 lanes); Köllnischer Platz (2 lanes); Oberspreestraße (2 lanes)
+  lanes of the piece and where each may go (s straight, l or L left, r or R right, t turn back):
+    lane 0: r to Gutenbergstraße; s to Oberspreestraße
+    lane 1: l to 140964912#1; s to Oberspreestraße
+  signal plan in the network file: id cluster_150731280_1543145111_1543145115_1543145142_1543145146_2855739050_2855739053_2855739058_2855739072_6017306911_8068545704_94947120
+    program 0, type actuated, 10 phases, sum of the phase durations 121 s
+    phase duration s | signals of this piece's connections (G green, g green but must give way, y yellow, r red) | all signals
+      33 | GG | rrGGrrrr
+      3 | yy | rryyrrrr
+      2 | rr | rrrrrrrr
+      33 | rr | rrrrrrGG
+      3 | rr | rrrrrryy
+      2 | rr | rrrrrrrr
+      33 | rr | GgrrGgrr
+      3 | rr | ygrrygrr
+      6 | rr | rGrrrGrr
+      3 | rr | ryrrryrr
+    this piece has green in phases that sum to 33 s of 121 s (an actuated program may lengthen or shorten phases in the run)
+
+road pieces named after the roads over which most askers leave, all of them in the cut:

@@ -1,0 +1,30 @@
+# Large outputs and downloaded data stay out of git; every one of them is rebuilt or fetched again
+# by the scripts in tools/ and reports/ from the pinned addresses in configs/ and the fetched-at.txt files.
+
+# local secrets and environments
+.env
+.venv-sumo-*/
+__pycache__/
+
+# run outputs (2.5 GB for one baseline day)
+runs/
+
+# downloaded data
+scenarios/best-scenario/
+scenarios/best-scenario-data/
+scenarios/LuSTScenario/
+scenarios/opencellid-public-copies/*.xz
+scenarios/opencellid-public-copies/*.pmtiles
+scenarios/opencellid-public-copies/extracts/
+scenarios/osm-berlin-street-names/*.osm.pbf
+scenarios/osm-ingolstadt-site-check/*.osm.pbf
+
+# cut scenarios: only the one the simulator starts from is kept (DECISIONS.md, 2026-12-08; 14 MB).
+# The others are rebuilt by tools/build_cell_scenario.py from configs/congested-cell-scenario*.toml.
+scenarios/best-congested-cell/
+scenarios/best-congested-cell-*/
+!scenarios/best-congested-cell-fourth-disc/
+scenarios/best-congested-cell-fourth-disc/cell.no-names.net.xml
+
+# raw downloads of the source documents (their addresses are in sources.tsv beside them)
+reports/2026-12-06-congested-cell-sources/fetched/

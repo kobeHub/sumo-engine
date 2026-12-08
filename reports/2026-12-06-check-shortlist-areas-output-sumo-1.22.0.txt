@@ -1,0 +1,32 @@
+=== disc rank 1: centre 52.50526 N, 13.22248 E, ranked hour 15:00
+   nearest OpenStreetMap place of kind 'borough': Charlottenburg-Wilmersdorf (4212 m from the centre); Steglitz-Zehlendorf (8477 m from the centre)
+   nearest OpenStreetMap place of kind 'suburb': Wilhelmstadt (2284 m from the centre); Westend (2424 m from the centre)
+   nearest OpenStreetMap place of kind 'quarter': Ostpreußenviertel (1388 m from the centre); Pichelsdorf (1717 m from the centre)
+   nearest OpenStreetMap place of kind 'neighbourhood': Pichelsberg (579 m from the centre); Pichelswerder (1138 m from the centre)
+   car road inside (one count per direction): 15.1 km; by OpenStreetMap road class: residential 0.55, tertiary 0.26, primary 0.15, not in today's OpenStreetMap 0.03, service 0.02
+   mapped land use with centre inside, as share of the disc's 154 ha: residential 0.29, cemetery 0.02, forest 0.02, construction 0.01, industrial 0.00, retail 0.00, park 0.00; mapped in all 0.35
+
+=== disc rank 2: centre 52.52467 N, 13.25781 E, ranked hour 15:00
+   nearest OpenStreetMap place of kind 'borough': Charlottenburg-Wilmersdorf (3115 m from the centre); Mitte (8931 m from the centre)
+   nearest OpenStreetMap place of kind 'suburb': Westend (1271 m from the centre); Siemensstadt (1685 m from the centre)
+   nearest OpenStreetMap place of kind 'quarter': Neu-Westend (645 m from the centre); Villenkolonie Westend (1210 m from the centre)
+   nearest OpenStreetMap place of kind 'neighbourhood': Siedlung Heimat (1968 m from the centre); Siedlung Rohrdamm-West (2093 m from the centre)
+   car road inside (one count per direction): 12.0 km; by OpenStreetMap road class: residential 0.64, secondary 0.33, tertiary 0.03
+   mapped land use with centre inside, as share of the disc's 154 ha: allotments 0.40, residential 0.14, railway 0.05, forest 0.04, grass 0.03, park 0.01, construction 0.01; mapped in all 0.69
+
+=== disc rank 3: centre 52.44087 N, 13.58039 E, ranked hour 12:00
+   nearest OpenStreetMap place of kind 'borough': Treptow-Köpenick (2889 m from the centre); Neukölln (8084 m from the centre)
+   nearest OpenStreetMap place of kind 'suburb': Köpenick (575 m from the centre); Adlershof (2257 m from the centre)
+   nearest OpenStreetMap place of kind 'quarter': Salvador-Allende-Viertel I (766 m from the centre); Köllnische Vorstadt (959 m from the centre)
+   nearest OpenStreetMap place of kind 'neighbourhood': Kietzer Vorstadt (62 m from the centre); Kietz (309 m from the centre)
+   car road inside (one count per direction): 17.2 km; by OpenStreetMap road class: residential 0.59, secondary 0.19, unclassified 0.09, tertiary 0.06, service 0.03, not in today's OpenStreetMap 0.03
+   mapped land use with centre inside, as share of the disc's 154 ha: residential 0.41, park 0.10, construction 0.04, retail 0.02, grass 0.02, industrial 0.02, allotments 0.01; mapped in all 0.62
+
+=== disc rank 4: centre 52.53054 N, 13.45366 E, ranked hour 14:00
+   nearest OpenStreetMap place of kind 'borough': Friedrichshain-Kreuzberg (3335 m from the centre); Lichtenberg (3955 m from the centre)
+   nearest OpenStreetMap place of kind 'suburb': Fennpfuhl (1358 m from the centre); Prenzlauer Berg (1993 m from the centre)
+   nearest OpenStreetMap place of kind 'quarter': Hausburgviertel (778 m from the centre); Richard-Sorge-Viertel (1112 m from the centre)
+   nearest OpenStreetMap place of kind 'neighbourhood': Blumenviertel (506 m from the centre); Wilhelmsberg (1560 m from the centre)
+   car road inside (one count per direction): 23.3 km; by OpenStreetMap road class: residential 0.60, tertiary 0.12, primary 0.12, secondary 0.10, not in today's OpenStreetMap 0.03, construction 0.01, service 0.01
+   mapped land use with centre inside, as share of the disc's 154 ha: residential 0.30, commercial 0.11, grass 0.06, retail 0.04, park 0.02, railway 0.02, construction 0.01; mapped in all 0.56
+

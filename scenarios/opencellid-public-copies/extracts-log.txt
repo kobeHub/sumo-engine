@@ -1,0 +1,6 @@
+copy of 2024: made by tippecanoe v2.28.0; 4835586 point rows in the whole file
+  berlin: 940 tiles read at zoom 14, 20049 rows of country code 262 kept, 0 rows of other country codes inside the box left out
+  luxembourg: 1434 tiles read at zoom 14, 6226 rows of country code 270 kept, 3020 rows of other country codes inside the box left out
+copy of 2021: columns radio,mcc,net,area,cell,unit,lon,lat,range,samples,changeable,created,updated,averageSignal; 43276150 rows in the whole file
+  berlin: 153706 rows of country code 262 kept
+  luxembourg: 21679 rows of country code 270 kept

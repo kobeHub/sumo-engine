@@ -1,0 +1,20 @@
+{
+ "built_with": "Eclipse SUMO netconvert Version 1.22.0",
+ "baseline_vehroute": "runs/best-baseline-day-sumo-1.22.0/vehroute.xml.gz",
+ "centre_xy": [
+  22750.0,
+  16450.0
+ ],
+ "cell_radius_m": 700.0,
+ "cut_radius_m": 1500.0,
+ "cut_edges": 881,
+ "cut_edges_with_name": 826,
+ "edges_inside_cell": 251,
+ "detectors": 344,
+ "baseline_vehicles_read": 2246917,
+ "cars_touching_cut_in_window": 34313,
+ "window_s": [
+  47700,
+  55200
+ ]
+}

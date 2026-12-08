@@ -1,0 +1,1 @@
+oberbayern-latest.osm.pbf and geofabrik-oberbayern-page.html fetched 2026-12-06T15:24:51-06:00 from https://download.geofabrik.de/europe/germany/bayern/

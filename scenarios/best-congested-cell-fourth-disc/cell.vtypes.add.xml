@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- copied from berlin.rou.gz -->
+<additional>
+    <vType id="DefaultVehicle" length="5.00" minGap="2.00" maxSpeed="50.00" accel="1.50" decel="4.50" sigma="0.50" tau="1.00"/>
+</additional>

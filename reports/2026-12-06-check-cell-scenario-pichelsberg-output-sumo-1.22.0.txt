@@ -1,0 +1,80 @@
+scenario: scenarios/best-congested-cell-pichelsberg | built from configs/congested-cell-scenario-pichelsberg.toml
+SUMO: Eclipse SUMO sumo Version 1.22.0
+cell: centre net x,y 7000.0,14000.0, radius 700 m | cut radius 1500 m | window 51300 to 58800 s | peak 54000 to 57600 s
+cut network: 206 car edges, 89 inside the cell (point at half length), 136 lane-area detectors
+
+street names in the cut network (attribute 'name' of the edge, from OpenStreetMap by way id):
+  all cut edges: 0.917 of edges, 0.982 of length
+  edges inside the cell: 0.809 of edges, 0.954 of length
+  edges inside the cell without a name, by road type of the network: {'highway.residential': 17}
+
+the cut runs (plain sumo, no TraCI):
+  exit status 0 and 0; wall-clock 3.7 s and 3.7 s for 7500 simulated s -> 2036 and 2022 simulated s per wall-clock s
+  vehicles loaded 6907, inserted 6803, running at the end 269, waiting for insertion at the end 0; teleports 1 (jam 1, yield 0, wrong lane 0)
+two runs with one seed, sha256 of each output without its header comment:
+  tripinfo.xml: 25329d70f5e540c4 | 25329d70f5e540c4 | identical
+  vehroute.xml: 105de38e068ce944 | 105de38e068ce944 | identical
+  edgedata.xml: 225886c4805d87fe | 225886c4805d87fe | identical
+  statistics.xml: 8da35118515217a7 | 8da35118515217a7 | identical
+  all four identical: True
+  teleports per hour of the day, cut (from its log) | full run on the roads of the cut:
+    14:00  inside the cell: 0 | 1; in the strip around the cell: 1 | 0; in a junction or on a road closed to cars (cut only): 0
+    15:00  inside the cell: 0 | 0; in the strip around the cell: 0 | 0; in a junction or on a road closed to cars (cut only): 0
+    16:00  inside the cell: 0 | 0; in the strip around the cell: 0 | 0; in a junction or on a road closed to cars (cut only): 0
+    (the cut runs from 51300 to 58800 s, so its first and last hour are not whole)
+  detector output files written (expected none, the detectors are read over TraCI): none
+
+the cell in the cut against the same edges in the full run, per quarter hour:
+  quarter from | vehicle hours full, cut, cut/full | speed against the limit full, cut | share of time lost full, cut | share waiting full, cut | trips starting full, cut
+  14:15      |   20.8   15.8  0.76 | 0.713 0.740 | 0.248 0.228 | 0.110 0.101 | 60 60
+  14:30      |   22.5   23.0  1.02 | 0.724 0.701 | 0.240 0.261 | 0.108 0.126 | 90 90
+  14:45      |   24.8   24.3  0.98 | 0.706 0.732 | 0.268 0.244 | 0.132 0.112 | 84 84
+  15:00 peak |   25.3   24.9  0.98 | 0.718 0.722 | 0.250 0.245 | 0.118 0.111 | 75 75
+  15:15 peak |   26.6   28.5  1.07 | 0.713 0.662 | 0.257 0.303 | 0.126 0.155 | 109 108
+  15:30 peak |   28.5   28.3  0.99 | 0.638 0.646 | 0.320 0.313 | 0.160 0.161 | 106 107
+  15:45 peak |   27.0   26.1  0.97 | 0.646 0.673 | 0.317 0.294 | 0.171 0.150 | 89 89
+  16:00      |   26.0   27.2  1.04 | 0.703 0.660 | 0.255 0.291 | 0.121 0.147 | 98 98
+  16:15      |   24.3    8.5  0.35 | 0.687 0.667 | 0.277 0.294 | 0.132 0.154 | 55 22
+  whole peak | vehicle hours 107.5 107.9 ratio 1.004 | speed against the limit 0.677 0.674 | share of time lost 0.287 0.290 | share waiting 0.144 0.145 | vehicles entering edges 15842 15824 ratio 0.999
+  edge by edge over the peak (89 edges): correlation of vehicle seconds 0.999, of time lost 0.998, of vehicles entering 1.000; on the busier half of the edges the median of cut/full time lost is 0.98
+
+simulated against wall-clock time (step length 1 s; the query reads mean speed and vehicle number of every edge at every step):
+  how the run is driven | edges queried | simulated s per wall-clock s | wall-clock per step: mean, 99th percentile, longest (ms)
+  TraCI over a socket, query each step | 206 | 595 | 1.68, 2.31, 26.0
+  libsumo in the same process, query each step | 206 | 1373 | 0.73, 1.12, 23.7
+  libsumo, stepping only | 0 | 2033 | 0.49, 0.89, 4.9
+  askers (car trips that start inside the cell in the peak and leave it): 364; mean time to the cell's edge 257 s, to the edge 500 m beyond 331 s
+  same results as the plain run: True
+
+edge roads of the cell (name of the first edge outside), by the askers of the peak that leave over them: 10 roads, 364 askers
+  Heerstraße | 134
+  Passenheimer Straße | 110
+  Angerburger Allee | 59
+  Kranzallee | 21
+  Stallupöner Allee | 17
+  Havelchaussee | 15
+  Dickensweg | 3
+  Ragniter Allee | 2
+  Schirwindter Allee | 2
+  Glockenturmstraße | 1
+
+askers by small-cell footprint (assumed positions and radius, see the scenario file):
+  SBS at 869 m: 869 m from the MBS position, radius 115 m: 7 edges, 0 of them origin of an asker, 0 askers in the peak of 3600 s
+     the same place with other radii (illustration; the SBS radius is not fixed on record): 115 m: 0 askers; 150 m: 0 askers; 200 m: 0 askers; 250 m: 0 askers; 300 m: 0 askers
+  SBS at 916 m: 916 m from the MBS position, radius 115 m: 4 edges, 2 of them origin of an asker, 11 askers in the peak of 3600 s
+     4871519 | Heerstraße | 6
+     42694961#0 | Heerstraße | 5
+     the same place with other radii (illustration; the SBS radius is not fixed on record): 115 m: 11 askers; 150 m: 11 askers; 200 m: 25 askers; 250 m: 25 askers; 300 m: 94 askers
+
+closure inside the cell: candidates (edges at least 150 m inside, by passing car trips from 15 min before the peak to its end)
+  edge | name | m from centre | trips | start or end on it | share of the rest with a way round inside the cell | extra s at the limit: median, 90th
+  29277696#0 | Heerstraße | 416 | 1250 | 0 | 1.00 | 8, 8
+  20164470#0 | Heerstraße | 365 | 1248 | 0 | 1.00 | 8, 8
+  20164470#1 | Heerstraße | 298 | 1210 | 2 | 1.00 | 28, 28
+  331749731#0 | Heerstraße | 468 | 1194 | 0 | 0.13 | 13, 13
+  -161535820#1 | Heerstraße | 286 | 1153 | 0 | 1.00 | 59, 59
+  -20164470#0 | Heerstraße | 356 | 1130 | 0 | 1.00 | 59, 59
+  85023545#1 | Heerstraße | 542 | 1100 | 400 | 0.00 | none
+  -85023545#2 | Heerstraße | 536 | 1089 | 400 | 0.00 | none
+  20164468#1 | Heerstraße | 404 | 1004 | 0 | 1.00 | 8, 8
+  29277697 | Heerstraße | 461 | 925 | 0 | 0.00 | 29, 29

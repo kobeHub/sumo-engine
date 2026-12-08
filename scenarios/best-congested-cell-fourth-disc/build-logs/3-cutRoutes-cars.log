@@ -1,0 +1,7 @@
+/home/agentu/projects/sumo-engine/.venv-sumo-1.22.0/bin/python /home/agentu/projects/sumo-engine/.venv-sumo-1.22.0/lib/python3.12/site-packages/sumo/tools/route/cutRoutes.py /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.net.xml /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/baseline-cars-touching-cut.rou.xml --routes-output /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/cell.cars.rou.xml --disconnected-action keep
+
+Valid area contains 881 edges
+Parsing routes from /home/agentu/projects/sumo-engine/scenarios/best-congested-cell-fourth-disc/baseline-cars-touching-cut.rou.xml
+Parsed 34313 vehicles, 0 persons, 0 flows and kept 35438 routes (avg teleportFactor 0.0)
+Number of disconnected routes: 1088, broken routes: 0.
+Wrote 35438 vehicles

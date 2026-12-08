@@ -1,0 +1,108 @@
+Cell tower data from OpenCellID (https://opencellid.org), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+Every site position below is an ESTIMATE made from phone measurements, not a surveyed position.
+Settings: cells with fewer than 2 measurements left out (assumed); stations of one operator closer than 100 m merged into one site (assumed).
+
+=== Test against true positions 1: Luxembourg antenna cadastre (true positions per operator, CC0)
+  network codes per operator: ITU list of 2023-11-15; that the cadastre's 'TANGO S.A.' is the network of code 77 ('Proximus Luxembourg S.A.') is assumed
+  copy | operator | true sites | estimated sites | from each estimated site to the nearest true site of that operator: median, 75th, 90th percentile (m) | same after moving every estimate 2 km east (placebo) | true sites with an estimated site within 150 m | distance between neighbouring true sites, median (m)
+  2024 | POST Luxembourg | 512 | 208 | 438, 846, 1244 | 853, 1392, 2085 | 7% | 1057
+  2024 | Proximus Luxembourg (Tango) | 440 | 139 | 466, 871, 1665 | 896, 1561, 2130 | 5% | 1095
+  2024 | Orange Luxembourg | 337 | 114 | 733, 1272, 1840 | 1106, 1748, 2919 | 3% | 1211
+  2024, three operators together: estimated site to nearest true site of its operator: median 506 m, within 100 m 7%, within 300 m 30%
+  2024, only the 142 estimated sites made from at least 3 cells and 100 measurements: median 408 m, within 100 m 13%, within 300 m 41%
+  2021 | POST Luxembourg | 512 | 157 | 509, 765, 1068 | 837, 1242, 1738 | 3% | 1057
+  2021 | Proximus Luxembourg (Tango) | 440 | 168 | 509, 1016, 1604 | 731, 1173, 1880 | 7% | 1095
+  2021 | Orange Luxembourg | 337 | 166 | 457, 811, 1325 | 698, 1179, 1889 | 4% | 1211
+  2021, three operators together: estimated site to nearest true site of its operator: median 502 m, within 100 m 7%, within 300 m 33%
+  2021, only the 96 estimated sites made from at least 3 cells and 100 measurements: median 349 m, within 100 m 9%, within 300 m 44%
+  reading: the nearest true site is not always the right one, so these distances are a lower bound on the position error
+
+=== Berlin: outline from OpenStreetMap relation 62422, area 890.7 km2 (statistics office: 891.12 km2)
+
+--- copy of 2024: 20049 rows in the box, 16211 inside the city outline; rows last updated between 2022-12-15 and 2024-06-14; 16211 inside the city and updated in the 18 months before 2024-06-14
+  rows inside the city updated in those 18 months, by radio technology and operator (network codes: regulator's list of 2026-11-12)
+  technology | Telekom | Vodafone | Telefonica | 1&1 (Drillisch Netz) | other codes
+  GSM | 1791 | 1825 | 2043 | 0 | 0
+  LTE | 2008 | 3957 | 4454 | 0 | 0
+  NR | 0 | 21 | 6 | 0 | 0
+  UMTS | 37 | 54 | 15 | 0 | 0
+  the table has no frequency band column: 3.5 GHz cells cannot be told from other 5G (NR) cells; NR rows are not grouped into sites here
+  LTE: 9459 cells with at least 2 measurements (960 left out with fewer) in 2236 stations; a cell lies from its station's estimated position by median 310 m, 90th percentile 806 m
+  operator | LTE stations merged into estimated sites | the Senate's count (2022) | sites per km2 | distance to the nearest site of the same operator: 25th, median, 75th percentile (m) | road length (car network of the scenario, inside the city) by distance to the nearest site of that operator: median, 90th, 95th percentile (m); share beyond 700 m
+  Telefonica | 828 | about 1000 | 0.93 | 244, 375, 566 | 474, 1881, 2601; 34%
+  Telekom | 634 | about 1000 | 0.71 | 268, 413, 618 | 600, 1922, 2524; 44%
+  Vodafone | 674 | about 1000 | 0.76 | 306, 489, 714 | 518, 1546, 2151; 35%
+  all operators together: 2136 estimated sites (sites shared by operators are counted once per operator)
+  test against true positions 2: 247 mobile masts mapped in OpenStreetMap inside the city: distance to the nearest estimated site of any operator: median, 75th, 90th percentile 142, 252, 493 m; same after moving every mast 2 km east (placebo) 239, 376, 870 m
+
+--- copy of 2021: 153706 rows in the box, 124225 inside the city outline; rows last updated between 2008-09-29 and 2021-02-17; 23622 inside the city and updated in the 18 months before 2021-02-17
+  rows inside the city updated in those 18 months, by radio technology and operator (network codes: regulator's list of 2026-11-12)
+  technology | Telekom | Vodafone | Telefonica | 1&1 (Drillisch Netz) | other codes
+  GSM | 2127 | 2187 | 2934 | 0 | 2
+  LTE | 2117 | 2521 | 4007 | 0 | 0
+  NR | 100 | 0 | 7 | 0 | 0
+  UMTS | 3980 | 1057 | 2583 | 0 | 0
+  the table has no frequency band column: 3.5 GHz cells cannot be told from other 5G (NR) cells; NR rows are not grouped into sites here
+  LTE: 6574 cells with at least 2 measurements (2071 left out with fewer) in 2087 stations; a cell lies from its station's estimated position by median 382 m, 90th percentile 1102 m
+  operator | LTE stations merged into estimated sites | the Senate's count (2022) | sites per km2 | distance to the nearest site of the same operator: 25th, median, 75th percentile (m) | road length (car network of the scenario, inside the city) by distance to the nearest site of that operator: median, 90th, 95th percentile (m); share beyond 700 m
+  Telefonica | 789 | about 1000 | 0.89 | 243, 386, 577 | 492, 1647, 2319; 34%
+  Telekom | 566 | about 1000 | 0.64 | 283, 453, 671 | 595, 2094, 3170; 42%
+  Vodafone | 640 | about 1000 | 0.72 | 235, 375, 582 | 587, 1737, 2369; 42%
+  all operators together: 1995 estimated sites (sites shared by operators are counted once per operator)
+  test against true positions 2: 247 mobile masts mapped in OpenStreetMap inside the city: distance to the nearest estimated site of any operator: median, 75th, 90th percentile 197, 294, 486 m; same after moving every mast 2 km east (placebo) 246, 443, 1023 m
+
+=== disc rank 1 at 52.44734 N 13.59563 E, radius 700 m: ESTIMATED sites
+  copy of 2024: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 2 | 6 | 62 | 558 | 1089, 628
+    Telekom | 0 | 2 | 735 | 517 | 1885, 1089
+    Vodafone | 2 | 5 | 525 | 750 | 1192, 688
+    candidate MBS position (estimated site nearest to the centre): Telefonica, 52.44687 N 13.59517 E, 62 m from the centre, from 10 LTE cells and 188 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Vodafone at 52.44560 N 13.58831 E -> distance 488 m (+188 m against the paper's 300 m); 535 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Vodafone at 52.45376 N 13.59572 E -> distance 768 m (+68 m against the paper's 700 m); 714 m from the disc centre
+  copy of 2021: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 0 | 4 | 723 | 446 | 1333, 770
+    Telekom | 0 | 0 | 2066 | - | -
+    Vodafone | 2 | 5 | 372 | 696 | 1192, 688
+    candidate MBS position (estimated site nearest to the centre): Vodafone, 52.44620 N 13.59049 E, 372 m from the centre, from 9 LTE cells and 2103 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Telefonica at 52.44514 N 13.58562 E -> distance 351 m (+51 m against the paper's 300 m); 723 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Vodafone at 52.44718 N 13.58054 E -> distance 685 m (-15 m against the paper's 700 m); 1026 m from the disc centre
+    the counts miss sites that no contributor measured, and can count one site twice when two of its stations are estimated more than the merge distance apart
+    these SBS candidates are other operators' or neighbouring macro sites, not small cells: the table does not mark small cells
+
+=== disc rank 2 at 52.44395 N 13.57514 E, radius 700 m: ESTIMATED sites
+  copy of 2024: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 3 | 8 | 273 | 518 | 943, 544
+    Telekom | 0 | 5 | 1069 | 396 | 1192, 688
+    Vodafone | 3 | 8 | 282 | 740 | 943, 544
+    candidate MBS position (estimated site nearest to the centre): Telefonica, 52.44554 N 13.57821 E, 273 m from the centre, from 4 LTE cells and 33 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Vodafone at 52.44756 N 13.58081 E -> distance 285 m (-15 m against the paper's 300 m); 556 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Vodafone at 52.44560 N 13.58831 E -> distance 687 m (-13 m against the paper's 700 m); 913 m from the disc centre
+  copy of 2021: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 2 | 9 | 283 | 428 | 889, 513
+    Telekom | 0 | 4 | 1052 | 611 | 1333, 770
+    Vodafone | 3 | 9 | 318 | 607 | 889, 513
+    candidate MBS position (estimated site nearest to the centre): Telefonica, 52.44408 N 13.57930 E, 283 m from the centre, from 1 LTE cells and 11 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Vodafone at 52.44139 N 13.57792 E -> distance 313 m (+13 m against the paper's 300 m); 341 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Vodafone at 52.44620 N 13.59049 E -> distance 796 m (+96 m against the paper's 700 m); 1073 m from the disc centre
+    the counts miss sites that no contributor measured, and can count one site twice when two of its stations are estimated more than the merge distance apart
+    these SBS candidates are other operators' or neighbouring macro sites, not small cells: the table does not mark small cells
+
+=== disc rank 3 at 52.54584 N 13.20019 E, radius 700 m: ESTIMATED sites
+  copy of 2024: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 0 | 3 | 850 | 548 | 1539, 889
+    Telekom | 0 | 4 | 1136 | 190 | 1333, 770
+    Vodafone | 0 | 2 | 1260 | 669 | 1885, 1089
+    candidate MBS position (estimated site nearest to the centre): Telefonica, 52.53820 N 13.20070 E, 850 m from the centre, from 1 LTE cells and 2 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Telekom at 52.53605 N 13.20496 E -> distance 375 m (+75 m against the paper's 300 m); 1136 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Telekom at 52.53550 N 13.19240 E -> distance 638 m (-62 m against the paper's 700 m); 1266 m from the disc centre
+  copy of 2021: operator | estimated sites inside the disc | within 1400 m of the centre | nearest site to the centre (m) | distance between neighbouring sites of that operator within 2100 m: median (m) | if the sites within 1400 m stood on an even lattice: neighbour distance, farthest point from a site (m)
+    Telefonica | 3 | 11 | 479 | 363 | 804, 464
+    Telekom | 1 | 11 | 522 | 326 | 804, 464
+    Vodafone | 0 | 4 | 973 | 296 | 1333, 770
+    candidate MBS position (estimated site nearest to the centre): Telefonica, 52.54239 N 13.20443 E, 479 m from the centre, from 5 LTE cells and 16 measurements
+    candidate SBS position nearest to 300 m from it: estimated site of Telekom at 52.54023 N 13.20706 E -> distance 300 m (-0 m against the paper's 300 m); 779 m from the disc centre
+    candidate SBS position nearest to 700 m from it: estimated site of Telekom at 52.53637 N 13.20356 E -> distance 673 m (-27 m against the paper's 700 m); 1078 m from the disc centre
+    the counts miss sites that no contributor measured, and can count one site twice when two of its stations are estimated more than the merge distance apart
+    these SBS candidates are other operators' or neighbouring macro sites, not small cells: the table does not mark small cells
+
+written: runs/derived/estimated-site-candidates.json and scenarios/opencellid-public-copies/extracts/estimated-sites-berlin-<copy>.tsv

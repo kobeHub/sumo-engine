@@ -1,0 +1,606 @@
+
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="https://www.geofabrik.de/favicon.ico" />
+<meta name="description" content="Download OpenStreetMap data for Berlin, one of the regions served on Geofabrik&#39;s free download server. OSM PBF and Shapefiles available.">
+<meta name="og:description" property="og:description" content="Download OpenStreetMap data for Berlin, one of the regions served on Geofabrik&#39;s free download server. OSM PBF and Shapefiles available.">
+<meta property="og:image" content="https://www.geofabrik.de/img/geofabrik_logo_notext.svg">
+<meta property="og:site_name" content="Geofabrik Download Server">
+<meta property="og:title" content="Download OpenStreetMap for Berlin | Geofabrik Download Server">
+<title>Download OpenStreetMap for Berlin | Geofabrik Download Server</title>
+<link rel="stylesheet" href="/static/leaflet/leaflet.css" />
+<link rel="stylesheet" type="text/css" href="/static/style.css">
+<script type="importmap">
+{ "imports": { "leaflet": "/static/leaflet/leaflet.js" } }
+</script>
+</head>
+<body>
+<div id="donation">
+Do you find OpenStreetMap data useful? Consider giving something back in the OSMF's <a href="//supporting.openstreetmap.org">funding campaign!</a>
+</div>
+<div id="download-top">
+   <div id="download-top-right">
+      <img alt="header image" src="/static/img/geofabrik-downloads.png" height="20">
+   </div>
+</div>
+<div id="download-titlebar">
+<div class="download-main">
+<div class="leftColumn">
+
+<a href="/search.html" class="search">🔍</a>
+<h1 googl="true">Download OpenStreetMap data for this region:</h1>
+<h2>Berlin</h2>
+<nav class="breadcrumb">
+   <ol>
+      <li><a href="/">World</a></li>
+      
+      <li><a href="/europe">Europe</a></li>
+      
+      <li><a href="/europe/germany">Germany</a></li>
+      
+      <li><b>Berlin</b></li>
+   </ol>
+</nav>
+
+
+
+<p class="isPublicInfo">
+   The OpenStreetMap data files provided on this server do <b>not</b> contain the user names, user IDs and changeset IDs of the OSM objects because these fields are assumed to contain personal information about the OpenStreetMap contributors and are therefore subject to data protection regulations in the European Union.
+   <br>
+   Extracts with full metadata are only available to OpenStreetMap contributors on the <a href="https://osm-internal.download.geofabrik.de/europe/germany/berlin.html">internal download server</a>.
+</p>
+
+
+
+
+
+<h3>Commonly Used Formats</h3>
+<ul>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/europe/germany/berlin/berlin-latest.osm.pbf">berlin-latest.osm.pbf</a>,
+
+   suitable for Osmium, Osmosis, imposm, osm2pgsql, mkgmap, and others.
+
+This file was last modified <time title="Sunday, 06.12.2026, 00:15:51 UTC", datetime="2026-12-06T00:15:51+00:00">20 hours ago</time> and contains all OSM data up to <time title="Saturday, 05.12.2026, 21:22:02 UTC", datetime="2026-12-05T21:22:02+00:00">23 hours ago</time>. File size: 95.8&nbsp;MB.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/europe/germany/berlin/berlin-latest-free.shp.zip">berlin-latest-free.shp.zip</a>,
+
+   yields a number of ESRI compatible shape files when unzipped.
+   <a href="/static/osm-data-in-gis-formats-free.pdf">(Format description PDF)</a>
+
+   This file was last modified on <time title="Tuesday, 01.12.2026, 03:13:18 UTC", datetime="2026-12-01T03:13:18+00:00">5 days ago</time>. File size: 130&nbsp;MB.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/europe/germany/berlin/berlin-latest-free.gpkg.zip">berlin-latest-free.gpkg.zip</a>,
+
+   same as shape file but in more modern Geopackage format.
+
+   This file was last modified <time title="Tuesday, 01.12.2026, 03:13:44 UTC", datetime="2026-12-01T03:13:44+00:00">5 days ago</time>. File size: 134&nbsp;MB.
+
+</li>
+
+</ul>
+
+<h3>Other Formats and Auxiliary Files</h3>
+<ul>
+
+
+<li>
+
+   <s>berlin-internal.osh.pbf</s>
+
+
+   The history file contains personal data and is available on the <a href="https://osm-internal.download.geofabrik.de/europe/germany/berlin.html">internal server</a> only.
+   See notice above for further information.
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/europe/germany/berlin/berlin.geojson">.geojson file</a>
+
+   that describes the extent of this region.
+</li>
+
+
+<li>
+
+   <font color="green" googl="true">experimental</font>
+   <a href="https://download.geofabrik.de/europe/germany/berlin/berlin-shortbread-1.0.mbtiles">vector tile package</a>
+
+   conforming to
+   <a href="https://shortbread-tiles.org/">Shortbread schema</a>
+   for use with MapLibre and other MVT capable software
+
+   Last modified: <time title="Sunday, 06.12.2026, 03:44:28 UTC", datetime="2026-12-06T03:44:28+00:00">17 hours ago</time> ago, file size: 47.0&nbsp;MB
+
+</li>
+
+
+<li>
+
+   <a href="https://download.geofabrik.de/europe/germany/berlin/updates">.osc.gz files</a>
+
+   that contain all changes in this region, suitable e.g. for Osmosis updates
+</li>
+
+
+
+<li><a href="https://taginfo.geofabrik.de/europe:germany:berlin">Taginfo statistics for this region</a></li>
+
+
+
+<li>
+   <a href="#" onclick="document.getElementById('details').style.display = document.getElementById('details').style.display === 'inline' ? 'none' : 'inline'">
+      raw directory index
+   </a>
+   allowing you to see and download older files
+</li>
+
+
+</ul>
+
+
+<div id="details" style="display: none;">
+   <table id="file_index">
+      <tbody>
+         <tr><th class="filename">Filename</th><th>Last modified</th><th>Filesize</th></tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-140101-free.shp.zip">berlin-140101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.04.2018, 23:17:28 UTC", datetime="2018-04-26T23:17:28+00:00">8 years ago</time></td>
+            <td>35.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-140101.osm.pbf">berlin-140101.osm.pbf</a></td>
+            <td ><time title="Thursday, 02.01.2014, 02:39:10 UTC", datetime="2014-01-02T02:39:10+00:00">12 years ago</time></td>
+            <td>23.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-150101-free.shp.zip">berlin-150101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.04.2018, 23:36:50 UTC", datetime="2018-04-26T23:36:50+00:00">8 years ago</time></td>
+            <td>55.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-150101.osm.pbf">berlin-150101.osm.pbf</a></td>
+            <td ><time title="Friday, 02.01.2015, 04:50:53 UTC", datetime="2015-01-02T04:50:53+00:00">11 years ago</time></td>
+            <td>35.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-160101-free.shp.zip">berlin-160101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.04.2018, 23:07:42 UTC", datetime="2018-04-26T23:07:42+00:00">8 years ago</time></td>
+            <td>65.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-160101.osm.pbf">berlin-160101.osm.pbf</a></td>
+            <td ><time title="Saturday, 02.01.2016, 05:00:23 UTC", datetime="2016-01-02T05:00:23+00:00">10 years ago</time></td>
+            <td>41.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-170101-free.shp.zip">berlin-170101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.04.2018, 23:19:42 UTC", datetime="2018-04-26T23:19:42+00:00">8 years ago</time></td>
+            <td>69.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-170101.osm.pbf">berlin-170101.osm.pbf</a></td>
+            <td ><time title="Monday, 02.01.2017, 05:30:22 UTC", datetime="2017-01-02T05:30:22+00:00">9 years ago</time></td>
+            <td>44.3&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-180101-free.shp.zip">berlin-180101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 26.04.2018, 23:07:29 UTC", datetime="2018-04-26T23:07:29+00:00">8 years ago</time></td>
+            <td>73.9&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-180101.osm.pbf">berlin-180101.osm.pbf</a></td>
+            <td ><time title="Tuesday, 02.01.2018, 01:11:21 UTC", datetime="2018-01-02T01:11:21+00:00">8 years ago</time></td>
+            <td>47.5&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-190101-free.shp.zip">berlin-190101-free.shp.zip</a></td>
+            <td ><time title="Wednesday, 02.01.2019, 00:59:29 UTC", datetime="2019-01-02T00:59:29+00:00">7 years ago</time></td>
+            <td>81.4&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-190101.osm.pbf">berlin-190101.osm.pbf</a></td>
+            <td ><time title="Wednesday, 02.01.2019, 00:45:25 UTC", datetime="2019-01-02T00:45:25+00:00">7 years ago</time></td>
+            <td>51.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-200101-free.shp.zip">berlin-200101-free.shp.zip</a></td>
+            <td ><time title="Saturday, 02.05.2020, 23:51:09 UTC", datetime="2020-05-02T23:51:09+00:00">6 years ago</time></td>
+            <td>85.2&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-200101.osm.pbf">berlin-200101.osm.pbf</a></td>
+            <td ><time title="Wednesday, 19.02.2020, 15:45:13 UTC", datetime="2020-02-19T15:45:13+00:00">6 years ago</time></td>
+            <td>55.3&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-210101-free.shp.zip">berlin-210101-free.shp.zip</a></td>
+            <td ><time title="Saturday, 02.01.2021, 02:51:01 UTC", datetime="2021-01-02T02:51:01+00:00">5 years ago</time></td>
+            <td>90.2&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-210101.osm.pbf">berlin-210101.osm.pbf</a></td>
+            <td ><time title="Saturday, 02.01.2021, 01:48:32 UTC", datetime="2021-01-02T01:48:32+00:00">5 years ago</time></td>
+            <td>59.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-220101-free.shp.zip">berlin-220101-free.shp.zip</a></td>
+            <td ><time title="Sunday, 02.01.2022, 04:42:32 UTC", datetime="2022-01-02T04:42:32+00:00">4 years ago</time></td>
+            <td>96.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-220101.osm.pbf">berlin-220101.osm.pbf</a></td>
+            <td ><time title="Sunday, 02.01.2022, 04:26:48 UTC", datetime="2022-01-02T04:26:48+00:00">4 years ago</time></td>
+            <td>64.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-230101-free.shp.zip">berlin-230101-free.shp.zip</a></td>
+            <td ><time title="Monday, 02.01.2023, 03:19:44 UTC", datetime="2023-01-02T03:19:44+00:00">3 years ago</time></td>
+            <td>104&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-230101.osm.pbf">berlin-230101.osm.pbf</a></td>
+            <td ><time title="Monday, 02.01.2023, 02:55:04 UTC", datetime="2023-01-02T02:55:04+00:00">3 years ago</time></td>
+            <td>70.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-240101-free.shp.zip">berlin-240101-free.shp.zip</a></td>
+            <td ><time title="Tuesday, 02.01.2024, 04:02:22 UTC", datetime="2024-01-02T04:02:22+00:00">2 years ago</time></td>
+            <td>112&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-240101.osm.pbf">berlin-240101.osm.pbf</a></td>
+            <td ><time title="Tuesday, 02.01.2024, 03:32:41 UTC", datetime="2024-01-02T03:32:41+00:00">2 years ago</time></td>
+            <td>78.3&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-250101-free.shp.zip">berlin-250101-free.shp.zip</a></td>
+            <td ><time title="Thursday, 02.01.2025, 04:34:28 UTC", datetime="2025-01-02T04:34:28+00:00">1 year ago</time></td>
+            <td>119&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-250101.osm.pbf">berlin-250101.osm.pbf</a></td>
+            <td ><time title="Thursday, 02.01.2025, 03:20:40 UTC", datetime="2025-01-02T03:20:40+00:00">1 year ago</time></td>
+            <td>84.1&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260101-free.shp.zip">berlin-260101-free.shp.zip</a></td>
+            <td ><time title="Friday, 02.01.2026, 05:11:43 UTC", datetime="2026-01-02T05:11:43+00:00">11 months ago</time></td>
+            <td>126&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260101.osm.pbf">berlin-260101.osm.pbf</a></td>
+            <td ><time title="Friday, 02.01.2026, 04:05:57 UTC", datetime="2026-01-02T04:05:57+00:00">11 months ago</time></td>
+            <td>91.5&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260101.osm.pbf.md5">berlin-260101.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 02.01.2026, 04:05:57 UTC", datetime="2026-01-02T04:05:57+00:00">11 months ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260901-free.gpkg.zip">berlin-260901-free.gpkg.zip</a></td>
+            <td ><time title="Saturday, 05.09.2026, 14:27:48 UTC", datetime="2026-09-05T14:27:48+00:00">3 months ago</time></td>
+            <td>134&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260901-free.shp.zip">berlin-260901-free.shp.zip</a></td>
+            <td ><time title="Saturday, 05.09.2026, 14:27:29 UTC", datetime="2026-09-05T14:27:29+00:00">3 months ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260901.osm.pbf">berlin-260901.osm.pbf</a></td>
+            <td ><time title="Friday, 04.09.2026, 11:31:36 UTC", datetime="2026-09-04T11:31:36+00:00">3 months ago</time></td>
+            <td>94.6&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-260901.osm.pbf.md5">berlin-260901.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 04.09.2026, 11:31:36 UTC", datetime="2026-09-04T11:31:36+00:00">3 months ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261001-free.gpkg.zip">berlin-261001-free.gpkg.zip</a></td>
+            <td ><time title="Thursday, 01.10.2026, 23:32:14 UTC", datetime="2026-10-01T23:32:14+00:00">2 months ago</time></td>
+            <td>134&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261001-free.shp.zip">berlin-261001-free.shp.zip</a></td>
+            <td ><time title="Thursday, 01.10.2026, 23:32:21 UTC", datetime="2026-10-01T23:32:21+00:00">2 months ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261001.osm.pbf">berlin-261001.osm.pbf</a></td>
+            <td ><time title="Friday, 02.10.2026, 20:59:03 UTC", datetime="2026-10-02T20:59:03+00:00">2 months ago</time></td>
+            <td>95.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261001.osm.pbf.md5">berlin-261001.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 02.10.2026, 20:59:03 UTC", datetime="2026-10-02T20:59:03+00:00">2 months ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261101-free.gpkg.zip">berlin-261101-free.gpkg.zip</a></td>
+            <td ><time title="Monday, 02.11.2026, 04:02:15 UTC", datetime="2026-11-02T04:02:15+00:00">1 month ago</time></td>
+            <td>134&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261101-free.shp.zip">berlin-261101-free.shp.zip</a></td>
+            <td ><time title="Monday, 02.11.2026, 04:02:24 UTC", datetime="2026-11-02T04:02:24+00:00">1 month ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261101.osm.pbf">berlin-261101.osm.pbf</a></td>
+            <td ><time title="Monday, 02.11.2026, 09:08:14 UTC", datetime="2026-11-02T09:08:14+00:00">1 month ago</time></td>
+            <td>95.3&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261101.osm.pbf.md5">berlin-261101.osm.pbf.md5</a></td>
+            <td ><time title="Monday, 02.11.2026, 09:08:14 UTC", datetime="2026-11-02T09:08:14+00:00">1 month ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261129.osm.pbf">berlin-261129.osm.pbf</a></td>
+            <td ><time title="Monday, 30.11.2026, 02:21:07 UTC", datetime="2026-11-30T02:21:07+00:00">6 days ago</time></td>
+            <td>95.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261129.osm.pbf.md5">berlin-261129.osm.pbf.md5</a></td>
+            <td ><time title="Monday, 30.11.2026, 02:21:08 UTC", datetime="2026-11-30T02:21:08+00:00">6 days ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261130-free.gpkg.zip">berlin-261130-free.gpkg.zip</a></td>
+            <td ><time title="Tuesday, 01.12.2026, 03:13:44 UTC", datetime="2026-12-01T03:13:44+00:00">5 days ago</time></td>
+            <td>134&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261130-free.shp.zip">berlin-261130-free.shp.zip</a></td>
+            <td ><time title="Tuesday, 01.12.2026, 03:13:18 UTC", datetime="2026-12-01T03:13:18+00:00">5 days ago</time></td>
+            <td>130&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261130.osm.pbf">berlin-261130.osm.pbf</a></td>
+            <td ><time title="Tuesday, 01.12.2026, 01:16:14 UTC", datetime="2026-12-01T01:16:14+00:00">5 days ago</time></td>
+            <td>95.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261130.osm.pbf.md5">berlin-261130.osm.pbf.md5</a></td>
+            <td ><time title="Tuesday, 01.12.2026, 01:16:14 UTC", datetime="2026-12-01T01:16:14+00:00">5 days ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261201.osm.pbf">berlin-261201.osm.pbf</a></td>
+            <td ><time title="Wednesday, 02.12.2026, 01:45:55 UTC", datetime="2026-12-02T01:45:55+00:00">4 days ago</time></td>
+            <td>95.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261201.osm.pbf.md5">berlin-261201.osm.pbf.md5</a></td>
+            <td ><time title="Wednesday, 02.12.2026, 01:45:55 UTC", datetime="2026-12-02T01:45:55+00:00">4 days ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261202.osm.pbf">berlin-261202.osm.pbf</a></td>
+            <td ><time title="Thursday, 03.12.2026, 22:07:08 UTC", datetime="2026-12-03T22:07:08+00:00">2 days ago</time></td>
+            <td>95.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261202.osm.pbf.md5">berlin-261202.osm.pbf.md5</a></td>
+            <td ><time title="Thursday, 03.12.2026, 22:07:08 UTC", datetime="2026-12-03T22:07:08+00:00">2 days ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261203.osm.pbf">berlin-261203.osm.pbf</a></td>
+            <td ><time title="Friday, 04.12.2026, 02:18:19 UTC", datetime="2026-12-04T02:18:19+00:00">2 days ago</time></td>
+            <td>95.7&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261203.osm.pbf.md5">berlin-261203.osm.pbf.md5</a></td>
+            <td ><time title="Friday, 04.12.2026, 02:18:19 UTC", datetime="2026-12-04T02:18:19+00:00">2 days ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261204.osm.pbf">berlin-261204.osm.pbf</a></td>
+            <td ><time title="Saturday, 05.12.2026, 00:57:46 UTC", datetime="2026-12-05T00:57:46+00:00">1 day ago</time></td>
+            <td>95.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261204.osm.pbf.md5">berlin-261204.osm.pbf.md5</a></td>
+            <td ><time title="Saturday, 05.12.2026, 00:57:46 UTC", datetime="2026-12-05T00:57:46+00:00">1 day ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261205.osm.pbf">berlin-261205.osm.pbf</a></td>
+            <td ><time title="Sunday, 06.12.2026, 00:15:51 UTC", datetime="2026-12-06T00:15:51+00:00">20 hours ago</time></td>
+            <td>95.8&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-261205.osm.pbf.md5">berlin-261205.osm.pbf.md5</a></td>
+            <td ><time title="Sunday, 06.12.2026, 00:15:51 UTC", datetime="2026-12-06T00:15:51+00:00">20 hours ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-latest.osm.pbf.md5">berlin-latest.osm.pbf.md5</a></td>
+            <td ><time title="Sunday, 06.12.2026, 20:15:23 UTC", datetime="2026-12-06T20:15:23+00:00">15 minutes ago</time></td>
+            <td>56.0&nbsp;B</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin-shortbread-1.0.mbtiles">berlin-shortbread-1.0.mbtiles</a></td>
+            <td ><time title="Sunday, 06.12.2026, 03:44:28 UTC", datetime="2026-12-06T03:44:28+00:00">17 hours ago</time></td>
+            <td>47.0&nbsp;MB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin.geojson">berlin.geojson</a></td>
+            <td ><time title="Sunday, 06.12.2026, 00:15:52 UTC", datetime="2026-12-06T00:15:52+00:00">20 hours ago</time></td>
+            <td>2.4&nbsp;KB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin.kml">berlin.kml</a></td>
+            <td ><time title="Sunday, 06.12.2026, 00:15:54 UTC", datetime="2026-12-06T00:15:54+00:00">20 hours ago</time></td>
+            <td>2.8&nbsp;KB</td>
+         </tr>
+         
+         <tr>
+            <td class="filename"><a href="https://download.geofabrik.de/europe/germany/berlin/berlin.poly">berlin.poly</a></td>
+            <td ><time title="Sunday, 06.12.2026, 00:15:51 UTC", datetime="2026-12-06T00:15:51+00:00">20 hours ago</time></td>
+            <td>3.4&nbsp;KB</td>
+         </tr>
+         
+      </tbody>
+   </table>
+</div>
+
+
+
+
+
+
+</div>
+<div id="download-right">
+   <div id="noscroll">
+      
+      <div id="map"></div>
+      <script type="module">
+         import map from '/static/map.js';
+         import { GeoJSON } from 'leaflet';
+         
+   const geojson = {"coordinates": [[[[13.73096, 52.39455], [13.71644, 52.3965], [13.6994, 52.38719], [13.70683, 52.37793], [13.69538, 52.36414], [13.67929, 52.3649], [13.6502, 52.33446], [13.63535, 52.33825], [13.62978, 52.34713], [13.63782, 52.36773], [13.62606, 52.37642], [13.60378, 52.36905], [13.58738, 52.38813], [13.56448, 52.3853], [13.53044, 52.38605], [13.52982, 52.39436], [13.51776, 52.39852], [13.47892, 52.3921], [13.46283, 52.41758], [13.42229, 52.40796], [13.43343, 52.3853], [13.42198, 52.3734], [13.38392, 52.37548], [13.38268, 52.3853], [13.36721, 52.38605], [13.36566, 52.39266], [13.3375, 52.4056], [13.31089, 52.39502], [13.29325, 52.40956], [13.27066, 52.40069], [13.2456, 52.40239], [13.23941, 52.41749], [13.17412, 52.40465], [13.1735, 52.39125], [13.15833, 52.38728], [13.12832, 52.38407], [13.08469, 52.40824], [13.08283, 52.42202], [13.11284, 52.44032], [13.09861, 52.45126], [13.11037, 52.48048], [13.15493, 52.50799], [13.13977, 52.51514], [13.11161, 52.51213], [13.11192, 52.53689], [13.12553, 52.55872], [13.13915, 52.55778], [13.14627, 52.57771], [13.12986, 52.57527], [13.12027, 52.58204], [13.12213, 52.59031], [13.14379, 52.5952], [13.15098, 52.60013], [13.16667, 52.60209], [13.20798, 52.59137], [13.19296, 52.60658], [13.21549, 52.63134], [13.25823, 52.63177], [13.25609, 52.64306], [13.27826, 52.64458], [13.27683, 52.66345], [13.30938, 52.66237], [13.31511, 52.65694], [13.30688, 52.65261], [13.31439, 52.64306], [13.31403, 52.6309], [13.33871, 52.62591], [13.3684, 52.6296], [13.38217, 52.64002], [13.39219, 52.64978], [13.3997, 52.64978], [13.4157, 52.64475], [13.4269, 52.63962], [13.43611, 52.65155], [13.46162, 52.65223], [13.46262, 52.65491], [13.4452, 52.662], [13.45739, 52.67211], [13.46461, 52.67083], [13.47319, 52.6783], [13.49261, 52.67166], [13.48999, 52.65921], [13.52813, 52.64623], [13.52223, 52.62719], [13.51005, 52.62382], [13.50216, 52.6063], [13.51041, 52.59455], [13.5285, 52.59542], [13.55305, 52.59025], [13.58531, 52.57272], [13.59176, 52.55148], [13.64139, 52.54418], [13.63888, 52.53306], [13.66003, 52.53284], [13.66343, 52.52499], [13.64256, 52.51431], [13.63378, 52.49315], [13.61711, 52.47853], [13.62715, 52.47591], [13.64399, 52.48202], [13.66818, 52.47634], [13.69273, 52.46728], [13.70007, 52.47274], [13.72014, 52.46499], [13.73179, 52.4544], [13.76136, 52.44883], [13.76225, 52.4346], [13.74624, 52.43571], [13.73699, 52.41464], [13.74415, 52.40912], [13.73096, 52.39455]]]], "type": "MultiPolygon"};
+   const layer = new GeoJSON(geojson, {
+      style: { fillColor: '#ffcc66', color: '#ff9933', weight: 2, fillOpacity: 0.5 }
+   }).addTo(map);
+   map.fitBounds(layer.getBounds(), { padding: [20, 20] });
+   const childrenGeo = {};
+   
+   
+
+   let activeLayer = null;
+   document.querySelectorAll('#subregions tr[data-child-id], #special_regions tr[data-child-id]').forEach(row => {
+      row.addEventListener('mouseover', () => {
+         const id = row.getAttribute('data-child-id');
+         if (!childrenGeo[id]) return;
+         if (activeLayer) map.removeLayer(activeLayer);
+         activeLayer = new GeoJSON(childrenGeo[id], {
+            style: { color: '#ff0000', weight: 0, fillOpacity: 0.6 }
+         }).addTo(map);
+      });
+      row.addEventListener('mouseout', () => {
+         if (activeLayer) { map.removeLayer(activeLayer); activeLayer = null; }
+      });
+   });
+
+      </script>
+      
+
+      <div class="customized_shapes">
+         <p>
+         <img alt="small flag of UK" src="/static/img/en.png">
+         Not what you were looking for?
+         Geofabrik is a consulting and software development firm based in Karlsruhe, Germany
+         specializing in OpenStreetMap services. We're happy to help you with data
+         preparation, processing, server setup and the like. <a href="http://www.geofabrik.de/data/shapefiles.html">Check out our web site</a>
+         and contact us if we can be of service.
+         </p>
+      </div>
+      <div class="customized_shapes">
+         <p>
+         <img alt="small flag of Germany" src="/static/img/de.png">
+         Nicht das Richtige dabei?
+         Die Geofabrik ist ein auf OpenStreetMap spezialisiertes Beratungs- und Softwareentwicklungsunternehmen in Karlsruhe.
+         Gern helfen wir Ihnen bei der Datenaufbereitung, Datenkonvertierung, Serverinstallation und &auml;hnlichen Aufgaben.
+         <a href="http://www.geofabrik.de/data/shapefiles.html">Besuchen Sie unsere Webseite</a> und sprechen Sie mit uns, wenn wir Ihnen
+         helfen k&ouml;nnen.
+         </p>
+      </div>
+   </div>
+</div>
+</div>
+</div>
+<div id="download-copyright">
+Data processed by
+<a href="http://www.geofabrik.de/">Geofabrik GmbH</a>
+and created by
+<a href="http://www.openstreetmap.org/">OpenStreetMap Contributors</a>
+|
+<a href="http://opendatacommons.org/licenses/odbl/">License: ODbL 1.0</a>
+|
+<a href="http://www.geofabrik.de/geofabrik/contact.html">Contact</a>
+|
+<a href="http://www.geofabrik.de/geofabrik/imprint.html">Legal Notice/Privacy Policy</a>
+</div>
+</body>
+</html>

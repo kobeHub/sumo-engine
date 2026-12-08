@@ -1,0 +1,830 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- names from OpenStreetMap (ODbL 1.0), joined by way id -->
+<edges>
+    <edge id="-112041021#0" name="Bötzowstraße"/>
+    <edge id="-112041021#2" name="Bötzowstraße"/>
+    <edge id="-114684413#1" name="Kochhannstraße"/>
+    <edge id="-114684413#2" name="Kochhannstraße"/>
+    <edge id="-123033989#0" name="Rigaer Straße"/>
+    <edge id="-12520036" name="Hohenschönhauser Straße"/>
+    <edge id="-125693712" name="Storkower Straße"/>
+    <edge id="-127621245#2" name="Proskauer Straße"/>
+    <edge id="-127621246" name="Richard-Ermisch-Straße"/>
+    <edge id="-129118314" name="Agnes-Wabnitz-Straße"/>
+    <edge id="-129118368" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-129207711" name="Otto-Ostrowski-Straße"/>
+    <edge id="-129207712" name="Zur Innung"/>
+    <edge id="-131670629" name="Rudi-Arndt-Straße"/>
+    <edge id="-140498882#2" name="Mühsamstraße"/>
+    <edge id="-140498883#0" name="Weidenweg"/>
+    <edge id="-140498883#1" name="Weidenweg"/>
+    <edge id="-143563234#0" name="Hanns-Eisler-Straße"/>
+    <edge id="-143563234#0.54" name="Hanns-Eisler-Straße"/>
+    <edge id="-143563234#0.67" name="Hanns-Eisler-Straße"/>
+    <edge id="-143563234#0.86" name="Hanns-Eisler-Straße"/>
+    <edge id="-146911392#0" name="Proskauer Straße"/>
+    <edge id="-146911392#1" name="Proskauer Straße"/>
+    <edge id="-146911393" name="Richard-Ermisch-Straße"/>
+    <edge id="-146911396#0" name="Richard-Ermisch-Straße"/>
+    <edge id="-146911396#1" name="Richard-Ermisch-Straße"/>
+    <edge id="-146911396#2" name="Richard-Ermisch-Straße"/>
+    <edge id="-146911420#0" name="Walter-Friedländer-Straße"/>
+    <edge id="-146911420#1" name="Walter-Friedländer-Straße"/>
+    <edge id="-146911420#2" name="Walter-Friedländer-Straße"/>
+    <edge id="-146911424#0" name="Zur Rinderauktionshalle"/>
+    <edge id="-151128628#0" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#1" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#2" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#3" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#4" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#5" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128628#6" name="Erich-Kuttner-Straße"/>
+    <edge id="-151128634" name="Hübnerstraße"/>
+    <edge id="-151128678#1" name="Thaerstraßenbrücke"/>
+    <edge id="-151974158#0" name="Hausburgstraße"/>
+    <edge id="-151974158#1" name="Hausburgstraße"/>
+    <edge id="-154261291#0" name="Bötzowstraße"/>
+    <edge id="-154261293" name="Hans-Otto-Straße"/>
+    <edge id="-154261294#0" name="Hans-Otto-Straße"/>
+    <edge id="-154261294#1" name="Hans-Otto-Straße"/>
+    <edge id="-154261294#2" name="Hans-Otto-Straße"/>
+    <edge id="-154261296" name="Pasteurstraße"/>
+    <edge id="-154262442#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-154262443" name="Otto-Ostrowski-Straße"/>
+    <edge id="-154262444#0" name="Otto-Ostrowski-Straße"/>
+    <edge id="-154262444#1" name="Otto-Ostrowski-Straße"/>
+    <edge id="-154262444#2" name="Otto-Ostrowski-Straße"/>
+    <edge id="-154381206#0" name="Eldenaer Straße"/>
+    <edge id="-154381296" name="Zellestraße"/>
+    <edge id="-155190261#2" name="Conrad-Blenkle-Straße"/>
+    <edge id="-155190261#3" name="Conrad-Blenkle-Straße"/>
+    <edge id="-155190261#4" name="Conrad-Blenkle-Straße"/>
+    <edge id="-163121176" name="Pasteurstraße"/>
+    <edge id="-168307259#0" name="Otto-Marquardt-Straße"/>
+    <edge id="-168309241#1" name="Hohenschönhauser Straße"/>
+    <edge id="-171867090#0" name="Oderbruchstraße"/>
+    <edge id="-171867090#1" name="Oderbruchstraße"/>
+    <edge id="-182728337#0" name="Karl-Lade-Straße"/>
+    <edge id="-182728337#1" name="Karl-Lade-Straße"/>
+    <edge id="-182728630#0" name="Franz-Jacob-Straße"/>
+    <edge id="-182782708#0" name="Hohenschönhauser Straße"/>
+    <edge id="-182782708#2" name="Hohenschönhauser Straße"/>
+    <edge id="-187894716#0" name="Storkower Straße"/>
+    <edge id="-187894716#1" name="Storkower Straße"/>
+    <edge id="-187956848#0" name="Werner-Kube-Straße"/>
+    <edge id="-187956848#1" name="Werner-Kube-Straße"/>
+    <edge id="-187956848#2" name="Werner-Kube-Straße"/>
+    <edge id="-187956848#3" name="Werner-Kube-Straße"/>
+    <edge id="-192298337#0" name="Thaerstraße"/>
+    <edge id="-197740392#0" name="Rudolf-Seiffert-Straße"/>
+    <edge id="-197740392#1" name="Rudolf-Seiffert-Straße"/>
+    <edge id="-209086884" name="Heinz-Kapelle-Straße"/>
+    <edge id="-23785317" name="Kniprodestraße"/>
+    <edge id="-23913700#2" name="Konrad-Wolf-Straße"/>
+    <edge id="-24772538#0" name="Zur Börse"/>
+    <edge id="-24772538#1" name="Zur Börse"/>
+    <edge id="-24772546" name="Zur Waage"/>
+    <edge id="-24772627#0" name="Zur Marktflagge"/>
+    <edge id="-24772627#1" name="Zur Marktflagge"/>
+    <edge id="-25091968#1" name="Neue Welt"/>
+    <edge id="-25134568#1" name="Storkower Straße"/>
+    <edge id="-25134568#2" name="Storkower Straße"/>
+    <edge id="-256922648" name="August-Lindemann-Straße"/>
+    <edge id="-257244833#0" name="Mühsamstraße"/>
+    <edge id="-257244833#1" name="Mühsamstraße"/>
+    <edge id="-25760140" name="Hohenschönhauser Straße"/>
+    <edge id="-25950000#2" name="Eldenaer Straße"/>
+    <edge id="-26136571#0" name="Eldenaer Straße"/>
+    <edge id="-26136571#2" name="Eldenaer Straße"/>
+    <edge id="-26138864#0" name="Mühsamstraße"/>
+    <edge id="-26138864#1" name="Mühsamstraße"/>
+    <edge id="-26138864#2" name="Mühsamstraße"/>
+    <edge id="-26299675#0" name="Liselotte-Herrmann-Straße"/>
+    <edge id="-26299675#1" name="Liselotte-Herrmann-Straße"/>
+    <edge id="-271412614" name="Karl-Lade-Straße"/>
+    <edge id="-28189973" name="Agnes-Wabnitz-Straße"/>
+    <edge id="-28197508#2" name="Thaerstraße"/>
+    <edge id="-28197509" name="Walter-Friedländer-Straße"/>
+    <edge id="-28197510#0" name="Erich-Nehlhans-Straße"/>
+    <edge id="-28197510#1" name="Erich-Nehlhans-Straße"/>
+    <edge id="-28222110#2" name="Kochhannstraße"/>
+    <edge id="-28402697#0" name="Otto-Marquardt-Straße"/>
+    <edge id="-28402697#1" name="Otto-Marquardt-Straße"/>
+    <edge id="-28536387" name="Heidenfeldstraße"/>
+    <edge id="-28983623#0" name="Dolziger Straße"/>
+    <edge id="-28983623#1" name="Dolziger Straße"/>
+    <edge id="-290075136" name="Franz-Jacob-Straße"/>
+    <edge id="-290075139#0" name="Franz-Jacob-Straße"/>
+    <edge id="-290075139#1" name="Franz-Jacob-Straße"/>
+    <edge id="-290075139#2" name="Franz-Jacob-Straße"/>
+    <edge id="-29212660#2" name="Syringenweg"/>
+    <edge id="-29212660#3" name="Syringenweg"/>
+    <edge id="-29212660#4" name="Syringenweg"/>
+    <edge id="-295627704#0" name="Liebigstraße"/>
+    <edge id="-30134942#0" name="Rudolf-Seiffert-Straße"/>
+    <edge id="-31523282#0" name="Syringenweg"/>
+    <edge id="-31523282#1" name="Syringenweg"/>
+    <edge id="-336572466#0" name="Storkower Straße"/>
+    <edge id="-340606518#0" name="Am Friedrichshain"/>
+    <edge id="-340606518#1" name="Am Friedrichshain"/>
+    <edge id="-340716730#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-340716730#1" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-340716730#3" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-351509721#2" name="Weidenweg"/>
+    <edge id="-351509721#3" name="Weidenweg"/>
+    <edge id="-351509721#4" name="Weidenweg"/>
+    <edge id="-363555216#0" name="Thaerstraße"/>
+    <edge id="-363555216#1" name="Thaerstraße"/>
+    <edge id="-39352164#0" name="Storkower Straße"/>
+    <edge id="-39352164#1" name="Storkower Straße"/>
+    <edge id="-420105284#0" name="Storkower Straße"/>
+    <edge id="-420112504" name="Storkower Straße"/>
+    <edge id="-420112507" name="Storkower Straße"/>
+    <edge id="-420112508" name="Storkower Straße"/>
+    <edge id="-420112509#0" name="Storkower Straße"/>
+    <edge id="-420112509#1" name="Storkower Straße"/>
+    <edge id="-420112510#0" name="Storkower Straße"/>
+    <edge id="-43115509#0" name="Viehtrift"/>
+    <edge id="-43115509#1" name="Viehtrift"/>
+    <edge id="-439025652#2" name="Eldenaer Straße"/>
+    <edge id="-439025654#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-439025655#2" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-439032718#0" name="Karl-Lade-Straße"/>
+    <edge id="-440078635#0" name="Conrad-Blenkle-Straße"/>
+    <edge id="-44851670#0" name="Kochhannstraße"/>
+    <edge id="-44851670#1" name="Kochhannstraße"/>
+    <edge id="-44851670#2" name="Kochhannstraße"/>
+    <edge id="-4615062#1" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="-4615062#2" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="-4615062#3" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="-4615063#3" name="Hufelandstraße"/>
+    <edge id="-4615063#4" name="Hufelandstraße"/>
+    <edge id="-4615063#5" name="Hufelandstraße"/>
+    <edge id="-4615063#6" name="Hufelandstraße"/>
+    <edge id="-4615064#0" name="Pasteurstraße"/>
+    <edge id="-4615064#1" name="Pasteurstraße"/>
+    <edge id="-4615065#0" name="Esmarchstraße"/>
+    <edge id="-4615065#1" name="Esmarchstraße"/>
+    <edge id="-4615066#0" name="Bötzowstraße"/>
+    <edge id="-4615066#1" name="Bötzowstraße"/>
+    <edge id="-4615066#2" name="Bötzowstraße"/>
+    <edge id="-4615066#3" name="Bötzowstraße"/>
+    <edge id="-4615068" name="Dietrich-Bonhoeffer-Straße"/>
+    <edge id="-4615209#0" name="Eugen-Schönhaar-Straße"/>
+    <edge id="-4615209#1" name="Eugen-Schönhaar-Straße"/>
+    <edge id="-4615212#0" name="John-Schehr-Straße"/>
+    <edge id="-4615212#1" name="John-Schehr-Straße"/>
+    <edge id="-4615212#3" name="John-Schehr-Straße"/>
+    <edge id="-4615212#5" name="John-Schehr-Straße"/>
+    <edge id="-4615212#7" name="John-Schehr-Straße"/>
+    <edge id="-4615213" name="Margarete-Walter-Straße"/>
+    <edge id="-4615216#0" name="Bernhard-Lichtenberg-Straße"/>
+    <edge id="-4615216#1" name="Bernhard-Lichtenberg-Straße"/>
+    <edge id="-4615220" name="Rudolf-Schwarz-Straße"/>
+    <edge id="-4615742#0" name="Auerstraße"/>
+    <edge id="-4615743#1" name="Pufendorfstraße"/>
+    <edge id="-4615744#0" name="Matthiasstraße"/>
+    <edge id="-4615744#1" name="Matthiasstraße"/>
+    <edge id="-4615745#2" name="Richard-Sorge-Straße"/>
+    <edge id="-4615745#3" name="Richard-Sorge-Straße"/>
+    <edge id="-4615745#4" name="Richard-Sorge-Straße"/>
+    <edge id="-4615781" name="An der Brauerei"/>
+    <edge id="-4615783#2" name="Straßmannstraße"/>
+    <edge id="-4615783#3" name="Straßmannstraße"/>
+    <edge id="-4615783#4" name="Straßmannstraße"/>
+    <edge id="-4615783#5" name="Straßmannstraße"/>
+    <edge id="-4615784" name="Wilhelm-Stolze-Straße"/>
+    <edge id="-4616192#0" name="Richard-Sorge-Straße"/>
+    <edge id="-4616192#1" name="Richard-Sorge-Straße"/>
+    <edge id="-4616196#0" name="Löwestraße"/>
+    <edge id="-4616196#1" name="Löwestraße"/>
+    <edge id="-462346349" name="Liselotte-Herrmann-Straße"/>
+    <edge id="-4685719" name="Schreinerstraße"/>
+    <edge id="-4685723" name="Liebigstraße"/>
+    <edge id="-4685731#1" name="Bänschstraße"/>
+    <edge id="-4685731#2" name="Bänschstraße"/>
+    <edge id="-4685732#0" name="James-Hobrecht-Straße"/>
+    <edge id="-4685732#1" name="James-Hobrecht-Straße"/>
+    <edge id="-4687155" name="Karl-Lade-Straße"/>
+    <edge id="-4687159" name="Arthur-Weisbrodt-Straße"/>
+    <edge id="-4687160" name="Erich-Kuttner-Straße"/>
+    <edge id="-4687163" name="Anton-Saefkow-Platz"/>
+    <edge id="-4687247" name="Landsberger Allee"/>
+    <edge id="-4687250#2" name="Judith-Auer-Straße"/>
+    <edge id="-4687250#3" name="Judith-Auer-Straße"/>
+    <edge id="-4687250#4" name="Judith-Auer-Straße"/>
+    <edge id="-4687255" name="Weißenseer Weg"/>
+    <edge id="-4687297#0" name="Schneeglöckchenstraße"/>
+    <edge id="-4687297#1" name="Schneeglöckchenstraße"/>
+    <edge id="-4687297#2" name="Schneeglöckchenstraße"/>
+    <edge id="-4687297#3" name="Schneeglöckchenstraße"/>
+    <edge id="-4687301" name="Cyanenstraße"/>
+    <edge id="-4687302#0" name="Sigridstraße"/>
+    <edge id="-4687302#1" name="Sigridstraße"/>
+    <edge id="-4687333#0" name="Altenescher Weg"/>
+    <edge id="-4687333#1" name="Altenescher Weg"/>
+    <edge id="-4687334#0" name="Steengravenweg"/>
+    <edge id="-4687334#1" name="Steengravenweg"/>
+    <edge id="-4687335" name="Ochtumweg"/>
+    <edge id="-4687337#0" name="Süderbrokweg"/>
+    <edge id="-4687337#1" name="Süderbrokweg"/>
+    <edge id="-4687337#2" name="Süderbrokweg"/>
+    <edge id="-4782516" name="Kurt-Exner-Straße"/>
+    <edge id="-4787423" name="Thomas-Mann-Straße"/>
+    <edge id="-4789051#2" name="Straßmannstraße"/>
+    <edge id="-4789055" name="Matternstraße"/>
+    <edge id="-4789057" name="Weisbachstraße"/>
+    <edge id="-4789062#2" name="Straßmannstraße"/>
+    <edge id="-485472400" name="Hausburgstraße"/>
+    <edge id="-51686096#2" name="Hanns-Eisler-Straße"/>
+    <edge id="-51686096#3" name="Hanns-Eisler-Straße"/>
+    <edge id="-51686096#3.221" name="Hanns-Eisler-Straße"/>
+    <edge id="-53178715" name="Max-Brunnow-Straße"/>
+    <edge id="-593851926#0" name="Conrad-Blenkle-Straße"/>
+    <edge id="-593851926#1" name="Conrad-Blenkle-Straße"/>
+    <edge id="-593851937" name="Richard-Ermisch-Straße"/>
+    <edge id="-593851942#0" name="Thaerstraße"/>
+    <edge id="-593851942#1" name="Thaerstraße"/>
+    <edge id="-623178417" name="Eugen-Schönhaar-Straße"/>
+    <edge id="-623178419#0" name="Eugen-Schönhaar-Straße"/>
+    <edge id="-625928996#0" name="Auerstraße"/>
+    <edge id="-627779925" name="Thomas-Mann-Straße"/>
+    <edge id="-661400763#2" name="Ebertystraße"/>
+    <edge id="-667569667" name="Eldenaer Straße"/>
+    <edge id="-685610358" name="Bötzowstraße"/>
+    <edge id="-691271974" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-691271975" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-69166170" name="Heinz-Bartsch-Straße"/>
+    <edge id="-69166212" name="Hanns-Eisler-Straße"/>
+    <edge id="-69755075" name="Hufelandstraße"/>
+    <edge id="-69873799#2" name="Thaerstraße"/>
+    <edge id="-713725656#0" name="Samariterstraße"/>
+    <edge id="-74098739" name="Thomas-Mann-Straße"/>
+    <edge id="-761338628#0" name="Stedingerweg"/>
+    <edge id="-761338628#1" name="Stedingerweg"/>
+    <edge id="-761338631#0" name="Sigridstraße"/>
+    <edge id="-8084121" name="Conrad-Blenkle-Straße"/>
+    <edge id="-8084122#0" name="Ernst-Fürstenberg-Straße"/>
+    <edge id="-8084122#1" name="Ernst-Fürstenberg-Straße"/>
+    <edge id="-8084123#0" name="Erich-Boltze-Straße"/>
+    <edge id="-8084123#1" name="Erich-Boltze-Straße"/>
+    <edge id="-8084124" name="Heinz-Bartsch-Straße"/>
+    <edge id="-8084125#2" name="Paul-Heyse-Straße"/>
+    <edge id="-8084125#3" name="Paul-Heyse-Straße"/>
+    <edge id="-8084126" name="Rudi-Arndt-Straße"/>
+    <edge id="-8084127" name="Cotheniusstraße"/>
+    <edge id="-8084129" name="Hausburgstraße"/>
+    <edge id="-8084132#0" name="Ebertystraße"/>
+    <edge id="-8084132#1" name="Ebertystraße"/>
+    <edge id="-8084132#12" name="Ebertystraße"/>
+    <edge id="-8084132#13" name="Ebertystraße"/>
+    <edge id="-8084132#6" name="Ebertystraße"/>
+    <edge id="-8084132#7" name="Ebertystraße"/>
+    <edge id="-8113455#0" name="Hohenschönhauser Straße"/>
+    <edge id="-8113456#0" name="Weißenseer Weg"/>
+    <edge id="-8113457" name="Landsberger Allee"/>
+    <edge id="-8113458" name="Landsberger Allee"/>
+    <edge id="-8113459#0" name="Landsberger Allee"/>
+    <edge id="-8113459#2" name="Landsberger Allee"/>
+    <edge id="-8113937" name="Karl-Vesper-Straße"/>
+    <edge id="-8113939" name="Max-Brunnow-Straße"/>
+    <edge id="-8113941#0" name="Max-Brunnow-Straße"/>
+    <edge id="-8113941#1" name="Max-Brunnow-Straße"/>
+    <edge id="-8113948" name="Georg-Lehnig-Straße"/>
+    <edge id="-8113949" name="Gustav-Zahnke-Straße"/>
+    <edge id="-8113950" name="Ernst-Reinke-Straße"/>
+    <edge id="-8113954" name="Rudolf-Seiffert-Straße"/>
+    <edge id="-8115415" name="Syringenplatz"/>
+    <edge id="-8115416#0" name="Maiglöckchenstraße"/>
+    <edge id="-8115416#1" name="Maiglöckchenstraße"/>
+    <edge id="-8115416#2" name="Maiglöckchenstraße"/>
+    <edge id="-8115417#0" name="Oleanderstraße"/>
+    <edge id="-8115417#1" name="Oleanderstraße"/>
+    <edge id="-8115418" name="Chrysanthemenstraße"/>
+    <edge id="-8150996#1" name="Stedingerweg"/>
+    <edge id="-8170932#0" name="Storkower Straße"/>
+    <edge id="-8170932#1" name="Storkower Straße"/>
+    <edge id="-8428399" name="Hermann-Blankenstein-Straße"/>
+    <edge id="-850741530" name="Langenbeckstraße"/>
+    <edge id="-93628041#0" name="Virchowstraße"/>
+    <edge id="-93628041#1" name="Virchowstraße"/>
+    <edge id="-9709369" name="Einsteinstraße"/>
+    <edge id="109804590#1" name="Kniprodestraße"/>
+    <edge id="109804590#2" name="Kniprodestraße"/>
+    <edge id="109804590#3" name="Kniprodestraße"/>
+    <edge id="110862591" name="Oderbruchstraße"/>
+    <edge id="110862594#0" name="Landsberger Allee"/>
+    <edge id="110862594#1" name="Landsberger Allee"/>
+    <edge id="110862595" name="Oderbruchstraße"/>
+    <edge id="110862596" name="Landsberger Allee"/>
+    <edge id="110862711" name="Oderbruchstraße"/>
+    <edge id="112041021#0" name="Bötzowstraße"/>
+    <edge id="112041021#2" name="Bötzowstraße"/>
+    <edge id="114684413#1" name="Kochhannstraße"/>
+    <edge id="114684413#2" name="Kochhannstraße"/>
+    <edge id="114969318" name="Anton-Saefkow-Platz"/>
+    <edge id="123033989#0" name="Rigaer Straße"/>
+    <edge id="12520036" name="Hohenschönhauser Straße"/>
+    <edge id="125693713" name="Storkower Straße"/>
+    <edge id="126348151" name="Eckertstraße"/>
+    <edge id="126559980" name="Michelangelostraße"/>
+    <edge id="127621244#0" name="August-Lindemann-Straße"/>
+    <edge id="127621244#1" name="August-Lindemann-Straße"/>
+    <edge id="127621244#2" name="August-Lindemann-Straße"/>
+    <edge id="127621244#3" name="August-Lindemann-Straße"/>
+    <edge id="127621244#4" name="August-Lindemann-Straße"/>
+    <edge id="127621244#5" name="August-Lindemann-Straße"/>
+    <edge id="127621245#2" name="Proskauer Straße"/>
+    <edge id="127621246" name="Richard-Ermisch-Straße"/>
+    <edge id="129118314" name="Agnes-Wabnitz-Straße"/>
+    <edge id="129207711" name="Otto-Ostrowski-Straße"/>
+    <edge id="129207712" name="Zur Innung"/>
+    <edge id="129207713" name="Zur Rinderauktionshalle"/>
+    <edge id="131670629" name="Rudi-Arndt-Straße"/>
+    <edge id="140149258" name="Thaerstraße"/>
+    <edge id="140498882#2" name="Mühsamstraße"/>
+    <edge id="140498883#1" name="Weidenweg"/>
+    <edge id="143561452" name="Michelangelostraße"/>
+    <edge id="143562394" name="Thomas-Mann-Straße"/>
+    <edge id="143563234#1" name="Hanns-Eisler-Straße"/>
+    <edge id="146911392#0" name="Proskauer Straße"/>
+    <edge id="146911392#1" name="Proskauer Straße"/>
+    <edge id="146911393" name="Richard-Ermisch-Straße"/>
+    <edge id="146911396#0" name="Richard-Ermisch-Straße"/>
+    <edge id="146911396#1" name="Richard-Ermisch-Straße"/>
+    <edge id="146911396#2" name="Richard-Ermisch-Straße"/>
+    <edge id="146911420#0" name="Walter-Friedländer-Straße"/>
+    <edge id="146911420#1" name="Walter-Friedländer-Straße"/>
+    <edge id="146911420#2" name="Walter-Friedländer-Straße"/>
+    <edge id="151128628#0" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#1" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#2" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#3" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#4" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#5" name="Erich-Kuttner-Straße"/>
+    <edge id="151128628#6" name="Erich-Kuttner-Straße"/>
+    <edge id="151128634" name="Hübnerstraße"/>
+    <edge id="151128678#1" name="Thaerstraßenbrücke"/>
+    <edge id="151743498#2" name="Storkower Straße"/>
+    <edge id="151974158#0" name="Hausburgstraße"/>
+    <edge id="151974158#1" name="Hausburgstraße"/>
+    <edge id="154261291#0" name="Bötzowstraße"/>
+    <edge id="154261294#0" name="Hans-Otto-Straße"/>
+    <edge id="154261294#1" name="Hans-Otto-Straße"/>
+    <edge id="154261294#2" name="Hans-Otto-Straße"/>
+    <edge id="154261295" name="Kniprodestraße"/>
+    <edge id="154261296" name="Pasteurstraße"/>
+    <edge id="154262442#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="154262442#1" name="Hermann-Blankenstein-Straße"/>
+    <edge id="154262443" name="Otto-Ostrowski-Straße"/>
+    <edge id="154262444#0" name="Otto-Ostrowski-Straße"/>
+    <edge id="154262444#1" name="Otto-Ostrowski-Straße"/>
+    <edge id="154262444#2" name="Otto-Ostrowski-Straße"/>
+    <edge id="154381206#0" name="Eldenaer Straße"/>
+    <edge id="154381296" name="Zellestraße"/>
+    <edge id="155190261#2" name="Conrad-Blenkle-Straße"/>
+    <edge id="155190261#3" name="Conrad-Blenkle-Straße"/>
+    <edge id="155190261#4" name="Conrad-Blenkle-Straße"/>
+    <edge id="155190262" name="Einsteinstraße"/>
+    <edge id="155191380#0" name="Kniprodestraße"/>
+    <edge id="156045564" name="Hanns-Eisler-Straße"/>
+    <edge id="160130942" name="Greifswalder Straße"/>
+    <edge id="163121176" name="Pasteurstraße"/>
+    <edge id="168307255#0" name="Hohenschönhauser Straße"/>
+    <edge id="168307255#1" name="Hohenschönhauser Straße"/>
+    <edge id="168307259#0" name="Otto-Marquardt-Straße"/>
+    <edge id="168307259#1" name="Otto-Marquardt-Straße"/>
+    <edge id="168309241#1" name="Hohenschönhauser Straße"/>
+    <edge id="171867090#0" name="Oderbruchstraße"/>
+    <edge id="171867090#1" name="Oderbruchstraße"/>
+    <edge id="171867091" name="Oderbruchstraße"/>
+    <edge id="175916647" name="Storkower Straße"/>
+    <edge id="175916650#0" name="Storkower Straße"/>
+    <edge id="175916787#0" name="Weißenseer Weg"/>
+    <edge id="182618035" name="Kniprodestraße"/>
+    <edge id="182618036" name="Kniprodestraße"/>
+    <edge id="182618037#1" name="Kniprodestraße"/>
+    <edge id="182618037#2" name="Kniprodestraße"/>
+    <edge id="182728337#0" name="Karl-Lade-Straße"/>
+    <edge id="182728337#1" name="Karl-Lade-Straße"/>
+    <edge id="182728630#0" name="Franz-Jacob-Straße"/>
+    <edge id="182782708#0" name="Hohenschönhauser Straße"/>
+    <edge id="182782708#2" name="Hohenschönhauser Straße"/>
+    <edge id="187894716#1" name="Storkower Straße"/>
+    <edge id="187956848#0" name="Werner-Kube-Straße"/>
+    <edge id="187956848#1" name="Werner-Kube-Straße"/>
+    <edge id="187956848#2" name="Werner-Kube-Straße"/>
+    <edge id="187956848#3" name="Werner-Kube-Straße"/>
+    <edge id="19048488#0" name="Am Friedrichshain"/>
+    <edge id="19048488#1" name="Am Friedrichshain"/>
+    <edge id="192298337#0" name="Thaerstraße"/>
+    <edge id="194074079#0" name="Hohenschönhauser Straße"/>
+    <edge id="194074079#2" name="Hohenschönhauser Straße"/>
+    <edge id="197740392#1" name="Rudolf-Seiffert-Straße"/>
+    <edge id="203884042#1" name="Petersburger Straße"/>
+    <edge id="22741808#0" name="Bersarinplatz"/>
+    <edge id="22741808#1" name="Bersarinplatz"/>
+    <edge id="23785317" name="Kniprodestraße"/>
+    <edge id="23913700#1" name="Konrad-Wolf-Straße"/>
+    <edge id="24654472" name="Rudolf-Schwarz-Straße"/>
+    <edge id="24772538#0" name="Zur Börse"/>
+    <edge id="24772538#1" name="Zur Börse"/>
+    <edge id="24772546" name="Zur Waage"/>
+    <edge id="24772627#0" name="Zur Marktflagge"/>
+    <edge id="24772627#1" name="Zur Marktflagge"/>
+    <edge id="25001572" name="Kniprodestraße"/>
+    <edge id="25091968#1" name="Neue Welt"/>
+    <edge id="25134568#1" name="Storkower Straße"/>
+    <edge id="25134568#2" name="Storkower Straße"/>
+    <edge id="256922648" name="August-Lindemann-Straße"/>
+    <edge id="257244833#0" name="Mühsamstraße"/>
+    <edge id="257244833#1" name="Mühsamstraße"/>
+    <edge id="25760140" name="Hohenschönhauser Straße"/>
+    <edge id="25950000#0" name="Eldenaer Straße"/>
+    <edge id="25950000#3" name="Eldenaer Straße"/>
+    <edge id="26136571#0" name="Eldenaer Straße"/>
+    <edge id="26136571#2" name="Eldenaer Straße"/>
+    <edge id="26138864#0" name="Mühsamstraße"/>
+    <edge id="26138864#1" name="Mühsamstraße"/>
+    <edge id="26138864#2" name="Mühsamstraße"/>
+    <edge id="26299675#0" name="Liselotte-Herrmann-Straße"/>
+    <edge id="26299675#1" name="Liselotte-Herrmann-Straße"/>
+    <edge id="26299675#2" name="Liselotte-Herrmann-Straße"/>
+    <edge id="26715379#1" name="Hohenschönhauser Straße"/>
+    <edge id="26715381#0" name="Weißenseer Weg"/>
+    <edge id="26973375" name="Bänschstraße"/>
+    <edge id="26974619" name="Bänschstraße"/>
+    <edge id="271412614" name="Karl-Lade-Straße"/>
+    <edge id="28110441" name="Virchowstraße"/>
+    <edge id="28189973" name="Agnes-Wabnitz-Straße"/>
+    <edge id="28197508#0" name="Thaerstraße"/>
+    <edge id="28197509" name="Walter-Friedländer-Straße"/>
+    <edge id="28197510#0" name="Erich-Nehlhans-Straße"/>
+    <edge id="28197510#1" name="Erich-Nehlhans-Straße"/>
+    <edge id="28222110#2" name="Kochhannstraße"/>
+    <edge id="28299346#1" name="Landsberger Allee"/>
+    <edge id="28299348#0" name="Landsberger Allee"/>
+    <edge id="28402697#1" name="Otto-Marquardt-Straße"/>
+    <edge id="28536387" name="Heidenfeldstraße"/>
+    <edge id="28552785#1" name="Danziger Straße"/>
+    <edge id="28820290#0" name="Kniprodestraße"/>
+    <edge id="288762492" name="Landsberger Allee"/>
+    <edge id="288762494#0" name="Landsberger Allee"/>
+    <edge id="288762494#1" name="Landsberger Allee"/>
+    <edge id="288762495" name="Landsberger Allee"/>
+    <edge id="288762496#0" name="Landsberger Allee"/>
+    <edge id="288762497#0" name="Landsberger Allee"/>
+    <edge id="288762500#0" name="Landsberger Allee"/>
+    <edge id="288767318#0" name="Bersarinplatz"/>
+    <edge id="288767318#1" name="Bersarinplatz"/>
+    <edge id="288767319" name="Bersarinplatz"/>
+    <edge id="288767320" name="Bersarinplatz"/>
+    <edge id="28935244" name="Diestelmeyerstraße"/>
+    <edge id="28983623#0" name="Dolziger Straße"/>
+    <edge id="28983623#1" name="Dolziger Straße"/>
+    <edge id="290075136" name="Franz-Jacob-Straße"/>
+    <edge id="290075139#0" name="Franz-Jacob-Straße"/>
+    <edge id="290075139#1" name="Franz-Jacob-Straße"/>
+    <edge id="290075139#2" name="Franz-Jacob-Straße"/>
+    <edge id="290087090" name="Landsberger Allee"/>
+    <edge id="290089288#1" name="Anton-Saefkow-Platz"/>
+    <edge id="29212660#2" name="Syringenweg"/>
+    <edge id="29212660#3" name="Syringenweg"/>
+    <edge id="29212660#4" name="Syringenweg"/>
+    <edge id="295627704#0" name="Liebigstraße"/>
+    <edge id="295627704#1" name="Liebigstraße"/>
+    <edge id="30134883#1" name="Kniprodestraße"/>
+    <edge id="30134941" name="Storkower Straße"/>
+    <edge id="30134942#1" name="Rudolf-Seiffert-Straße"/>
+    <edge id="30422501" name="Mühsamstraße"/>
+    <edge id="308798030" name="Michelangelostraße"/>
+    <edge id="308798032" name="Michelangelostraße"/>
+    <edge id="31523282#0" name="Syringenweg"/>
+    <edge id="31523282#1" name="Syringenweg"/>
+    <edge id="318031557" name="Kniprodestraße"/>
+    <edge id="318031558#1" name="Kniprodestraße"/>
+    <edge id="335479077#0" name="Danziger Straße"/>
+    <edge id="336572467" name="Storkower Straße"/>
+    <edge id="338573434#1" name="Landsberger Allee"/>
+    <edge id="338573779" name="Landsberger Allee"/>
+    <edge id="338573780#0" name="Landsberger Allee"/>
+    <edge id="338616239" name="Petersburger Straße"/>
+    <edge id="338616240" name="Petersburger Straße"/>
+    <edge id="340606518#0" name="Am Friedrichshain"/>
+    <edge id="340606518#1" name="Am Friedrichshain"/>
+    <edge id="340606520" name="Am Friedrichshain"/>
+    <edge id="340716730#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="340716730#1" name="Hermann-Blankenstein-Straße"/>
+    <edge id="340716730#3" name="Hermann-Blankenstein-Straße"/>
+    <edge id="340720294#0" name="Kniprodestraße"/>
+    <edge id="340720877" name="Kniprodestraße"/>
+    <edge id="340720882#1" name="Kniprodestraße"/>
+    <edge id="340720882#2" name="Kniprodestraße"/>
+    <edge id="340722319" name="Michelangelostraße"/>
+    <edge id="340726966#0" name="Michelangelostraße"/>
+    <edge id="340727847#0" name="Michelangelostraße"/>
+    <edge id="340727847#1" name="Michelangelostraße"/>
+    <edge id="340729184" name="Michelangelostraße"/>
+    <edge id="340729935" name="Michelangelostraße"/>
+    <edge id="340730417#0" name="Kniprodestraße"/>
+    <edge id="341354240#0" name="Danziger Straße"/>
+    <edge id="341354241#0" name="Danziger Straße"/>
+    <edge id="342418612#0" name="Landsberger Allee"/>
+    <edge id="345816100" name="Landsberger Allee"/>
+    <edge id="345816101#1" name="Landsberger Allee"/>
+    <edge id="345817373" name="Landsberger Allee"/>
+    <edge id="351509721#2" name="Weidenweg"/>
+    <edge id="351509721#3" name="Weidenweg"/>
+    <edge id="351509721#4" name="Weidenweg"/>
+    <edge id="351704739#0" name="Landsberger Allee"/>
+    <edge id="351704742#1" name="Landsberger Allee"/>
+    <edge id="363555216#0" name="Thaerstraße"/>
+    <edge id="363555216#1" name="Thaerstraße"/>
+    <edge id="39352164#1" name="Storkower Straße"/>
+    <edge id="39352164#2" name="Storkower Straße"/>
+    <edge id="39374890" name="Landsberger Allee"/>
+    <edge id="40546273" name="Karl-Lade-Straße"/>
+    <edge id="40644892" name="Mühsamstraße"/>
+    <edge id="41505635" name="Eugen-Schönhaar-Straße"/>
+    <edge id="420105285#2" name="Storkower Straße"/>
+    <edge id="420112505#2" name="Storkower Straße"/>
+    <edge id="420112508" name="Storkower Straße"/>
+    <edge id="420112509#0" name="Storkower Straße"/>
+    <edge id="420112509#1" name="Storkower Straße"/>
+    <edge id="420112512#0" name="Storkower Straße"/>
+    <edge id="420112512#1" name="Storkower Straße"/>
+    <edge id="420876003" name="Storkower Straße"/>
+    <edge id="42990004" name="Hanns-Eisler-Straße"/>
+    <edge id="42990004.57" name="Hanns-Eisler-Straße"/>
+    <edge id="42990004.76" name="Hanns-Eisler-Straße"/>
+    <edge id="42990004.89" name="Hanns-Eisler-Straße"/>
+    <edge id="42990416" name="Landsberger Allee"/>
+    <edge id="43115509#0" name="Viehtrift"/>
+    <edge id="43115509#1" name="Viehtrift"/>
+    <edge id="43266676" name="Oderbruchstraße"/>
+    <edge id="439025652#2" name="Eldenaer Straße"/>
+    <edge id="439025654#0" name="Hermann-Blankenstein-Straße"/>
+    <edge id="439025655#2" name="Hermann-Blankenstein-Straße"/>
+    <edge id="439032716#1" name="Anton-Saefkow-Platz"/>
+    <edge id="439032718#0" name="Karl-Lade-Straße"/>
+    <edge id="439032720#0" name="Landsberger Allee"/>
+    <edge id="439032720#1" name="Landsberger Allee"/>
+    <edge id="439032723#0" name="Landsberger Allee"/>
+    <edge id="439032723#2" name="Landsberger Allee"/>
+    <edge id="439032726#1" name="Landsberger Allee"/>
+    <edge id="439032726#4" name="Landsberger Allee"/>
+    <edge id="439032727#1" name="Landsberger Allee"/>
+    <edge id="439032727#3" name="Landsberger Allee"/>
+    <edge id="439032727#4" name="Landsberger Allee"/>
+    <edge id="440078635#0" name="Conrad-Blenkle-Straße"/>
+    <edge id="440078638#0" name="Kniprodestraße"/>
+    <edge id="440078639#1" name="Kniprodestraße"/>
+    <edge id="440078640#2" name="Kniprodestraße"/>
+    <edge id="440078642" name="Margarete-Walter-Straße"/>
+    <edge id="440078643#1" name="Petersburger Straße"/>
+    <edge id="440078644#1" name="Petersburger Straße"/>
+    <edge id="440078647#0" name="Petersburger Straße"/>
+    <edge id="440078648#0" name="Petersburger Straße"/>
+    <edge id="440078658" name="Rudolf-Schwarz-Straße"/>
+    <edge id="445074007" name="Landsberger Allee"/>
+    <edge id="447668740" name="Anton-Saefkow-Platz"/>
+    <edge id="44851670#0" name="Kochhannstraße"/>
+    <edge id="44851670#1" name="Kochhannstraße"/>
+    <edge id="44851670#2" name="Kochhannstraße"/>
+    <edge id="460217099" name="Danziger Straße"/>
+    <edge id="460217100#1" name="Danziger Straße"/>
+    <edge id="460217101" name="Danziger Straße"/>
+    <edge id="460217103#0" name="Danziger Straße"/>
+    <edge id="460217104#0" name="Petersburger Straße"/>
+    <edge id="460217105#1" name="Petersburger Straße"/>
+    <edge id="4615062#1" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="4615062#2" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="4615062#3" name="Käthe-Niederkirchner-Straße"/>
+    <edge id="4615063#3" name="Hufelandstraße"/>
+    <edge id="4615063#4" name="Hufelandstraße"/>
+    <edge id="4615063#5" name="Hufelandstraße"/>
+    <edge id="4615063#6" name="Hufelandstraße"/>
+    <edge id="4615064#0" name="Pasteurstraße"/>
+    <edge id="4615064#1" name="Pasteurstraße"/>
+    <edge id="4615065#0" name="Esmarchstraße"/>
+    <edge id="4615065#1" name="Esmarchstraße"/>
+    <edge id="4615066#0" name="Bötzowstraße"/>
+    <edge id="4615066#1" name="Bötzowstraße"/>
+    <edge id="4615066#2" name="Bötzowstraße"/>
+    <edge id="4615066#3" name="Bötzowstraße"/>
+    <edge id="4615067" name="Hans-Otto-Straße"/>
+    <edge id="4615068" name="Dietrich-Bonhoeffer-Straße"/>
+    <edge id="4615209#0" name="Eugen-Schönhaar-Straße"/>
+    <edge id="4615209#1" name="Eugen-Schönhaar-Straße"/>
+    <edge id="4615210#0" name="Anton-Saefkow-Straße"/>
+    <edge id="4615210#1" name="Anton-Saefkow-Straße"/>
+    <edge id="4615210#2" name="Anton-Saefkow-Straße"/>
+    <edge id="4615211" name="Olga-Benario-Prestes-Straße"/>
+    <edge id="4615212#0" name="John-Schehr-Straße"/>
+    <edge id="4615212#1" name="John-Schehr-Straße"/>
+    <edge id="4615212#3" name="John-Schehr-Straße"/>
+    <edge id="4615212#5" name="John-Schehr-Straße"/>
+    <edge id="4615212#6" name="John-Schehr-Straße"/>
+    <edge id="4615214#1" name="Bötzowstraße"/>
+    <edge id="4615214#2" name="Bötzowstraße"/>
+    <edge id="4615216#0" name="Bernhard-Lichtenberg-Straße"/>
+    <edge id="4615216#1" name="Bernhard-Lichtenberg-Straße"/>
+    <edge id="4615217#0" name="Hans-Otto-Straße"/>
+    <edge id="4615217#1" name="Hans-Otto-Straße"/>
+    <edge id="4615218#1" name="Heinz-Kapelle-Straße"/>
+    <edge id="4615467" name="Margarete-Sommer-Straße"/>
+    <edge id="4615468" name="Virchowstraße"/>
+    <edge id="4615742#0" name="Auerstraße"/>
+    <edge id="4615742#1" name="Auerstraße"/>
+    <edge id="4615743#1" name="Pufendorfstraße"/>
+    <edge id="4615744#1" name="Matthiasstraße"/>
+    <edge id="4615745#2" name="Richard-Sorge-Straße"/>
+    <edge id="4615745#3" name="Richard-Sorge-Straße"/>
+    <edge id="4615745#4" name="Richard-Sorge-Straße"/>
+    <edge id="4615779#2" name="Petersburger Straße"/>
+    <edge id="4615781" name="An der Brauerei"/>
+    <edge id="4615783#2" name="Straßmannstraße"/>
+    <edge id="4615783#3" name="Straßmannstraße"/>
+    <edge id="4615783#4" name="Straßmannstraße"/>
+    <edge id="4615783#5" name="Straßmannstraße"/>
+    <edge id="4615784" name="Wilhelm-Stolze-Straße"/>
+    <edge id="4615785" name="Pintschstraße"/>
+    <edge id="4615786" name="Petersburger Platz"/>
+    <edge id="4616192#0" name="Richard-Sorge-Straße"/>
+    <edge id="4616192#1" name="Richard-Sorge-Straße"/>
+    <edge id="4616196#0" name="Löwestraße"/>
+    <edge id="4616196#1" name="Löwestraße"/>
+    <edge id="4631873" name="Kniprodestraße"/>
+    <edge id="4685619" name="Michelangelostraße"/>
+    <edge id="4685636#1" name="Petersburger Straße"/>
+    <edge id="4685638#1" name="Landsberger Allee"/>
+    <edge id="4685719" name="Schreinerstraße"/>
+    <edge id="4685723" name="Liebigstraße"/>
+    <edge id="4685731#1" name="Bänschstraße"/>
+    <edge id="4685731#2" name="Bänschstraße"/>
+    <edge id="4685732#0" name="James-Hobrecht-Straße"/>
+    <edge id="4685732#1" name="James-Hobrecht-Straße"/>
+    <edge id="4687138#1" name="Landsberger Allee"/>
+    <edge id="4687140#0" name="Landsberger Allee"/>
+    <edge id="4687140#1" name="Landsberger Allee"/>
+    <edge id="4687140#2" name="Landsberger Allee"/>
+    <edge id="4687155" name="Karl-Lade-Straße"/>
+    <edge id="4687159" name="Arthur-Weisbrodt-Straße"/>
+    <edge id="4687160" name="Erich-Kuttner-Straße"/>
+    <edge id="4687161" name="Buggenhagenstraße"/>
+    <edge id="4687163" name="Anton-Saefkow-Platz"/>
+    <edge id="4687243#0" name="Hohenschönhauser Straße"/>
+    <edge id="4687243#1" name="Hohenschönhauser Straße"/>
+    <edge id="4687244#1" name="Weißenseer Weg"/>
+    <edge id="4687247" name="Landsberger Allee"/>
+    <edge id="4687248" name="Herbert-Tschäpe-Straße"/>
+    <edge id="4687250#2" name="Judith-Auer-Straße"/>
+    <edge id="4687250#3" name="Judith-Auer-Straße"/>
+    <edge id="4687250#4" name="Judith-Auer-Straße"/>
+    <edge id="4687255" name="Weißenseer Weg"/>
+    <edge id="4687257" name="Oderbruchstraße"/>
+    <edge id="4687297#0" name="Schneeglöckchenstraße"/>
+    <edge id="4687297#1" name="Schneeglöckchenstraße"/>
+    <edge id="4687297#2" name="Schneeglöckchenstraße"/>
+    <edge id="4687297#3" name="Schneeglöckchenstraße"/>
+    <edge id="4687297#4" name="Schneeglöckchenstraße"/>
+    <edge id="4687301" name="Cyanenstraße"/>
+    <edge id="4687302#1" name="Sigridstraße"/>
+    <edge id="4687302#2" name="Sigridstraße"/>
+    <edge id="4687303" name="Am Weingarten"/>
+    <edge id="4687333#0" name="Altenescher Weg"/>
+    <edge id="4687333#1" name="Altenescher Weg"/>
+    <edge id="4687334#0" name="Steengravenweg"/>
+    <edge id="4687334#1" name="Steengravenweg"/>
+    <edge id="4687335" name="Ochtumweg"/>
+    <edge id="4687336" name="Stedingerweg"/>
+    <edge id="4687337#0" name="Süderbrokweg"/>
+    <edge id="4687337#1" name="Süderbrokweg"/>
+    <edge id="4687337#2" name="Süderbrokweg"/>
+    <edge id="4782466#1" name="Kniprodestraße"/>
+    <edge id="4782467#1" name="Danziger Straße"/>
+    <edge id="4782467#2" name="Danziger Straße"/>
+    <edge id="4782468#1" name="Danziger Straße"/>
+    <edge id="4782468#2" name="Danziger Straße"/>
+    <edge id="4782468#3" name="Danziger Straße"/>
+    <edge id="4782469#1" name="Danziger Straße"/>
+    <edge id="4782469#2" name="Danziger Straße"/>
+    <edge id="4782470#1" name="Danziger Straße"/>
+    <edge id="4782481" name="Petersburger Straße"/>
+    <edge id="4782516" name="Kurt-Exner-Straße"/>
+    <edge id="4782524#2" name="Greifswalder Straße"/>
+    <edge id="4782524#3" name="Greifswalder Straße"/>
+    <edge id="4782524#4" name="Greifswalder Straße"/>
+    <edge id="4782586#0" name="Hans-Otto-Straße"/>
+    <edge id="4782586#1" name="Hans-Otto-Straße"/>
+    <edge id="4787404#1" name="Weißenseer Weg"/>
+    <edge id="4787423" name="Thomas-Mann-Straße"/>
+    <edge id="4789051#2" name="Straßmannstraße"/>
+    <edge id="4789055" name="Matternstraße"/>
+    <edge id="4789056#0" name="Ebelingstraße"/>
+    <edge id="4789056#1" name="Ebelingstraße"/>
+    <edge id="4789057" name="Weisbachstraße"/>
+    <edge id="4789062#2" name="Straßmannstraße"/>
+    <edge id="482787618" name="Storkower Straße"/>
+    <edge id="48443400#1" name="Michelangelostraße"/>
+    <edge id="485472400" name="Hausburgstraße"/>
+    <edge id="495040303" name="Michelangelostraße"/>
+    <edge id="51075758" name="Liebigstraße"/>
+    <edge id="51547602#1" name="Kniprodestraße"/>
+    <edge id="51686096#2" name="Hanns-Eisler-Straße"/>
+    <edge id="51686096#3" name="Hanns-Eisler-Straße"/>
+    <edge id="51686096#30" name="Hanns-Eisler-Straße"/>
+    <edge id="53178715" name="Max-Brunnow-Straße"/>
+    <edge id="53365275#1" name="Landsberger Allee"/>
+    <edge id="53365275#2" name="Landsberger Allee"/>
+    <edge id="53365281#1" name="Landsberger Allee"/>
+    <edge id="563341818" name="Eugen-Schönhaar-Straße"/>
+    <edge id="593851926#0" name="Conrad-Blenkle-Straße"/>
+    <edge id="593851926#1" name="Conrad-Blenkle-Straße"/>
+    <edge id="593851942#0" name="Thaerstraße"/>
+    <edge id="593851942#1" name="Thaerstraße"/>
+    <edge id="623178419#0" name="Eugen-Schönhaar-Straße"/>
+    <edge id="623178419#1" name="Eugen-Schönhaar-Straße"/>
+    <edge id="627779925" name="Thomas-Mann-Straße"/>
+    <edge id="656241855" name="Danziger Straße"/>
+    <edge id="661400763#0" name="Ebertystraße"/>
+    <edge id="685610358" name="Bötzowstraße"/>
+    <edge id="691271974" name="Hermann-Blankenstein-Straße"/>
+    <edge id="691271975" name="Hermann-Blankenstein-Straße"/>
+    <edge id="69166170" name="Heinz-Bartsch-Straße"/>
+    <edge id="69166212" name="Hanns-Eisler-Straße"/>
+    <edge id="69755075" name="Hufelandstraße"/>
+    <edge id="69873799#0" name="Thaerstraße"/>
+    <edge id="713725656#0" name="Samariterstraße"/>
+    <edge id="724607625#1" name="Storkower Straße"/>
+    <edge id="74098739" name="Thomas-Mann-Straße"/>
+    <edge id="761338628#1" name="Stedingerweg"/>
+    <edge id="761338631#1" name="Sigridstraße"/>
+    <edge id="785516226#1" name="Anton-Saefkow-Straße"/>
+    <edge id="785516227" name="Anton-Saefkow-Straße"/>
+    <edge id="7955177#1" name="Bötzowstraße"/>
+    <edge id="7955177#2" name="Bötzowstraße"/>
+    <edge id="8084121" name="Conrad-Blenkle-Straße"/>
+    <edge id="8084122#0" name="Ernst-Fürstenberg-Straße"/>
+    <edge id="8084122#1" name="Ernst-Fürstenberg-Straße"/>
+    <edge id="8084123#0" name="Erich-Boltze-Straße"/>
+    <edge id="8084123#1" name="Erich-Boltze-Straße"/>
+    <edge id="8084124" name="Heinz-Bartsch-Straße"/>
+    <edge id="8084125#2" name="Paul-Heyse-Straße"/>
+    <edge id="8084125#3" name="Paul-Heyse-Straße"/>
+    <edge id="8084126" name="Rudi-Arndt-Straße"/>
+    <edge id="8084127" name="Cotheniusstraße"/>
+    <edge id="8084129" name="Hausburgstraße"/>
+    <edge id="8084132#0" name="Ebertystraße"/>
+    <edge id="8084132#1" name="Ebertystraße"/>
+    <edge id="8084132#12" name="Ebertystraße"/>
+    <edge id="8084132#13" name="Ebertystraße"/>
+    <edge id="8084132#6" name="Ebertystraße"/>
+    <edge id="8084132#7" name="Ebertystraße"/>
+    <edge id="8113455#0" name="Hohenschönhauser Straße"/>
+    <edge id="8113455#1" name="Hohenschönhauser Straße"/>
+    <edge id="8113456#1" name="Weißenseer Weg"/>
+    <edge id="8113458" name="Landsberger Allee"/>
+    <edge id="8113459#0" name="Landsberger Allee"/>
+    <edge id="8113459#2" name="Landsberger Allee"/>
+    <edge id="8113460" name="Landsberger Allee"/>
+    <edge id="8113937" name="Karl-Vesper-Straße"/>
+    <edge id="8113939" name="Max-Brunnow-Straße"/>
+    <edge id="8113941#0" name="Max-Brunnow-Straße"/>
+    <edge id="8113941#1" name="Max-Brunnow-Straße"/>
+    <edge id="8113948" name="Georg-Lehnig-Straße"/>
+    <edge id="8113949" name="Gustav-Zahnke-Straße"/>
+    <edge id="8113950" name="Ernst-Reinke-Straße"/>
+    <edge id="8113953" name="Rudolf-Seiffert-Straße"/>
+    <edge id="8113954" name="Rudolf-Seiffert-Straße"/>
+    <edge id="8115415" name="Syringenplatz"/>
+    <edge id="8115416#0" name="Maiglöckchenstraße"/>
+    <edge id="8115416#1" name="Maiglöckchenstraße"/>
+    <edge id="8115416#2" name="Maiglöckchenstraße"/>
+    <edge id="8115417#0" name="Oleanderstraße"/>
+    <edge id="8115417#1" name="Oleanderstraße"/>
+    <edge id="8115418" name="Chrysanthemenstraße"/>
+    <edge id="8150996#1" name="Stedingerweg"/>
+    <edge id="8170932#0" name="Storkower Straße"/>
+    <edge id="8170932#1" name="Storkower Straße"/>
+    <edge id="823635958" name="Danziger Straße"/>
+    <edge id="823635959#1" name="Danziger Straße"/>
+    <edge id="823635961#0" name="Danziger Straße"/>
+    <edge id="823635963#1" name="Danziger Straße"/>
+    <edge id="823635963#2" name="Danziger Straße"/>
+    <edge id="823635964#0" name="Danziger Straße"/>
+    <edge id="823635966" name="Danziger Straße"/>
+    <edge id="823635967#0" name="Petersburger Straße"/>
+    <edge id="823635968#1" name="Petersburger Straße"/>
+    <edge id="823635968#2" name="Petersburger Straße"/>
+    <edge id="823635969" name="Petersburger Straße"/>
+    <edge id="823635970" name="Petersburger Straße"/>
+    <edge id="839007762" name="Landsberger Allee"/>
+    <edge id="8428399" name="Hermann-Blankenstein-Straße"/>
+    <edge id="86934328" name="Langenbeckstraße"/>
+    <edge id="88421001" name="Oderbruchstraße"/>
+    <edge id="91569856" name="Langenbeckstraße"/>
+    <edge id="93628041#1" name="Virchowstraße"/>
+    <edge id="93628057#1" name="Langenbeckstraße"/>
+    <edge id="9709369" name="Einsteinstraße"/>
+</edges>
