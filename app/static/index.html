@@ -27,7 +27,9 @@
   header { padding: 14px 16px 12px; color: #fff;
     background: linear-gradient(120deg, #4f46e5 0%, #9333ea 45%, #e24d8b 75%, #f47230 100%); }
   header h1 { margin: 0; font-size: 18px; letter-spacing: .2px; display: flex; align-items: center; gap: 8px; }
-  header .sub { opacity: .9; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; }
+  header .sub { opacity: .9; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; gap: 8px; }
+  #scen { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  header .pill { flex: none; }
   .pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.22);
     padding: 1px 8px; border-radius: 99px; font-size: 11px; }
   .pill i { width: 7px; height: 7px; border-radius: 50%; background: #ffd43b; display: inline-block; }
@@ -126,6 +128,10 @@
   .tag { display: inline-block; background: #e7f0fc; color: #1a5fb4; border-radius: 6px; padding: 1px 6px; margin: 2px 3px 0 0; font-size: 11px; font-weight: 600; }
 
   #log { color: #c92a2a; font-size: 12px; white-space: pre-wrap; margin-top: 6px; }
+  #endnote { display: none; margin-top: 8px; padding: 7px 10px; border-radius: 10px; background: #fff4d6; border-left: 4px solid var(--yellow); font-weight: 600; font-size: 12px; }
+  #roisec .kv { margin-top: 8px; }
+  #roisec p { margin: 8px 0 0; color: var(--ink2); font-size: 11px; }
+  #roisec p b { color: var(--ink); }
   .keys { color: var(--ink2); font-size: 11px; }
   kbd { background: #f1f2f6; border: 1px solid #dde; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 10px; }
 
@@ -139,6 +145,10 @@
   #legend .ic span { display: flex; align-items: center; gap: 6px; }
   #legend canvas { width: 18px; height: 18px; }
   #legend b { font-size: 11px; }
+  #roi-legend { margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line); }
+  #roi-legend .rl { display: flex; align-items: center; gap: 7px; margin-top: 4px; }
+  #roi-legend svg { flex: none; }
+  #roi-legend .cr { margin-top: 7px; color: var(--ink2); font-size: 10px; line-height: 1.3; }
   @media (max-width: 760px) { #legend { display: none; } }
 </style>
 </head>
@@ -176,6 +186,7 @@
         <label>Traffic scale <b id="scalev">×1.00</b></label>
         <input id="scale" type="range" min="0" max="3" step="0.05" value="1">
       </div>
+      <div id="endnote"></div>
       <div id="log"></div>
     </section>
 
@@ -201,6 +212,16 @@
       <div id="selcard"><div class="top" id="seltop"><b id="seltitle"></b><button id="selx" title="Clear (Esc)">✕</button></div><div id="selbody"></div></div>
     </section>
 
+    <section style="--c: var(--ink)" id="roisec" hidden>
+      <h2>Region of interest</h2>
+      <div class="row" style="margin-top:0">
+        <button class="mini" style="background:#191919" id="z-cell">Zoom to cell</button>
+        <button class="mini" style="background:#5f6470" id="z-cut">Simulated area</button>
+      </div>
+      <div class="kv" id="roikv"></div>
+      <div id="roinote"></div>
+    </section>
+
     <section style="--c: var(--orange)">
       <h2>Map</h2>
       <div class="seg" id="basemap">
@@ -211,7 +232,8 @@
 
     <section class="keys">
       <kbd>Space</kbd> play/pause · <kbd>/</kbd> search · <kbd>F</kbd> follow · <kbd>Esc</kbd> clear<br>
-      <span id="tiles">Map tiles: OpenStreetMap.</span> They need internet; the simulation layers do not.
+      <span id="tiles">Map tiles: OpenStreetMap.</span> They need internet; the simulation layers do not.<br>
+      <span id="engine"></span>
     </section>
   </div>
 </aside>
@@ -228,6 +250,7 @@
     <span><canvas data-i="tls"></canvas>Traffic light</span>
     <span><canvas data-i="sig"></canvas>Signal state</span>
   </div>
+  <div id="roi-legend" hidden></div>
 </div>
 
 <script>
@@ -243,7 +266,10 @@ let follow = false, showRoute = true;
 let edgeById = new Map(), stopById = new Map();
 let tlsList = [], sigList = [];
 const hist = [];              // [{t, n, v, s}]
-const show = { roads: true, vehicles: true, tls: true, stops: true, heat: false };
+const show = { roads: true, vehicles: true, tls: true, stops: true, heat: false, roi: true };
+// Region of interest: the scenario's region-of-interest.json as /api/roi passes it on (null: the
+// scenario has none), and what is drawn from it. Every number shown comes from that file.
+let roi = null, roiGeo = null;
 let basemap = localStorage.getItem("basemap") || "light";
 
 // ---------------------------------------------------------------- colours
@@ -273,6 +299,7 @@ const ICON = 64, SHAPES = {
   van:  [[32, 3], [52, 14], [52, 61], [12, 61], [12, 14]],
   bus:  [[32, 1], [45, 8], [45, 63], [19, 63], [19, 8]],
   bike: [[32, 6], [41, 22], [39, 60], [25, 60], [23, 22]],
+  mast: [[32, 7], [50, 57], [32, 46], [14, 57]],   // base station marker, not a vehicle
 };
 function poly(c, pts) { c.beginPath(); pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x, y)); c.closePath(); }
 function drawStop(c, x, y, s) {
@@ -331,12 +358,19 @@ const style = {
     { id: "dark", type: "raster", source: "osm", layout: { visibility: "none" },
       paint: { "raster-brightness-min": 0.92, "raster-brightness-max": 0.08, "raster-saturation": -0.85, "raster-contrast": 0.1 } }],
 };
-const map = new maplibregl.Map({ container: "map", style, center: [6.12, 49.61], zoom: 12, attributionControl: { compact: true },
+// The view is set from the scenario once the network is loaded (loadNetwork), or from the hash the address
+// came with. The map writes a hash of its own as soon as it draws, so "came with" is noted before it exists.
+const cameWithView = !!location.hash;
+const map = new maplibregl.Map({ container: "map", style, center: [0, 0], zoom: 1, attributionControl: false,
                                  dragRotate: true, maxPitch: 60, hash: true });  // #zoom/lat/lon: shareable view
+const cfgP = fetch("/api/config").then(r => r.json()).catch(() => ({}));
+const roiP = fetch("/api/roi").then(r => r.ok ? r.json() : null).catch(() => null);
+const linkify = t => esc(t).replace(/https?:\/\/[^\s)]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\//, "")}</a>`);
+// The credit line of the base station data goes with the map attribution.
+roiP.then(r => map.addControl(new maplibregl.AttributionControl({ compact: true, customAttribution: r?.credit ? linkify(r.credit) : undefined })));
 // With a CARTO key (server env CARTO_KEY) Light/Dark become CARTO's own styles.
 async function useCarto() {
-  let key = null;
-  try { key = (await (await fetch("/api/config")).json()).cartoKey; } catch { }
+  const key = (await cfgP).cartoKey;
   if (!key) return;
   if (!styleReady) await new Promise(r => map.once("load", r));
   const attr = OSM_ATTR + ' © <a href="https://carto.com/attributions">CARTO</a>';
@@ -391,7 +425,16 @@ function tooltip({ object, layer }) {
   }
   if (layer.id === "tls" || layer.id === "sig") return { ...s, html: `🚦 <b>${esc(object.id)}</b><br>Traffic light · click to control` };
   if (layer.id === "stops") return { ...s, html: `🚏 <b>Stop ${esc(object[0])}</b>${object[4] ? " · " + esc(object[4]) : ""}<br>${esc(object[3] || "")}` };
-  if (layer.id === "roads") return { ...s, html: `Edge <b>${esc(object.id)}</b><br>${object.cls} · ${object.lanes} lane${object.lanes > 1 ? "s" : ""}` };
+  if (layer.id === "roads") return { ...s, html: `${object.name ? `<b>${esc(object.name)}</b><br>Edge ${esc(object.id)}` : `Edge <b>${esc(object.id)}</b>`}<br>${object.cls} · ${object.lanes} lane${object.lanes > 1 ? "s" : ""}` };
+  if (layer.id === "roi-bs") {
+    const d = object.d, rows = [`<b>${esc(object.t)}</b>`];
+    if (d.position) rows.push(`Position: ${esc(d.position)}`);
+    if (d.lat != null && d.lon != null) rows.push(latLon(d));
+    if (d.from_cell_centre_m != null) rows.push(`${num(d.from_cell_centre_m)} m from the cell centre`);
+    if (d.from_mbs_m != null) rows.push(`${num(d.from_mbs_m)} m from the MBS`);
+    if (d.footprint_radius_m != null) rows.push(`Footprint ${num(d.footprint_radius_m)} m${d.footprint ? ": " + esc(d.footprint) : ""}`);
+    return { ...s, html: rows.join("<br>") };
+  }
   return null;
 }
 
@@ -402,11 +445,23 @@ function render() {
   if (!net) return;
   const z = map.getZoom(), dark = isDark(), L = [];
   const selVeh = sel?.kind === "veh" ? sel.id : null, selTls = sel?.kind === "tls" ? sel.id : null;
+  const g = show.roi ? roiGeo : null, ink = dark ? [255, 255, 255] : [25, 25, 25], halo = dark ? [20, 22, 28] : [255, 255, 255];
+  // The simulated area outside the cell only feeds traffic into the cell: veiled, and its roads paler.
+  if (g?.veil) L.push(new deck.SolidPolygonLayer({
+    id: "roi-veil", data: [g.veil], getPolygon: d => d, getFillColor: dark ? [0, 0, 0, 95] : [30, 35, 60, ROI_LOOK.veil],
+    updateTriggers: { getFillColor: dark },
+  }));
+  const fade = !!g?.hasCell, full = basemap === "none" ? 255 : 170;
   L.push(new deck.PathLayer({
     id: "roads", data: net.roads, visible: show.roads, pickable: z >= 14,
-    getPath: d => d.path, getColor: d => [...(ROAD[d.cls] || ROAD.road)[dark ? 1 : 0], basemap === "none" ? 255 : 170],
+    getPath: d => d.path, getColor: d => [...(ROAD[d.cls] || ROAD.road)[dark ? 1 : 0], fade && !d.inCell ? ROI_LOOK.feederRoads : full],
     getWidth: d => Math.max(3, d.lanes * 3.2), widthUnits: "meters", widthMinPixels: 1, widthMaxPixels: 30,
-    capRounded: true, jointRounded: true, updateTriggers: { getColor: [dark, basemap] },
+    capRounded: true, jointRounded: true, updateTriggers: { getColor: [dark, basemap, fade] },
+  }));
+  if (g) L.push(new deck.PathLayer({
+    id: "roi-rings", data: g.lines, getPath: d => d.path, widthUnits: "pixels", capRounded: true, jointRounded: true,
+    getWidth: d => ROI_LOOK.width[d.k], getColor: d => [...(d.k === "cellHalo" ? halo : ink), ROI_LOOK.alpha[d.k]],
+    updateTriggers: { getColor: dark },
   }));
   if (sel?.kind === "veh" && showRoute && info?.route && info.id === sel.id) {
     const done = [], todo = [];
@@ -461,6 +516,19 @@ function render() {
     L.push(new deck.IconLayer({ ...common, id: "veh", pickable: true, getIcon: d => (KIND[d[5]] || KIND[0]).i,
       getColor: d => speedColor(d[4]) }));
   }
+  if (g) {
+    const bs = { data: g.bs, iconAtlas: ATLAS.url, iconMapping: ATLAS.mapping, getPosition: d => d.p, sizeUnits: "pixels",
+                 getSize: d => ROI_LOOK.marker[d.k] };
+    L.push(new deck.IconLayer({ ...bs, id: "roi-bs-o", getIcon: () => "mast_o", getColor: halo, updateTriggers: { getColor: dark } }));
+    L.push(new deck.IconLayer({ ...bs, id: "roi-bs", pickable: true, getIcon: () => "mast", getColor: ink, updateTriggers: { getColor: dark } }));
+    L.push(new deck.TextLayer({
+      id: "roi-labels", data: g.labels.filter(d => z >= d.minZoom), getPosition: d => d.p, getText: d => d.t,
+      getSize: 12, sizeUnits: "pixels", fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif', fontWeight: 600, characterSet: "auto",
+      getColor: ink, background: true, getBackgroundColor: [...halo, 215], backgroundPadding: [5, 2],
+      getTextAnchor: d => d.anchor, getAlignmentBaseline: d => d.base, getPixelOffset: d => d.off,
+      updateTriggers: { getColor: dark, getBackgroundColor: dark },
+    }));
+  }
   if (selVeh) {
     const v = findVeh(selVeh);
     if (v) L.push(new deck.ScatterplotLayer({
@@ -471,31 +539,122 @@ function render() {
   overlay.setProps({ layers: L });
 }
 
+// ---------------------------------------------------------------- region of interest
+// The look, in one place. Proposed on 2026-12-08, not confirmed by the researcher: change it here.
+const ROI_LOOK = {
+  width: { cell: 2.5, cellHalo: 5.5, cut: 1.2, foot: 1.6 },      // line widths, pixels
+  alpha: { cell: 235, cellHalo: 150, cut: 130, foot: 225 },      // line opacities, 0..255
+  marker: { mbs: 30, sbs: 21 },                                  // base station marker sizes, pixels
+  veil: 20,              // darkening of the simulated area outside the cell, 0..255
+  feederRoads: 60,       // opacity of the simulated roads outside the cell, 0..255
+  dashes: 30,            // dashes around one SBS footprint
+};
+const num = v => Number(v).toLocaleString("en-US", { maximumFractionDigits: 1 });
+const latLon = d => `${Math.abs(d.lat).toFixed(5)} ${d.lat < 0 ? "S" : "N"}, ${Math.abs(d.lon).toFixed(5)} ${d.lon < 0 ? "W" : "E"}`;
+// Circles are built in the network's own x/y metres, where the scenario was cut, and go through the
+// same conversion as the roads and the vehicles.
+function ringXY(c, rad, from = 0, to = 2 * Math.PI) {
+  const n = Math.max(2, Math.ceil(144 * (to - from) / (2 * Math.PI))), p = [];
+  for (let i = 0; i <= n; i++) { const a = from + (to - from) * i / n; p.push(toLL(c.x + rad * Math.sin(a), c.y + rad * Math.cos(a))); }
+  return p;
+}
+function buildRoi(r) {
+  const g = { lines: [], bs: [], labels: [], veil: null, hasCell: false }, cell = r.cell, cut = r.cut_area;
+  const above = { anchor: "middle", base: "bottom", off: [0, -6] }, below = { anchor: "middle", base: "top", off: [0, 6] };
+  if (cut?.radius_m) {
+    g.lines.push({ k: "cut", path: ringXY(cut, cut.radius_m) });
+    g.labels.push({ p: toLL(cut.x, cut.y + cut.radius_m), t: cut.label || "simulated area", minZoom: 12, ...above });
+  }
+  if (cell?.radius_m) {
+    g.hasCell = true;
+    g.lines.push({ k: "cellHalo", path: ringXY(cell, cell.radius_m) }, { k: "cell", path: ringXY(cell, cell.radius_m) });
+    g.labels.push({ p: toLL(cell.x, cell.y + cell.radius_m), t: cell.label || "cell", minZoom: 0, ...above });
+    for (const e of net.roads) e.inCell = Math.hypot(e.mid[0] - cell.x, e.mid[1] - cell.y) <= cell.radius_m;   // by the road piece's middle point; for display only
+  }
+  if (cut?.radius_m && cell?.radius_m) g.veil = [ringXY(cut, cut.radius_m), ringXY(cell, cell.radius_m)];   // outer ring, hole
+  const beside = { anchor: "start", base: "center", minZoom: 13 };
+  if (r.mbs) { g.bs.push({ k: "mbs", p: toLL(r.mbs.x, r.mbs.y), t: "MBS", d: r.mbs });
+               g.labels.push({ p: toLL(r.mbs.x, r.mbs.y), t: "MBS", off: [ROI_LOOK.marker.mbs / 2, 0], ...beside }); }
+  for (const b of r.sbs || []) {
+    const t = b.name || "SBS";
+    g.bs.push({ k: "sbs", p: toLL(b.x, b.y), t, d: b });
+    g.labels.push({ p: toLL(b.x, b.y), t, off: [ROI_LOOK.marker.sbs / 2, 0], ...beside });
+    if (b.footprint_radius_m) {
+      const n = ROI_LOOK.dashes, step = 2 * Math.PI / n;
+      for (let i = 0; i < n; i++) g.lines.push({ k: "foot", path: ringXY(b, b.footprint_radius_m, i * step, (i + .55) * step) });
+      g.labels.push({ p: toLL(b.x, b.y - b.footprint_radius_m), t: `assumed ${num(b.footprint_radius_m)} m`, minZoom: 13, ...below });
+    }
+  }
+  return g;
+}
+function drawRoiUi() {
+  const cell = roi.cell, cut = roi.cut_area, t = roi.time, sbs = roi.sbs || [];
+  // panel
+  const rows = [];
+  if (cell) rows.push(["Cell centre", latLon(cell)], ["Cell radius", num(cell.radius_m) + " m"]);
+  if (cut) rows.push(["Simulated area", num(cut.radius_m) + " m radius"]);
+  if (t?.begin_s != null && t?.end_s != null) rows.push(["Run", `${clock(t.begin_s)} to ${clock(t.end_s)}`]);
+  if (t?.peak_begin_s != null && t?.peak_end_s != null) rows.push(["Peak hour", `${clock(t.peak_begin_s)} to ${clock(t.peak_end_s)}`]);
+  $("roikv").innerHTML = rows.map(([k, v]) => `<span>${esc(k)}</span><span>${esc(v)}</span>`).join("");
+  $("roinote").innerHTML = [cell, cut].filter(c => c?.what_the_circle_is)
+    .map(c => `<p><b>${esc(c.label || "")}</b>: ${esc(c.what_the_circle_is)}</p>`).join("") + (roi.credit ? `<p>${linkify(roi.credit)}</p>` : "");
+  $("z-cell").style.display = cell ? "" : "none"; $("z-cut").style.display = cut ? "" : "none";
+  $("z-cell").onclick = () => fitDisc(cell, { duration: 600 });
+  $("z-cut").onclick = () => fitDisc(cut, { duration: 600 });
+  $("roisec").hidden = false;
+  // legend
+  const sw = inner => `<svg width="26" height="16" viewBox="0 0 26 16">${inner}</svg>`;
+  const mast = (s, x) => `<polygon points="${x},${8 - s} ${x + s * .72},${8 + s} ${x},${8 + s * .56} ${x - s * .72},${8 + s}" fill="#191919"/>`;
+  const L = [];
+  if (cell) L.push([sw(`<line x1="1" y1="8" x2="25" y2="8" stroke="#191919" stroke-width="2.5"/>`), `${esc(cell.label || "cell")} · ${num(cell.radius_m)} m`, cell.what_the_circle_is]);
+  if (cut) L.push([sw(`<rect x="1" y="2" width="24" height="12" fill="rgba(30,35,60,.16)"/><line x1="1" y1="2" x2="25" y2="2" stroke="#191919" stroke-opacity=".55" stroke-width="1.2"/>`), `${esc(cut.label || "simulated area")} · ${num(cut.radius_m)} m`, cut.what_the_circle_is]);
+  if (roi.mbs) L.push([sw(mast(7, 13)), `MBS${roi.mbs.position ? ", position " + esc(roi.mbs.position) : ""}`, ""]);
+  if (sbs.length) L.push([sw(mast(5, 13)), `SBS${sbs[0].position ? ", position " + esc(sbs[0].position) : ""}`, ""]);
+  const foot = sbs.find(b => b.footprint_radius_m);
+  if (foot) L.push([sw(`<circle cx="13" cy="8" r="6.5" fill="none" stroke="#191919" stroke-width="1.6" stroke-dasharray="2.6 2.2"/>`), `SBS footprint · assumed ${num(foot.footprint_radius_m)} m`, foot.footprint]);
+  $("roi-legend").innerHTML = `<b>Region of interest</b>` + L.map(([svg, text, tip]) => `<div class="rl" title="${esc(tip || "")}">${svg}<span>${text}</span></div>`).join("")
+    + (roi.credit ? `<div class="cr">${linkify(roi.credit)}</div>` : "");
+  showRoiUi();
+}
+function showRoiUi() { $("roi-legend").hidden = !(roi && show.roi); }
+
 // ---------------------------------------------------------------- network
+const viewPad = () => ({ top: 30, bottom: 30, right: 30, left: innerWidth > 760 && !$("panel").classList.contains("hidden") ? 370 : 30 });
+function fitXY(x0, y0, x1, y1, opts = {}) { map.fitBounds([toLL(x0, y0), toLL(x1, y1)], { padding: viewPad(), duration: 0, ...opts }); }
+function fitDisc(c, opts) { fitXY(c.x - c.radius_m, c.y - c.radius_m, c.x + c.radius_m, c.y + c.radius_m, opts); }
+function viewOnNetwork() {   // false when the address' hash points away from this scenario, e.g. one kept from another city
+  const b = map.getBounds(), [x0, y0, x1, y1] = net.bbox, [w, s] = toLL(x0, y0), [e, n] = toLL(x1, y1);
+  return !(b.getEast() < w || b.getWest() > e || b.getNorth() < s || b.getSouth() > n);
+}
 async function loadNetwork() {
-  const n = await (await fetch("/api/network")).json();
+  const [n, r, cfg] = await Promise.all([fetch("/api/network").then(x => x.json()), roiP, cfgP]);
   const g = n.geo;
   toLL = (x, y) => {
     const u = (x - g.x0) / g.s, v = (y - g.y0) / g.s, t = [1, u, v, u * u, u * v, v * v];
     let lo = 0, la = 0; for (let i = 0; i < 6; i++) { lo += g.lon[i] * t[i]; la += g.lat[i] * t[i]; }
     return [lo, la];
   };
-  n.roads = n.edges.map(([id, cls, lanes, xy]) => {
+  n.roads = n.edges.map(([id, cls, lanes, xy, name]) => {
     const path = []; for (let i = 0; i < xy.length; i += 2) path.push(toLL(xy[i], xy[i + 1]));
-    const r = { id, cls, lanes, path }; edgeById.set(id, r); return r;
+    const m = Math.floor(xy.length / 4) * 2;
+    const r = { id, cls, lanes, path, name: name || "", mid: [xy[m], xy[m + 1]], inCell: true }; edgeById.set(id, r); return r;
   });
   for (const s of n.stops) stopById.set(s[0], s);
   tlsList = Object.entries(n.tls).map(([id, t]) => ({ id, p: toLL(...t.c) }));
   sigList = Object.entries(n.tls).flatMap(([id, t]) => t.sig.map(([x, y, idx]) => ({ id, p: toLL(x, y), idx })));
   net = n;
-  const [x0, y0, x1, y1] = n.bbox;
-  if (!location.hash) map.fitBounds([toLL(x0, y0), toLL(x1, y1)], { padding: { top: 30, bottom: 30, right: 30, left: innerWidth > 760 ? 370 : 30 }, duration: 0 });
+  if (cfg.scenario) { $("scen").textContent = $("scen").title = scenario = cfg.scenario; engineLine(); }
+  if (r && g.real) { roi = r; roiGeo = buildRoi(r); drawRoiUi(); drawChips(); }
+  // Open on the simulated area when the scenario names one, else on the whole network.
+  if (!cameWithView || !viewOnNetwork()) roi?.cut_area?.radius_m ? fitDisc(roi.cut_area) : fitXY(...n.bbox);
   if (!g.real) { setBasemap("none"); $("scen").textContent = "Synthetic network (no geo-reference)"; }
   render();
 }
 
 // ---------------------------------------------------------------- websocket
 function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+let sumoVersion = "", scenario = "";
+function engineLine() { $("engine").textContent = [sumoVersion && `Engine: ${sumoVersion}`, scenario && `scenario ${scenario}`].filter(Boolean).join(" · "); }
 function setConn(cls, text) { $("conn").className = "pill " + cls; $("conn").lastChild.textContent = text; }
 let logTimer = 0;
 function log(msg) { $("log").textContent = msg; clearTimeout(logTimer); logTimer = setTimeout(() => $("log").textContent = "", 6000); }
@@ -520,7 +679,12 @@ function onState(m) {
   const n = m.vehicles.length; let sum = 0, stopped = 0;
   for (const v of m.vehicles) { sum += v[4]; if (v[4] < 0.1) stopped++; }
   const vmean = n ? sum / n * 3.6 : 0;
-  $("time").textContent = `t = ${m.time.toFixed(0)} s`;
+  const pk = roi?.time, inPeak = pk && pk.peak_begin_s != null && m.time >= pk.peak_begin_s && m.time < pk.peak_end_s;
+  $("time").textContent = `t = ${m.time.toFixed(0)} s${inPeak ? " · peak hour" : ""}`;
+  const over = m.ended && m.time > m.begin;
+  $("endnote").style.display = over ? "block" : "none";
+  if (over) $("endnote").textContent = `End of the run at ${clock(m.time)}. Play or Step starts it again at ${clock(m.begin)}.`;
+  if (m.sumo && m.sumo !== sumoVersion) { sumoVersion = m.sumo; engineLine(); }
   const h = Math.floor(m.time / 3600) % 24, mi = Math.floor(m.time / 60) % 60, se = Math.floor(m.time) % 60;
   $("clock").textContent = `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}:${String(se).padStart(2, "0")}`;
   $("nveh").textContent = n.toLocaleString();
@@ -674,7 +838,7 @@ function localSearch(q) {
   if (st) take(st.vehicles, "veh", 6, v => v[0]);
   take(tlsList, "tls", 4, t => t.id);
   take(net?.stops || [], "stop", 4, s => `${s[0]} ${s[3]} ${s[4]}`);
-  take(net?.roads || [], "edge", 3, e => e.id);
+  take(net?.roads || [], "edge", 3, e => e.name ? `${e.name} ${e.id}` : e.id);
   return out;
 }
 function showResults() {
@@ -685,7 +849,7 @@ function showResults() {
     if (r.k === "veh") { t = r.x[0]; d = (r.x[4] * 3.6).toFixed(0) + " km/h"; }
     if (r.k === "tls") t = r.x.id;
     if (r.k === "stop") { t = `Stop ${r.x[0]}${r.x[4] ? " · " + r.x[4] : ""}`; d = r.x[3]; }
-    if (r.k === "edge") { t = r.x.id; d = r.x.cls; }
+    if (r.k === "edge") { t = r.x.name ? `${r.x.name} · ${r.x.id}` : r.x.id; d = r.x.cls; }
     if (r.k === "place") { t = r.x.display_name; }
     if (r.k === "geo") { t = `Search places for “${r.x}”`; d = "Enter"; }
     const k = r.k === "geo" ? "place" : r.k;
@@ -753,9 +917,13 @@ $("scale").oninput = e => $("scalev").textContent = "×" + (+e.target.value).toF
 $("scale").onchange = e => { send({ cmd: "scale", value: +e.target.value }); e.target.blur(); };
 
 const LAYERS = [["vehicles", "Vehicles", "var(--magenta)"], ["tls", "Traffic lights", "var(--violet)"], ["stops", "Bus stops", "var(--blue)"],
-                ["roads", "SUMO roads", "var(--orange)"], ["heat", "Congestion heat", "var(--red)"]];
-$("layers").innerHTML = LAYERS.map(([k, n, c]) => `<button class="chip ${show[k] ? "on" : ""}" data-l="${k}" style="--c:${c}"><i></i>${n}</button>`).join("");
-document.querySelectorAll(".chip").forEach(b => b.onclick = () => { show[b.dataset.l] = !show[b.dataset.l]; b.classList.toggle("on"); render(); });
+                ["roads", "SUMO roads", "var(--orange)"], ["heat", "Congestion heat", "var(--red)"], ["roi", "Region of interest", "var(--ink)"]];
+function drawChips() {
+  $("layers").innerHTML = LAYERS.filter(([k]) => k !== "roi" || roi)
+    .map(([k, n, c]) => `<button class="chip ${show[k] ? "on" : ""}" data-l="${k}" style="--c:${c}"><i></i>${n}</button>`).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { show[b.dataset.l] = !show[b.dataset.l]; b.classList.toggle("on"); showRoiUi(); render(); });
+}
+drawChips();
 
 $("hide").onclick = () => { $("panel").classList.add("hidden"); };
 $("show").onclick = () => { $("panel").classList.remove("hidden"); };

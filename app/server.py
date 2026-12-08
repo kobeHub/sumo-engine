@@ -6,6 +6,10 @@ thread applies them between steps and pushes state to all WebSocket clients.
 
 Vehicle and traffic-light values come from TraCI subscriptions, so each step
 costs one round trip no matter how many vehicles exist (LuST peaks at ~5k).
+
+The scenario is whatever SUMO_CFG names. The folders under /scenarios are
+mounted read-only, so the outputs a config declares are sent to SUMO_OUT. A
+scenario folder may hold a region-of-interest.json; the page then draws it.
 """
 import asyncio, functools, json, os, queue, threading, time, traceback
 from pathlib import Path
@@ -20,7 +24,13 @@ from sumolib.geomhelper import positionAtShapeOffset
 
 from . import geo
 
+# Fallback: the demo grid, the only scenario inside the image. docker-compose.yml
+# sets the real default (the Berlin cell), which lives on the /scenarios mount.
 SUMO_CFG = os.environ.get("SUMO_CFG", "/scenario/grid.sumocfg")
+# Where the output files a scenario declares go (trip info, edge data, ...).
+# They are written again from empty at every reload.
+SUMO_OUT = os.environ.get("SUMO_OUT", "/tmp/sumo-live")
+ROI_FILE = "region-of-interest.json"  # optional, beside the .sumocfg
 TRACI_PORT = int(os.environ.get("TRACI_PORT", "8813"))
 MAX_FPS = float(os.environ.get("MAX_FPS", "10"))  # cap on state pushes/s
 # SUMO_GUI=1 runs sumo-gui (needs DISPLAY + X11 socket, see docker-compose.gui.yml).
@@ -32,6 +42,22 @@ SUMO_GUI = os.environ.get("SUMO_GUI", "0").lower() in ("1", "true", "yes")
 CARTO_KEY = os.environ.get("CARTO_KEY", "").strip()
 STATIC = Path(__file__).parent / "static"
 VEH_VARS = [tc.VAR_POSITION, tc.VAR_ANGLE, tc.VAR_SPEED, tc.VAR_TYPE]
+
+
+def sumo_args() -> list[str]:
+    """Options for sumo, the same at the start and at every reload.
+
+    SUMO puts --output-prefix in front of the file name of each output, after
+    its folder, and relative output paths start at the folder of the file that
+    declares them. A relative prefix that climbs from the config's folder to
+    SUMO_OUT therefore moves the outputs there. It holds for outputs declared in
+    the config's own folder; one declared from another folder lands elsewhere
+    and SUMO says so when it cannot open it.
+    """
+    os.makedirs(SUMO_OUT, exist_ok=True)
+    cfg_dir = os.path.realpath(os.path.dirname(os.path.abspath(SUMO_CFG)))
+    prefix = os.path.relpath(os.path.realpath(SUMO_OUT), cfg_dir) + os.sep
+    return ["-c", SUMO_CFG, "--output-prefix", prefix]
 # Icon kind sent per vehicle: 0 car, 1 van/delivery/truck, 2 bus, 3 two-wheeler.
 KIND_BY_CLASS = {"bus": 2, "coach": 2, "trolleybus": 2, "tram": 2, "delivery": 1,
                  "truck": 1, "trailer": 1, "motorcycle": 3, "moped": 3, "bicycle": 3}
@@ -44,6 +70,9 @@ class Sim:
         self.loop: asyncio.AbstractEventLoop | None = None
         self.running, self.delay, self.last, self.sent_at = False, 0.1, {}, 0.0
         self.kinds: dict[str, int] = {}  # vehicle type id -> icon kind
+        # Set by opened(): SUMO's version, and the run's first second, its end
+        # (-1: the config names none) and whether it is over.
+        self.version, self.begin, self.end, self.ended = None, 0.0, -1.0, False
 
     # ---- sim thread: the only code that touches traci ----
     def run(self):
@@ -51,11 +80,12 @@ class Sim:
             self.last = {"type": "status", "msg": "starting SUMO…"}
             # traci.start spawns `sumo[-gui] --remote-port N` and connects over TCP.
             # --start: the GUI begins in "running" state so TraCI steps aren't held.
-            cmd = [sumolib.checkBinary("sumo-gui" if SUMO_GUI else "sumo"), "-c", SUMO_CFG]
+            cmd = [sumolib.checkBinary("sumo-gui" if SUMO_GUI else "sumo"), *sumo_args()]
             if SUMO_GUI:
                 cmd += ["--start"]
             traci.start(cmd, port=TRACI_PORT)
-            self.subscribe_tls()
+            self.version = traci.getVersion()[1]
+            self.opened()
             self.publish(force=True)
             self.loop_forever()
         except Exception as e:
@@ -76,20 +106,39 @@ class Sim:
                 pass
             if self.running or steps:
                 steps = max(0, steps - 1)
-                if traci.simulation.getMinExpectedNumber() == 0:
+                if self.ended:
                     self.running, steps = False, 0
                 else:
                     traci.simulationStep()
                     for v in traci.simulation.getDepartedIDList():
                         traci.vehicle.subscribe(v, VEH_VARS)
+                    self.check_end()
+                    if self.ended:
+                        self.running, steps = False, 0
                 # While playing flat out, only push ~MAX_FPS frames/s.
                 self.publish(force=not self.running)
             if self.running and self.delay:
                 time.sleep(self.delay)
 
-    def subscribe_tls(self):
+    def opened(self):
+        """After a start or a reload: SUMO stands at the first second of the run."""
+        self.begin, self.end = traci.simulation.getTime(), traci.simulation.getEndTime()
+        self.check_end()
         for t in traci.trafficlight.getIDList():
             traci.trafficlight.subscribe(t, [tc.TL_RED_YELLOW_GREEN_STATE])
+
+    def check_end(self):
+        """The run is over at the config's end time, or when no vehicle is left or due.
+
+        With a TraCI client SUMO does not stop at the end time by itself (seen on
+        1.22.0: it steps on past it for as long as it is asked), so the end is kept here.
+        """
+        self.ended = (self.end >= 0 and traci.simulation.getTime() >= self.end) \
+            or traci.simulation.getMinExpectedNumber() == 0
+
+    def reload(self):
+        traci.load(sumo_args())  # drops all subscriptions
+        self.opened()
 
     def apply(self, c: dict) -> bool:
         """Apply one command; return True if it requests a single step."""
@@ -98,14 +147,18 @@ class Sim:
             self.reply(sock, self.inspect(c))
             return False
         try:
+            # At the end the engine pauses on the last second. Play or Step there
+            # starts the run again from its first second, like a player at the end
+            # of a film; nothing restarts by itself.
+            if cmd in ("play", "step") and self.ended and traci.simulation.getTime() > self.begin:
+                self.reload()
             if cmd == "play": self.running = True
             elif cmd == "pause": self.running = False
             elif cmd == "step": return True
             elif cmd == "delay": self.delay = max(0.0, float(c["value"]))
             elif cmd == "reset":
                 self.running = False
-                traci.load(["-c", SUMO_CFG])  # drops all subscriptions
-                self.subscribe_tls()
+                self.reload()
             elif cmd == "vehicle_speed":   # -1 hands control back to SUMO
                 traci.vehicle.setSpeed(c["id"], float(c["value"]))
             elif cmd == "scale":  # demand factor for vehicles departing from now on
@@ -164,6 +217,10 @@ class Sim:
         self.last = {
             "type": "state",
             "time": traci.simulation.getTime(),
+            "begin": self.begin,
+            "end": self.end if self.end >= 0 else None,
+            "ended": self.ended,
+            "sumo": self.version,
             "running": self.running,
             "delay": self.delay,
             # read back, not cached: Reset reloads it and sumo-gui can change it too
@@ -226,7 +283,7 @@ def network():
 def _network_json() -> bytes:
     """Everything static the map draws, in SUMO x/y metres plus the x/y->lon/lat fit.
 
-    edges: [id, road class, lanes, [x,y,x,y,...]]
+    edges: [id, road class, lanes, [x,y,x,y,...], street name or ""]
     tls:   {id: {"c": [x,y], "sig": [[x, y, [link indices]], ...]}}  one signal per incoming lane
     stops: [[id, x, y, lines, name]]
     """
@@ -239,7 +296,7 @@ def _network_json() -> bytes:
             continue
         cls = (e.getType() or "").replace("highway.", "").split(".")[0] or "road"
         edges.append([e.getID(), cls, e.getLaneNumber(),
-                      [r(c) for p in e.getShape() for c in p]])
+                      [r(c) for p in e.getShape() for c in p], e.getName() or ""])
     tls = {}
     for t in net.getTrafficLights():
         lanes: dict = {}
@@ -291,7 +348,21 @@ def _net_file() -> str:
 
 @app.get("/api/config")
 def config():
-    return {"cartoKey": CARTO_KEY or None}
+    cfg = Path(SUMO_CFG)
+    return {"cartoKey": CARTO_KEY or None, "scenario": f"{cfg.parent.name}/{cfg.name}",
+            "sumo": sim.version}
+
+
+@app.get("/api/roi")
+def roi():
+    """The scenario's region of interest, or null when its folder has none.
+
+    The file is passed on as it is and read at each request, so the page shows
+    what the scenario's own tool wrote (tools/write_region_of_interest.py); no
+    value of it is repeated in this code.
+    """
+    f = Path(SUMO_CFG).parent / ROI_FILE
+    return json.loads(f.read_text(encoding="utf-8")) if f.is_file() else None
 
 
 @app.get("/api/state")

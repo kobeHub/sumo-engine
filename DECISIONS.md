@@ -35,7 +35,7 @@ In the scenario the MBS stands at the estimated Telekom site 73 m from the cell 
 | The SUMO version of the Docker engine | `requirements.txt` pins 1.22.0 since 2026-12-08 (it was 1.29.0), moved together with the default scenario, which was built and checked on 1.22.0 only. The researcher has not confirmed this as a decision |
 | The SBS footprint radius of 115 m | assumed, not fixed on record |
 | Real small cells; true positions, heights and beam directions of the sites | no open source read here lists them; a person can read single sites on the regulator's map in a browser |
-| How the map shows the cell | proposed on 2026-12-08: the base map of the whole city, opened on the simulated area, with the 700 m cell drawn as "cell (region of interest)" and not as a computed coverage |
+| How the map shows the cell | proposed on 2026-12-08: the base map of the whole city, opened on the simulated area, with the 700 m cell drawn as "cell (region of interest)" and not as a computed coverage. Built this way on 2026-12-08 in `app/static/index.html`, with the look gathered in `ROI_LOOK`; the researcher has not confirmed the look |
 | The second MBS cell | not chosen; `reports/2026-12-08-choice-of-the-first-cell.md`, Section 5, names the nearest candidate |
 
 ## The other cells and the earlier engine versions
