@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SUMO Live</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚦</text></svg>">
+<link rel="stylesheet" href="/static/vendor/maplibre-gl.css">
+<script src="/static/vendor/maplibre-gl.js"></script>
+<script src="/static/vendor/deck.gl.min.js"></script>
+<style>
+  :root {
+    --blue: #257de0; --orange: #f47230; --aqua: #00b894; --yellow: #f2a600;
+    --magenta: #e24d8b; --green: #0aa02a; --violet: #6a4ce2; --red: #ec4647;
+    --ink: #191919; --ink2: #5f6470; --line: #e6e8ef; --card: rgba(255,255,255,.94);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 13px/1.35 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+  #map { position: fixed; inset: 0; background: #eef1f5; }
+
+  /* ---------- panel ---------- */
+  #panel { position: fixed; top: 12px; left: 12px; bottom: 12px; width: min(340px, calc(100vw - 24px));
+    background: var(--card); backdrop-filter: blur(8px); border-radius: 16px; z-index: 5;
+    box-shadow: 0 10px 30px rgba(20,30,60,.22); display: flex; flex-direction: column; overflow: hidden;
+    transition: transform .25s ease; }
+  #panel.hidden { transform: translateX(calc(-100% - 20px)); }
+  header { padding: 14px 16px 12px; color: #fff;
+    background: linear-gradient(120deg, #4f46e5 0%, #9333ea 45%, #e24d8b 75%, #f47230 100%); }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .2px; display: flex; align-items: center; gap: 8px; }
+  header .sub { opacity: .9; font-size: 12px; margin-top: 2px; display: flex; justify-content: space-between; }
+  .pill { display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,.22);
+    padding: 1px 8px; border-radius: 99px; font-size: 11px; }
+  .pill i { width: 7px; height: 7px; border-radius: 50%; background: #ffd43b; display: inline-block; }
+  .pill.ok i { background: #69f0ae; } .pill.bad i { background: #ff8a80; }
+  #hide { position: absolute; top: 12px; right: 12px; border: 0; background: rgba(255,255,255,.25); color: #fff;
+    width: 26px; height: 26px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+  #show { position: fixed; top: 12px; left: 12px; z-index: 4; border: 0; border-radius: 12px; padding: 9px 13px;
+    color: #fff; font-weight: 600; cursor: pointer; box-shadow: 0 6px 18px rgba(20,30,60,.25);
+    background: linear-gradient(120deg, #4f46e5, #e24d8b); }
+  .scroll { overflow-y: auto; padding: 12px 14px 16px; flex: 1; }
+  section { margin-bottom: 14px; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .8px; color: var(--ink2); margin: 0 0 7px;
+    display: flex; align-items: center; gap: 6px; }
+  h2::before { content: ""; width: 4px; height: 12px; border-radius: 2px; background: var(--c, var(--violet)); }
+
+  /* search */
+  .search { position: relative; }
+  .search input { width: 100%; padding: 9px 12px 9px 34px; border: 2px solid #e4e1fb; border-radius: 12px;
+    font: inherit; outline: none; background: #fbfaff; }
+  .search input:focus { border-color: var(--violet); background: #fff; }
+  .search::before { content: "🔎"; position: absolute; left: 11px; top: 9px; font-size: 13px; }
+  #results { position: absolute; left: 0; right: 0; top: 42px; background: #fff; border-radius: 12px; z-index: 9;
+    box-shadow: 0 10px 26px rgba(20,30,60,.22); max-height: 320px; overflow: auto; display: none; }
+  #results.open { display: block; }
+  .res { padding: 7px 12px; cursor: pointer; display: flex; gap: 8px; align-items: center; border-bottom: 1px solid #f1f2f6; }
+  .res:last-child { border-bottom: 0; }
+  .res.act, .res:hover { background: #f3f0ff; }
+  .res .k { font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 6px; color: #fff; flex: none; }
+  .res .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .res .d { color: var(--ink2); font-size: 11px; margin-left: auto; flex: none; }
+
+  /* transport */
+  .transport { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .btn { border: 0; border-radius: 10px; padding: 8px 4px; font: 600 12px system-ui, sans-serif; color: #fff;
+    cursor: pointer; box-shadow: 0 2px 0 rgba(0,0,0,.15); transition: transform .06s, filter .15s; }
+  .btn:hover { filter: brightness(1.08); } .btn:active { transform: translateY(1px); }
+  .b-play { background: linear-gradient(135deg, #12b886, #0aa02a); }
+  .b-pause { background: linear-gradient(135deg, #fab005, #f47230); }
+  .b-step { background: linear-gradient(135deg, #4dabf7, #257de0); }
+  .b-reset { background: linear-gradient(135deg, #ff6b6b, #e03131); }
+  .btn.on { outline: 3px solid rgba(10,160,42,.35); }
+  .slider { margin-top: 10px; }
+  .slider label { display: flex; justify-content: space-between; font-weight: 600; }
+  .slider label b { font-variant-numeric: tabular-nums; padding: 0 7px; border-radius: 6px; color: #fff; background: var(--c); }
+  .slider input { width: 100%; accent-color: var(--c); }
+
+  /* stat tiles */
+  .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .tile { border-radius: 12px; padding: 8px 10px 9px; background: var(--bg); border-left: 4px solid var(--c); }
+  .tile .l { font-size: 11px; color: var(--ink2); font-weight: 600; }
+  .tile .v { font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tile .u { font-size: 11px; color: var(--ink2); font-weight: 600; }
+
+  /* charts */
+  .chart { position: relative; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 7px 9px 4px; margin-bottom: 8px; }
+  .chart .ct { display: flex; justify-content: space-between; font-size: 11px; color: var(--ink2); font-weight: 600; }
+  .chart .ct b { color: var(--ink); font-variant-numeric: tabular-nums; }
+  .chart canvas { width: 100%; height: 54px; display: block; }
+  .tip { position: absolute; pointer-events: none; background: #191919; color: #fff; font-size: 11px; padding: 3px 7px;
+    border-radius: 6px; white-space: nowrap; transform: translate(-50%, -100%); display: none; }
+
+  /* layer chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { border: 2px solid var(--c); color: var(--ink); background: #fff; border-radius: 99px; padding: 3px 10px 3px 8px;
+    cursor: pointer; font: 600 12px system-ui, sans-serif; display: inline-flex; gap: 6px; align-items: center; }
+  .chip i { width: 9px; height: 9px; border-radius: 50%; border: 2px solid var(--c); }
+  .chip.on { background: color-mix(in srgb, var(--c) 14%, #fff); }
+  .chip.on i { background: var(--c); }
+  .seg { display: flex; background: #f1f2f6; border-radius: 10px; padding: 3px; margin-bottom: 8px; }
+  .seg button { flex: 1; border: 0; background: none; padding: 5px 0; border-radius: 8px; cursor: pointer; font: 600 12px system-ui, sans-serif; color: var(--ink2); }
+  .seg button.on { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+  /* selection card */
+  #selcard { display: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  #selcard .top { padding: 9px 12px; color: #fff; display: flex; align-items: center; gap: 8px; }
+  #selcard .top b { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #selcard .top button { margin-left: auto; border: 0; background: rgba(255,255,255,.25); color: #fff; border-radius: 7px; cursor: pointer; width: 24px; height: 24px; flex: none; }
+  #selbody { padding: 9px 12px 11px; }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; font-size: 12px; }
+  .kv span:nth-child(odd) { color: var(--ink2); }
+  .kv span:nth-child(even) { font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prog { height: 6px; background: #f1f2f6; border-radius: 3px; margin: 8px 0 2px; overflow: hidden; }
+  .prog div { height: 100%; background: linear-gradient(90deg, #9333ea, #e24d8b); border-radius: 3px; }
+  .row { display: flex; gap: 6px; align-items: center; margin-top: 8px; flex-wrap: wrap; }
+  .row input[type=number] { width: 74px; padding: 5px 7px; border: 2px solid var(--line); border-radius: 8px; font: inherit; }
+  .mini { border: 0; border-radius: 8px; padding: 6px 9px; font: 600 12px system-ui, sans-serif; color: #fff; cursor: pointer; }
+  .tog { display: inline-flex; align-items: center; gap: 4px; font-weight: 600; cursor: pointer; }
+  .tog input { accent-color: var(--magenta); }
+  .sigs { display: flex; flex-wrap: wrap; gap: 2px; }
+  .sigs i { width: 9px; height: 13px; border-radius: 3px; display: inline-block; }
+  .phase { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; cursor: pointer; }
+  .phase:hover { background: #f3f0ff; }
+  .phase.cur { background: #ede9fe; outline: 2px solid var(--violet); }
+  .phase .n { font-weight: 700; width: 18px; color: var(--violet); }
+  .phase .dur { margin-left: auto; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .tag { display: inline-block; background: #e7f0fc; color: #1a5fb4; border-radius: 6px; padding: 1px 6px; margin: 2px 3px 0 0; font-size: 11px; font-weight: 600; }
+
+  #log { color: #c92a2a; font-size: 12px; white-space: pre-wrap; margin-top: 6px; }
+  .keys { color: var(--ink2); font-size: 11px; }
+  kbd { background: #f1f2f6; border: 1px solid #dde; border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; font-size: 10px; }
+
+  /* legend */
+  #legend { position: fixed; right: 12px; bottom: 30px; z-index: 4; background: var(--card); border-radius: 14px;
+    padding: 10px 12px; box-shadow: 0 6px 20px rgba(20,30,60,.2); width: 230px; font-size: 11px; }
+  #legend .bar { height: 10px; border-radius: 5px; margin: 5px 0 2px;
+    background: linear-gradient(90deg, #ec4647 0%, #f47230 17%, #f2a600 33%, #00b894 56%, #257de0 78%, #6a4ce2 100%); }
+  #legend .ticks { display: flex; justify-content: space-between; color: var(--ink2); font-variant-numeric: tabular-nums; }
+  #legend .ic { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin-top: 8px; }
+  #legend .ic span { display: flex; align-items: center; gap: 6px; }
+  #legend canvas { width: 18px; height: 18px; }
+  #legend b { font-size: 11px; }
+  @media (max-width: 760px) { #legend { display: none; } }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<button id="show" title="Show panel">☰ SUMO Live</button>
+
+<aside id="panel">
+  <header>
+    <h1>🚦 SUMO Live</h1>
+    <div class="sub"><span id="scen">Traffic simulation</span><span class="pill" id="conn"><i></i><span>connecting</span></span></div>
+    <button id="hide" title="Hide panel">⟨</button>
+  </header>
+  <div class="scroll">
+    <section>
+      <div class="search">
+        <input id="q" placeholder="Vehicle, traffic light, bus stop, edge, place…" autocomplete="off" spellcheck="false">
+        <div id="results"></div>
+      </div>
+    </section>
+
+    <section style="--c: var(--green)">
+      <h2>Simulation</h2>
+      <div class="transport">
+        <button class="btn b-play" data-cmd="play">▶ Play</button>
+        <button class="btn b-pause" data-cmd="pause">⏸ Pause</button>
+        <button class="btn b-step" data-cmd="step">⏭ Step</button>
+        <button class="btn b-reset" data-cmd="reset">↺ Reset</button>
+      </div>
+      <div class="slider" style="--c: var(--violet)">
+        <label>Step delay <b id="delayv">0.10 s</b></label>
+        <input id="delay" type="range" min="0" max="1" step="0.01" value="0.1">
+      </div>
+      <div class="slider" style="--c: var(--orange)" title="Multiplies demand for vehicles departing from now on; Reset restores the config value">
+        <label>Traffic scale <b id="scalev">×1.00</b></label>
+        <input id="scale" type="range" min="0" max="3" step="0.05" value="1">
+      </div>
+      <div id="log"></div>
+    </section>
+
+    <section style="--c: var(--blue)">
+      <h2>Now</h2>
+      <div class="tiles">
+        <div class="tile" style="--c: var(--blue); --bg: #eaf2fd"><div class="l">Sim clock</div><div class="v" id="clock">--:--</div><div class="u" id="time">t = 0 s</div></div>
+        <div class="tile" style="--c: var(--aqua); --bg: #e3f7f2"><div class="l">Vehicles</div><div class="v" id="nveh">0</div><div class="u">in network</div></div>
+        <div class="tile" style="--c: var(--green); --bg: #e6f5e9"><div class="l">Mean speed</div><div class="v" id="vmean">0</div><div class="u">km/h</div></div>
+        <div class="tile" style="--c: var(--red); --bg: #fdecec"><div class="l">Stopped</div><div class="v" id="nstop">0</div><div class="u" id="pstop">0 % of vehicles</div></div>
+      </div>
+    </section>
+
+    <section style="--c: var(--aqua)">
+      <h2>Trend</h2>
+      <div class="chart"><div class="ct"><span>Vehicles in network</span><b id="cnv"></b></div><canvas id="ch-n"></canvas><div class="tip"></div></div>
+      <div class="chart"><div class="ct"><span>Mean speed (km/h)</span><b id="cvv"></b></div><canvas id="ch-v"></canvas><div class="tip"></div></div>
+    </section>
+
+    <section style="--c: var(--magenta)" id="selsec">
+      <h2>Selected</h2>
+      <div id="selhint" class="keys">Click a vehicle, traffic light or bus stop on the map, or search above.</div>
+      <div id="selcard"><div class="top" id="seltop"><b id="seltitle"></b><button id="selx" title="Clear (Esc)">✕</button></div><div id="selbody"></div></div>
+    </section>
+
+    <section style="--c: var(--orange)">
+      <h2>Map</h2>
+      <div class="seg" id="basemap">
+        <button data-b="light">Light</button><button data-b="streets">Streets</button><button data-b="dark">Dark</button><button data-b="none">None</button>
+      </div>
+      <div class="chips" id="layers"></div>
+    </section>
+
+    <section class="keys">
+      <kbd>Space</kbd> play/pause · <kbd>/</kbd> search · <kbd>F</kbd> follow · <kbd>Esc</kbd> clear<br>
+      <span id="tiles">Map tiles: OpenStreetMap.</span> They need internet; the simulation layers do not.
+    </section>
+  </div>
+</aside>
+
+<div id="legend">
+  <b>Vehicle speed</b>
+  <div class="bar"></div>
+  <div class="ticks"><span>0</span><span>15</span><span>30</span><span>50</span><span>70</span><span>90+ km/h</span></div>
+  <div class="ic">
+    <span><canvas data-i="car"></canvas>Car</span>
+    <span><canvas data-i="van"></canvas>Van / delivery</span>
+    <span><canvas data-i="bus"></canvas>Bus</span>
+    <span><canvas data-i="stop"></canvas>Bus stop</span>
+    <span><canvas data-i="tls"></canvas>Traffic light</span>
+    <span><canvas data-i="sig"></canvas>Signal state</span>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ---------------------------------------------------------------- state
+let net = null, st = null, ws = null, toLL = null;
+let sel = null;               // {kind: "veh"|"tls"|"stop", id}
+let info = null;              // last inspect reply for sel
+let follow = false, showRoute = true;
+let edgeById = new Map(), stopById = new Map();
+let tlsList = [], sigList = [];
+const hist = [];              // [{t, n, v, s}]
+const show = { roads: true, vehicles: true, tls: true, stops: true, heat: false };
+let basemap = localStorage.getItem("basemap") || "light";
+
+// ---------------------------------------------------------------- colours
+const SPEED_STOPS = [[0, [236, 70, 71]], [15, [244, 114, 48]], [30, [242, 166, 0]], [50, [0, 184, 148]], [70, [37, 125, 224]], [90, [106, 76, 226]]];
+function speedColor(ms) {
+  const k = ms * 3.6;
+  for (let i = 1; i < SPEED_STOPS.length; i++) {
+    const [k1, c1] = SPEED_STOPS[i], [k0, c0] = SPEED_STOPS[i - 1];
+    if (k <= k1) { const f = (k - k0) / (k1 - k0); return c0.map((c, j) => Math.round(c + (c1[j] - c) * f)); }
+  }
+  return SPEED_STOPS[SPEED_STOPS.length - 1][1];
+}
+const ROAD = { // [light-map colour, dark-map colour]
+  motorway: [[233, 89, 12], [255, 146, 43]], motorway_link: [[233, 89, 12], [255, 146, 43]],
+  primary: [[240, 140, 0], [252, 196, 25]], primary_link: [[240, 140, 0], [252, 196, 25]],
+  secondary: [[214, 180, 0], [255, 236, 153]], secondary_link: [[214, 180, 0], [255, 236, 153]],
+  tertiary: [[134, 142, 150], [206, 212, 218]], residential: [[173, 181, 189], [134, 142, 150]], road: [[173, 181, 189], [134, 142, 150]],
+};
+const SIG = { G: [18, 184, 74], g: [105, 219, 124], y: [250, 204, 21], Y: [250, 204, 21], u: [244, 114, 48],
+              r: [236, 70, 71], R: [236, 70, 71], s: [201, 42, 42], o: [134, 142, 150], O: [134, 142, 150] };
+const SIG_RANK = "GgyYusrRoO";
+const KIND = [{ n: "Car", i: "car", m: 8 }, { n: "Van / delivery", i: "van", m: 9.5 }, { n: "Bus", i: "bus", m: 17 }, { n: "Two-wheeler", i: "bike", m: 5 }];
+
+// ---------------------------------------------------------------- icon atlas (drawn once, white = tintable)
+const ICON = 64, SHAPES = {
+  car:  [[32, 4], [50, 20], [50, 60], [14, 60], [14, 20]],
+  van:  [[32, 3], [52, 14], [52, 61], [12, 61], [12, 14]],
+  bus:  [[32, 1], [45, 8], [45, 63], [19, 63], [19, 8]],
+  bike: [[32, 6], [41, 22], [39, 60], [25, 60], [23, 22]],
+};
+function poly(c, pts) { c.beginPath(); pts.forEach(([x, y], i) => c[i ? "lineTo" : "moveTo"](x, y)); c.closePath(); }
+function drawStop(c, x, y, s) {
+  c.save(); c.translate(x, y); c.scale(s / ICON, s / ICON);
+  c.fillStyle = "#fff"; c.beginPath(); c.roundRect(4, 4, 56, 56, 14); c.fill();
+  c.fillStyle = "#257de0"; c.beginPath(); c.roundRect(9, 9, 46, 46, 10); c.fill();
+  c.fillStyle = "#fff"; c.beginPath(); c.roundRect(19, 17, 26, 24, 5); c.fill();
+  c.fillStyle = "#257de0"; c.fillRect(22, 21, 20, 9);
+  c.fillStyle = "#fff"; c.beginPath(); c.arc(24, 46, 4, 0, 7); c.arc(40, 46, 4, 0, 7); c.fill();
+  c.restore();
+}
+function buildAtlas() {
+  const names = Object.keys(SHAPES), cv = document.createElement("canvas");
+  cv.width = ICON * (names.length * 2 + 1); cv.height = ICON;
+  const c = cv.getContext("2d"), mapping = {};
+  names.forEach((n, i) => {
+    // fill icon
+    c.save(); c.translate(i * 2 * ICON, 0); c.fillStyle = "#fff"; poly(c, SHAPES[n]); c.fill(); c.restore();
+    mapping[n] = { x: i * 2 * ICON, y: 0, width: ICON, height: ICON, mask: true };
+    // outline icon (same frame, fattened silhouette)
+    c.save(); c.translate((i * 2 + 1) * ICON, 0); c.fillStyle = c.strokeStyle = "#fff";
+    c.lineWidth = 9; c.lineJoin = "round"; poly(c, SHAPES[n]); c.fill(); c.stroke(); c.restore();
+    mapping[n + "_o"] = { x: (i * 2 + 1) * ICON, y: 0, width: ICON, height: ICON, mask: true };
+  });
+  drawStop(c, names.length * 2 * ICON, 0, ICON);
+  mapping.stop = { x: names.length * 2 * ICON, y: 0, width: ICON, height: ICON, mask: false };
+  return { url: cv.toDataURL(), mapping };
+}
+const ATLAS = buildAtlas();
+
+function legendIcons() {
+  document.querySelectorAll("#legend canvas").forEach(cv => {
+    cv.width = cv.height = 36; const c = cv.getContext("2d"), i = cv.dataset.i;
+    if (SHAPES[i]) { c.save(); c.translate(36, 0); c.rotate(Math.PI / 2); c.scale(36 / ICON, 36 / ICON);
+      c.fillStyle = "#333"; c.strokeStyle = "#333"; c.lineWidth = 9; c.lineJoin = "round"; poly(c, SHAPES[i]); c.fill(); c.stroke();
+      c.fillStyle = "#00b894"; poly(c, SHAPES[i]); c.fill(); c.restore(); }
+    else if (i === "stop") drawStop(c, 0, 0, 36);
+    else if (i === "tls") { c.fillStyle = "rgba(40,30,80,.55)"; c.strokeStyle = "#6a4ce2"; c.lineWidth = 4;
+      c.beginPath(); c.arc(18, 18, 12, 0, 7); c.fill(); c.stroke(); }
+    else if (i === "sig") [[9, "#12b84a"], [18, "#facc15"], [27, "#ec4647"]].forEach(([x, col]) => {
+      c.fillStyle = col; c.beginPath(); c.arc(x, 18, 5, 0, 7); c.fill(); });
+  });
+}
+legendIcons();
+
+// ---------------------------------------------------------------- basemap (raster tiles, all optional)
+// One OSM raster source, three looks (no API key needed): plain, greyed, inverted.
+const OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const style = {
+  version: 8,
+  sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, maxzoom: 19, attribution: OSM_ATTR } },
+  layers: [{ id: "bg", type: "background", paint: { "background-color": "#eef1f5" } },
+    { id: "streets", type: "raster", source: "osm", layout: { visibility: "none" } },
+    { id: "light", type: "raster", source: "osm", layout: { visibility: "none" },
+      paint: { "raster-saturation": -0.9, "raster-contrast": -0.25, "raster-brightness-min": 0.12 } },
+    { id: "dark", type: "raster", source: "osm", layout: { visibility: "none" },
+      paint: { "raster-brightness-min": 0.92, "raster-brightness-max": 0.08, "raster-saturation": -0.85, "raster-contrast": 0.1 } }],
+};
+const map = new maplibregl.Map({ container: "map", style, center: [6.12, 49.61], zoom: 12, attributionControl: { compact: true },
+                                 dragRotate: true, maxPitch: 60, hash: true });  // #zoom/lat/lon: shareable view
+// With a CARTO key (server env CARTO_KEY) Light/Dark become CARTO's own styles.
+async function useCarto() {
+  let key = null;
+  try { key = (await (await fetch("/api/config")).json()).cartoKey; } catch { }
+  if (!key) return;
+  if (!styleReady) await new Promise(r => map.once("load", r));
+  const attr = OSM_ATTR + ' © <a href="https://carto.com/attributions">CARTO</a>';
+  for (const [id, name] of [["light", "light_all"], ["dark", "dark_all"]]) {
+    map.removeLayer(id);
+    map.addSource("carto_" + id, { type: "raster", tileSize: 256, maxzoom: 20, attribution: attr,
+      tiles: [`https://basemaps.cartocdn.com/rastertiles/${name}/{z}/{x}/{y}@2x.png?key=${encodeURIComponent(key)}`] });
+    map.addLayer({ id, type: "raster", source: "carto_" + id, layout: { visibility: "none" } });
+  }
+  $("tiles").textContent = "Light/Dark maps: CARTO · Streets: OpenStreetMap.";
+  setBasemap(basemap);
+}
+map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), "top-right");
+map.addControl(new maplibregl.ScaleControl({ unit: "metric" }), "bottom-left");
+let styleReady = false;  // isStyleLoaded() flips false while sources change; track first load ourselves
+map.once("load", () => { styleReady = true; });
+const isDark = () => basemap === "dark";
+function setBasemap(b) {
+  basemap = b; localStorage.setItem("basemap", b);
+  const apply = () => {
+    ["streets", "light", "dark"].forEach(id => map.setLayoutProperty(id, "visibility", id === b ? "visible" : "none"));
+    map.setPaintProperty("bg", "background-color", b === "dark" ? "#1b1d24" : "#eef1f5");
+  };
+  styleReady ? apply() : map.once("load", apply);
+  document.querySelectorAll("#basemap button").forEach(x => x.classList.toggle("on", x.dataset.b === b));
+  render();
+}
+document.querySelectorAll("#basemap button").forEach(x => x.onclick = () => setBasemap(x.dataset.b));
+
+// ---------------------------------------------------------------- deck.gl overlay
+const overlay = new deck.MapboxOverlay({
+  interleaved: false, layers: [],
+  getTooltip: tooltip,
+  onClick: (i) => {
+    if (!i.object) { return; }
+    const id = i.layer.id;
+    if (id === "veh") select("veh", i.object[0]);
+    else if (id === "tls" || id === "sig") select("tls", i.object.id);
+    else if (id === "stops") select("stop", i.object[0]);
+  },
+});
+map.addControl(overlay);
+map.on("dragstart", () => { if (follow) { follow = false; renderCard(); } });
+map.on("zoomend", () => render());
+
+function tooltip({ object, layer }) {
+  if (!object) return null;
+  const s = { style: { background: "#191919", color: "#fff", borderRadius: "8px", fontSize: "12px", padding: "6px 9px" } };
+  if (layer.id === "veh") {
+    const [id, , , , v, k] = object;
+    return { ...s, html: `<b>${esc(id)}</b><br>${KIND[k]?.n ?? "Vehicle"} · ${(v * 3.6).toFixed(0)} km/h` };
+  }
+  if (layer.id === "tls" || layer.id === "sig") return { ...s, html: `🚦 <b>${esc(object.id)}</b><br>Traffic light · click to control` };
+  if (layer.id === "stops") return { ...s, html: `🚏 <b>Stop ${esc(object[0])}</b>${object[4] ? " · " + esc(object[4]) : ""}<br>${esc(object[3] || "")}` };
+  if (layer.id === "roads") return { ...s, html: `Edge <b>${esc(object.id)}</b><br>${object.cls} · ${object.lanes} lane${object.lanes > 1 ? "s" : ""}` };
+  return null;
+}
+
+function vehPos(d) { return toLL(d[1], d[2]); }
+function findVeh(id) { if (!st) return null; for (const v of st.vehicles) if (v[0] === id) return v; return null; }
+
+function render() {
+  if (!net) return;
+  const z = map.getZoom(), dark = isDark(), L = [];
+  const selVeh = sel?.kind === "veh" ? sel.id : null, selTls = sel?.kind === "tls" ? sel.id : null;
+  L.push(new deck.PathLayer({
+    id: "roads", data: net.roads, visible: show.roads, pickable: z >= 14,
+    getPath: d => d.path, getColor: d => [...(ROAD[d.cls] || ROAD.road)[dark ? 1 : 0], basemap === "none" ? 255 : 170],
+    getWidth: d => Math.max(3, d.lanes * 3.2), widthUnits: "meters", widthMinPixels: 1, widthMaxPixels: 30,
+    capRounded: true, jointRounded: true, updateTriggers: { getColor: [dark, basemap] },
+  }));
+  if (sel?.kind === "veh" && showRoute && info?.route && info.id === sel.id) {
+    const done = [], todo = [];
+    info.route.forEach((e, i) => { const p = edgeById.get(e)?.path; if (p) (i < info.routeIdx ? done : todo).push(...p); });
+    L.push(new deck.PathLayer({
+      id: "route", data: [{ p: done, c: [140, 140, 160, 160] }, { p: todo, c: [226, 77, 139, 220] }],
+      getPath: d => d.p, getColor: d => d.c, getWidth: 7, widthUnits: "meters", widthMinPixels: 4, capRounded: true, jointRounded: true,
+    }));
+  }
+  if (show.heat && st) {
+    L.push(new deck.HeatmapLayer({
+      id: "heat", data: st.vehicles.filter(v => v[4] < 2), getPosition: vehPos, getWeight: 1,
+      radiusPixels: 35, intensity: 1.2, threshold: 0.04,
+      colorRange: [[255, 237, 160], [254, 217, 118], [254, 178, 76], [253, 141, 60], [240, 59, 32], [189, 0, 38]],
+    }));
+  }
+  if (show.tls) {
+    const state = st?.tls || {};
+    L.push(new deck.ScatterplotLayer({
+      id: "sig", data: sigList, visible: z >= 13.5, pickable: true,
+      getPosition: d => d.p, getRadius: 1.7, radiusUnits: "meters", radiusMinPixels: 2, radiusMaxPixels: 7,
+      getFillColor: d => {
+        const s = state[d.id]; if (!s) return [134, 142, 150];
+        let best = "O"; for (const i of d.idx) { const ch = s[i]; if (ch && SIG_RANK.indexOf(ch) < SIG_RANK.indexOf(best)) best = ch; }
+        return SIG[best] || [134, 142, 150];
+      },
+      stroked: true, getLineColor: [25, 25, 25, 200], lineWidthUnits: "pixels", getLineWidth: 1,
+      updateTriggers: { getFillColor: st?.time },
+    }));
+    L.push(new deck.ScatterplotLayer({
+      id: "tls", data: tlsList, pickable: true,
+      getPosition: d => d.p, getRadius: d => d.id === selTls ? 22 : 13, radiusUnits: "meters", radiusMinPixels: z >= 14 ? 4 : 3, radiusMaxPixels: 30,
+      filled: true, getFillColor: d => d.id === selTls ? [226, 77, 139, 90] : [40, 30, 80, z >= 15 ? 40 : 70],
+      stroked: true, getLineColor: d => d.id === selTls ? [226, 77, 139] : [106, 76, 226, z >= 14 ? 255 : 170], lineWidthUnits: "pixels",
+      getLineWidth: d => d.id === selTls ? 3 : 1.5, updateTriggers: { getRadius: selTls, getFillColor: [selTls, z >= 15], getLineColor: [selTls, z >= 14], getLineWidth: selTls },
+    }));
+  }
+  if (show.stops) L.push(new deck.IconLayer({
+    id: "stops", data: net.stops, visible: z >= 13.5, pickable: true,
+    iconAtlas: ATLAS.url, iconMapping: ATLAS.mapping, getIcon: () => "stop",
+    getPosition: d => toLL(d[1], d[2]), getSize: z >= 15 ? 22 : 15, sizeUnits: "pixels",
+  }));
+  if (show.vehicles && st) {
+    const common = {
+      data: st.vehicles, iconAtlas: ATLAS.url, iconMapping: ATLAS.mapping, billboard: false,
+      getPosition: vehPos, getAngle: d => -d[3], getSize: d => (KIND[d[5]] || KIND[0]).m,
+      sizeUnits: "meters", sizeMinPixels: 6, sizeMaxPixels: 70,
+    };
+    L.push(new deck.IconLayer({ ...common, id: "veh-o", getIcon: d => (KIND[d[5]] || KIND[0]).i + "_o",
+      getColor: d => d[0] === selVeh ? [226, 77, 139] : dark ? [255, 255, 255, 200] : [25, 25, 35, 200],
+      updateTriggers: { getColor: [selVeh, dark] } }));
+    L.push(new deck.IconLayer({ ...common, id: "veh", pickable: true, getIcon: d => (KIND[d[5]] || KIND[0]).i,
+      getColor: d => speedColor(d[4]) }));
+  }
+  if (selVeh) {
+    const v = findVeh(selVeh);
+    if (v) L.push(new deck.ScatterplotLayer({
+      id: "selring", data: [v], getPosition: vehPos, getRadius: 16, radiusUnits: "meters", radiusMinPixels: 14,
+      filled: false, stroked: true, getLineColor: [226, 77, 139], lineWidthUnits: "pixels", getLineWidth: 3,
+    }));
+  }
+  overlay.setProps({ layers: L });
+}
+
+// ---------------------------------------------------------------- network
+async function loadNetwork() {
+  const n = await (await fetch("/api/network")).json();
+  const g = n.geo;
+  toLL = (x, y) => {
+    const u = (x - g.x0) / g.s, v = (y - g.y0) / g.s, t = [1, u, v, u * u, u * v, v * v];
+    let lo = 0, la = 0; for (let i = 0; i < 6; i++) { lo += g.lon[i] * t[i]; la += g.lat[i] * t[i]; }
+    return [lo, la];
+  };
+  n.roads = n.edges.map(([id, cls, lanes, xy]) => {
+    const path = []; for (let i = 0; i < xy.length; i += 2) path.push(toLL(xy[i], xy[i + 1]));
+    const r = { id, cls, lanes, path }; edgeById.set(id, r); return r;
+  });
+  for (const s of n.stops) stopById.set(s[0], s);
+  tlsList = Object.entries(n.tls).map(([id, t]) => ({ id, p: toLL(...t.c) }));
+  sigList = Object.entries(n.tls).flatMap(([id, t]) => t.sig.map(([x, y, idx]) => ({ id, p: toLL(x, y), idx })));
+  net = n;
+  const [x0, y0, x1, y1] = n.bbox;
+  if (!location.hash) map.fitBounds([toLL(x0, y0), toLL(x1, y1)], { padding: { top: 30, bottom: 30, right: 30, left: innerWidth > 760 ? 370 : 30 }, duration: 0 });
+  if (!g.real) { setBasemap("none"); $("scen").textContent = "Synthetic network (no geo-reference)"; }
+  render();
+}
+
+// ---------------------------------------------------------------- websocket
+function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+function setConn(cls, text) { $("conn").className = "pill " + cls; $("conn").lastChild.textContent = text; }
+let logTimer = 0;
+function log(msg) { $("log").textContent = msg; clearTimeout(logTimer); logTimer = setTimeout(() => $("log").textContent = "", 6000); }
+
+function connect() {
+  ws = new WebSocket((location.protocol === "https:" ? "wss://" : "ws://") + location.host + "/ws");
+  ws.onopen = () => { setConn("ok", "live"); if (sel) inspect(); };
+  ws.onclose = () => { setConn("bad", "reconnecting"); setTimeout(connect, 1000); };
+  ws.onmessage = e => {
+    const m = JSON.parse(e.data);
+    if (m.type === "error") return log(m.msg);
+    if (m.type === "status") return log(m.msg);
+    if (m.type === "inspect") { if (sel && m.kind === sel.kind && m.id === sel.id) { info = m; renderCard(); render(); } return; }
+    if (m.type !== "state") return;
+    onState(m);
+  };
+}
+
+function onState(m) {
+  if (st && m.time < st.time) hist.length = 0; // reset
+  st = m;
+  const n = m.vehicles.length; let sum = 0, stopped = 0;
+  for (const v of m.vehicles) { sum += v[4]; if (v[4] < 0.1) stopped++; }
+  const vmean = n ? sum / n * 3.6 : 0;
+  $("time").textContent = `t = ${m.time.toFixed(0)} s`;
+  const h = Math.floor(m.time / 3600) % 24, mi = Math.floor(m.time / 60) % 60, se = Math.floor(m.time) % 60;
+  $("clock").textContent = `${String(h).padStart(2, "0")}:${String(mi).padStart(2, "0")}:${String(se).padStart(2, "0")}`;
+  $("nveh").textContent = n.toLocaleString();
+  $("vmean").textContent = vmean.toFixed(1);
+  $("nstop").textContent = stopped.toLocaleString();
+  $("pstop").textContent = `${n ? Math.round(stopped / n * 100) : 0} % of vehicles`;
+  document.querySelector(".b-play").classList.toggle("on", m.running);
+  if (document.activeElement !== $("delay")) { $("delay").value = m.delay; $("delayv").textContent = m.delay.toFixed(2) + " s"; }
+  if (m.scale !== undefined && document.activeElement !== $("scale")) { $("scale").value = m.scale; $("scalev").textContent = "×" + m.scale.toFixed(2); }
+  const last = hist[hist.length - 1];
+  if (!last || m.time > last.t) {
+    hist.push({ t: m.time, n, v: vmean });
+    if (hist.length > 1200) { for (let i = 1; i < hist.length; i++) hist.splice(i, 1); } // halve, keep span
+  }
+  drawCharts();
+  if (sel?.kind === "veh") {
+    const v = findVeh(sel.id);
+    if (v && follow && !map.isZooming()) map.easeTo({ center: vehPos(v), duration: 120, easing: t => t });
+    if (v) { const e = $("live-speed"); if (e) e.textContent = (v[4] * 3.6).toFixed(1) + " km/h"; }
+  }
+  render();
+}
+
+// ---------------------------------------------------------------- charts (one series each, hover crosshair)
+const charts = [
+  { cv: $("ch-n"), key: "n", color: "#257de0", fmt: v => Math.round(v).toLocaleString(), out: $("cnv"), hover: null },
+  { cv: $("ch-v"), key: "v", color: "#0aa02a", fmt: v => v.toFixed(1), out: $("cvv"), hover: null },
+];
+function clock(t) { const h = Math.floor(t / 3600) % 24, m = Math.floor(t / 60) % 60; return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`; }
+function drawCharts() {
+  for (const ch of charts) {
+    const cv = ch.cv, dpr = devicePixelRatio || 1, W = cv.clientWidth, H = cv.clientHeight;
+    if (cv.width !== W * dpr) { cv.width = W * dpr; cv.height = H * dpr; }
+    const c = cv.getContext("2d"); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+    const last = hist[hist.length - 1];
+    ch.out.textContent = last ? ch.fmt(last[ch.key]) : "";
+    if (hist.length < 2) { c.fillStyle = "#9aa0aa"; c.font = "11px system-ui"; c.fillText("waiting for data…", 4, H / 2 + 4); continue; }
+    const t0 = hist[0].t, t1 = last.t, max = Math.max(1, ...hist.map(p => p[ch.key])) * 1.1;
+    const X = t => 2 + (W - 4) * (t - t0) / (t1 - t0 || 1), Y = v => H - 3 - (H - 8) * v / max;
+    // baseline + area + line
+    c.strokeStyle = "#e6e8ef"; c.lineWidth = 1; c.beginPath(); c.moveTo(0, H - 2.5); c.lineTo(W, H - 2.5); c.stroke();
+    c.beginPath(); hist.forEach((p, i) => c[i ? "lineTo" : "moveTo"](X(p.t), Y(p[ch.key])));
+    c.lineTo(X(t1), H - 3); c.lineTo(X(t0), H - 3); c.closePath(); c.fillStyle = ch.color + "22"; c.fill();
+    c.beginPath(); hist.forEach((p, i) => c[i ? "lineTo" : "moveTo"](X(p.t), Y(p[ch.key])));
+    c.strokeStyle = ch.color; c.lineWidth = 2; c.lineJoin = "round"; c.stroke();
+    const tip = cv.parentElement.querySelector(".tip");
+    if (ch.hover != null) {
+      const tx = t0 + (t1 - t0) * Math.min(1, Math.max(0, (ch.hover - 2) / (W - 4)));
+      let p = hist[0]; for (const q of hist) { if (Math.abs(q.t - tx) < Math.abs(p.t - tx)) p = q; }
+      const x = X(p.t), y = Y(p[ch.key]);
+      c.strokeStyle = "#9aa0aa"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, 0); c.lineTo(x, H); c.stroke();
+      c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, 4, 0, 7); c.fill(); c.strokeStyle = ch.color; c.lineWidth = 2; c.stroke();
+      tip.style.display = "block"; tip.style.left = (x + 9) + "px"; tip.style.top = (y + 22) + "px";
+      tip.textContent = `${clock(p.t)} · ${ch.fmt(p[ch.key])}`;
+    } else tip.style.display = "none";
+  }
+}
+charts.forEach(ch => {
+  ch.cv.onmousemove = e => { ch.hover = e.offsetX; drawCharts(); };
+  ch.cv.onmouseleave = () => { ch.hover = null; drawCharts(); };
+});
+addEventListener("resize", drawCharts);
+
+// ---------------------------------------------------------------- selection
+let inspectTimer = 0;
+function inspect() { if (sel && sel.kind !== "stop") send({ cmd: "inspect", kind: sel.kind, id: sel.id }); }
+function select(kind, id, fly = false) {
+  sel = { kind, id }; info = null; follow = false;
+  clearInterval(inspectTimer); inspect(); inspectTimer = setInterval(inspect, 1000);
+  if (fly) {
+    let p = null;
+    if (kind === "veh") { const v = findVeh(id); if (v) p = vehPos(v); }
+    if (kind === "tls") p = tlsList.find(t => t.id === id)?.p;
+    if (kind === "stop") { const s = stopById.get(id); if (s) p = toLL(s[1], s[2]); }
+    if (p) {
+      map.flyTo({ center: p, zoom: Math.max(map.getZoom(), 17), speed: 1.8 });
+      // start following only once the flight lands (per-frame easeTo would cancel it)
+      if (kind === "veh") map.once("moveend", () => { if (sel?.kind === "veh" && sel.id === id) { follow = true; renderCard(); } });
+    }
+  }
+  renderCard(); render();
+}
+function clearSel() { sel = info = null; follow = false; clearInterval(inspectTimer); renderCard(); render(); }
+$("selx").onclick = clearSel;
+
+function kv(rows) { return `<div class="kv">${rows.map(([k, v]) => `<span>${k}</span><span title="${esc(v)}">${v}</span>`).join("")}</div>`; }
+function sigChips(s) { return `<span class="sigs">${[...s].map(ch => `<i style="background:rgb(${(SIG[ch] || SIG.o).join(",")})" title="${ch}"></i>`).join("")}</span>`; }
+
+function renderCard() {
+  const card = $("selcard"), body = $("selbody"), top = $("seltop");
+  $("selhint").style.display = sel ? "none" : "";
+  card.style.display = sel ? "block" : "none";
+  if (!sel) return;
+  if (sel.kind === "veh") {
+    top.style.background = "linear-gradient(120deg, #e24d8b, #9333ea)";
+    $("seltitle").textContent = "🚗 " + sel.id;
+    const v = findVeh(sel.id), d = info;
+    if (d?.gone) { body.innerHTML = `<div class="keys">This vehicle has left the network.</div>`; return; }
+    const rows = [["Speed", `<span id="live-speed">${v ? (v[4] * 3.6).toFixed(1) + " km/h" : "–"}</span>`]];
+    if (d) rows.push(["Speed limit", (d.allowed * 3.6).toFixed(0) + " km/h"], ["Type", esc(d.vtype)], ["Edge / lane", esc(d.lane)],
+      ["Waiting", `${d.wait.toFixed(0)} s (total ${d.accWait.toFixed(0)} s)`], ["Driven", (d.dist / 1000).toFixed(2) + " km"],
+      ["Departed", clock(d.depart)], ["CO₂", (d.co2 / 1000).toFixed(2) + " g/s"]);
+    const pct = d && d.route.length ? Math.round(d.routeIdx / Math.max(1, d.route.length - 1) * 100) : 0;
+    body.innerHTML = kv(rows) +
+      (d ? `<div class="prog"><div style="width:${pct}%"></div></div><div class="keys">Route: edge ${d.routeIdx + 1} of ${d.route.length}</div>` : "") +
+      `<div class="row">
+        <label class="tog"><input type="checkbox" id="c-follow" ${follow ? "checked" : ""}> Follow</label>
+        <label class="tog"><input type="checkbox" id="c-route" ${showRoute ? "checked" : ""}> Route</label>
+      </div>
+      <div class="row">
+        <input type="number" id="vkmh" min="0" step="5" placeholder="km/h">
+        <button class="mini" style="background:#6a4ce2" id="b-setv">Set speed</button>
+        <button class="mini" style="background:#ec4647" id="b-stopv">Stop</button>
+        <button class="mini" style="background:#0aa02a" id="b-relv">Release</button>
+      </div>`;
+    $("c-follow").onchange = e => { follow = e.target.checked; if (follow) { const v = findVeh(sel.id); if (v) map.jumpTo({ center: vehPos(v), zoom: Math.max(map.getZoom(), 16) }); } };
+    $("c-route").onchange = e => { showRoute = e.target.checked; render(); };
+    const sv = ms => send({ cmd: "vehicle_speed", id: sel.id, value: ms });
+    $("b-setv").onclick = () => { const k = parseFloat($("vkmh").value); if (k >= 0) sv(k / 3.6); };
+    $("b-stopv").onclick = () => sv(0);
+    $("b-relv").onclick = () => sv(-1);
+  } else if (sel.kind === "tls") {
+    top.style.background = "linear-gradient(120deg, #6a4ce2, #257de0)";
+    $("seltitle").textContent = "🚦 " + sel.id;
+    const d = info;
+    if (!d) { body.innerHTML = `<div class="keys">Loading…</div>`; return; }
+    if (d.gone) { body.innerHTML = `<div class="keys">Unknown traffic light.</div>`; return; }
+    body.innerHTML = kv([["Program", esc(d.program)], ["Phase", `${d.phase} of ${d.phases.length}`], ["Next switch", `in ${Math.max(0, d.nextSwitch).toFixed(0)} s`]]) +
+      `<div class="row">${sigChips(d.state)}</div>
+       <div class="keys" style="margin:8px 0 3px">Click a phase to switch to it:</div>` +
+      d.phases.map(([s, dur], i) => `<div class="phase ${i === d.phase ? "cur" : ""}" data-p="${i}"><span class="n">${i}</span>${sigChips(s)}<span class="dur">${dur.toFixed(0)} s</span></div>`).join("");
+    body.querySelectorAll(".phase").forEach(el => el.onclick = () => { send({ cmd: "tls_phase", id: sel.id, value: +el.dataset.p }); setTimeout(inspect, 150); });
+  } else if (sel.kind === "stop") {
+    top.style.background = "linear-gradient(120deg, #257de0, #00b894)";
+    const s = stopById.get(sel.id);
+    $("seltitle").textContent = "🚏 Stop " + sel.id;
+    body.innerHTML = s ? kv([["Name", esc(s[4] || "–")]]) + `<div class="row">${(s[3] || "").split(" ").filter(Boolean).map(l => `<span class="tag">${esc(l)}</span>`).join("") || "<span class='keys'>No lines listed</span>"}</div>` : "";
+  }
+}
+
+// ---------------------------------------------------------------- search
+let results = [], active = 0, nominatimSeq = 0;
+const KCOL = { veh: "#e24d8b", tls: "#6a4ce2", stop: "#257de0", edge: "#f47230", place: "#00b894" };
+const KLAB = { veh: "VEH", tls: "TLS", stop: "STOP", edge: "EDGE", place: "PLACE" };
+function localSearch(q) {
+  const out = [], ql = q.toLowerCase(), take = (arr, k, max, f) => {
+    const pre = [], sub = [];
+    for (const x of arr) { const s = f(x).toLowerCase(), i = s.indexOf(ql); if (i === 0) pre.push(x); else if (i > 0) sub.push(x); if (pre.length >= max) break; }
+    [...pre, ...sub].slice(0, max).forEach(x => out.push({ k, x }));
+  };
+  if (st) take(st.vehicles, "veh", 6, v => v[0]);
+  take(tlsList, "tls", 4, t => t.id);
+  take(net?.stops || [], "stop", 4, s => `${s[0]} ${s[3]} ${s[4]}`);
+  take(net?.roads || [], "edge", 3, e => e.id);
+  return out;
+}
+function showResults() {
+  const box = $("results");
+  if (!results.length) { box.classList.remove("open"); return; }
+  box.innerHTML = results.map((r, i) => {
+    let t = "", d = "";
+    if (r.k === "veh") { t = r.x[0]; d = (r.x[4] * 3.6).toFixed(0) + " km/h"; }
+    if (r.k === "tls") t = r.x.id;
+    if (r.k === "stop") { t = `Stop ${r.x[0]}${r.x[4] ? " · " + r.x[4] : ""}`; d = r.x[3]; }
+    if (r.k === "edge") { t = r.x.id; d = r.x.cls; }
+    if (r.k === "place") { t = r.x.display_name; }
+    if (r.k === "geo") { t = `Search places for “${r.x}”`; d = "Enter"; }
+    const k = r.k === "geo" ? "place" : r.k;
+    return `<div class="res ${i === active ? "act" : ""}" data-i="${i}"><span class="k" style="background:${KCOL[k]}">${KLAB[k]}</span><span class="t">${esc(t)}</span><span class="d">${esc(d)}</span></div>`;
+  }).join("");
+  box.classList.add("open");
+  box.querySelectorAll(".res").forEach(el => el.onmousedown = e => { e.preventDefault(); pick(results[+el.dataset.i]); });
+}
+async function geocode(q) {
+  const seq = ++nominatimSeq, [x0, y0, x1, y1] = net.bbox, [w, s] = toLL(x0, y0), [e, n] = toLL(x1, y1);
+  results = [{ k: "geo", x: q }]; showResults();
+  $("results").firstChild.querySelector(".t").textContent = `Searching places for “${q}”…`;
+  try {
+    const r = await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&bounded=1&viewbox=${w},${n},${e},${s}&q=${encodeURIComponent(q)}`);
+    const js = await r.json(); if (seq !== nominatimSeq) return;
+    results = js.map(x => ({ k: "place", x })); active = 0;
+    if (!results.length) { results = []; log(`No place found for “${q}” inside the network area.`); }
+    showResults();
+  } catch { log("Place search needs internet access (OpenStreetMap Nominatim)."); results = []; showResults(); }
+}
+function pick(r) {
+  if (!r) return;
+  $("results").classList.remove("open");
+  if (r.k === "geo") return geocode(r.x);
+  $("q").blur();
+  if (r.k === "veh") select("veh", r.x[0], true);
+  if (r.k === "tls") select("tls", r.x.id, true);
+  if (r.k === "stop") select("stop", r.x[0], true);
+  if (r.k === "edge") {
+    const p = r.x.path, lo = p.map(q => q[0]), la = p.map(q => q[1]);
+    map.fitBounds([[Math.min(...lo), Math.min(...la)], [Math.max(...lo), Math.max(...la)]], { padding: 120, maxZoom: 18 });
+  }
+  if (r.k === "place") {
+    const b = r.x.boundingbox?.map(Number);
+    if (b) map.fitBounds([[b[2], b[0]], [b[3], b[1]]], { padding: 80, maxZoom: 17 });
+    else map.flyTo({ center: [+r.x.lon, +r.x.lat], zoom: 16 });
+  }
+}
+let searchT = 0;
+$("q").oninput = () => {
+  clearTimeout(searchT);
+  searchT = setTimeout(() => {
+    const q = $("q").value.trim(); active = 0;
+    results = q ? [...localSearch(q), ...(net?.geo.real ? [{ k: "geo", x: q }] : [])] : [];
+    showResults();
+  }, 100);
+};
+$("q").onkeydown = e => {
+  if (e.key === "ArrowDown") { active = Math.min(results.length - 1, active + 1); showResults(); e.preventDefault(); }
+  else if (e.key === "ArrowUp") { active = Math.max(0, active - 1); showResults(); e.preventDefault(); }
+  else if (e.key === "Enter") pick(results[active]);
+  else if (e.key === "Escape") { $("results").classList.remove("open"); $("q").blur(); }
+};
+$("q").onblur = () => setTimeout(() => $("results").classList.remove("open"), 150);
+$("q").onfocus = () => { if (results.length) showResults(); };
+
+// ---------------------------------------------------------------- controls
+document.querySelectorAll("[data-cmd]").forEach(b => b.onclick = () => {
+  if (b.dataset.cmd === "reset") clearSel();
+  send({ cmd: b.dataset.cmd });
+});
+$("delay").oninput = e => { $("delayv").textContent = (+e.target.value).toFixed(2) + " s"; send({ cmd: "delay", value: +e.target.value }); };
+$("delay").onchange = e => e.target.blur();
+$("scale").oninput = e => $("scalev").textContent = "×" + (+e.target.value).toFixed(2);
+$("scale").onchange = e => { send({ cmd: "scale", value: +e.target.value }); e.target.blur(); };
+
+const LAYERS = [["vehicles", "Vehicles", "var(--magenta)"], ["tls", "Traffic lights", "var(--violet)"], ["stops", "Bus stops", "var(--blue)"],
+                ["roads", "SUMO roads", "var(--orange)"], ["heat", "Congestion heat", "var(--red)"]];
+$("layers").innerHTML = LAYERS.map(([k, n, c]) => `<button class="chip ${show[k] ? "on" : ""}" data-l="${k}" style="--c:${c}"><i></i>${n}</button>`).join("");
+document.querySelectorAll(".chip").forEach(b => b.onclick = () => { show[b.dataset.l] = !show[b.dataset.l]; b.classList.toggle("on"); render(); });
+
+$("hide").onclick = () => { $("panel").classList.add("hidden"); };
+$("show").onclick = () => { $("panel").classList.remove("hidden"); };
+
+addEventListener("keydown", e => {
+  if (e.target.tagName === "INPUT" && e.target.type !== "checkbox" && e.target.type !== "range") return;
+  if (e.key === " ") { e.preventDefault(); send({ cmd: st?.running ? "pause" : "play" }); }
+  else if (e.key === "/") { e.preventDefault(); $("panel").classList.remove("hidden"); $("q").focus(); }
+  else if (e.key === "Escape") clearSel();
+  else if ((e.key === "f" || e.key === "F") && sel?.kind === "veh") { follow = !follow; renderCard(); }
+});
+
+setBasemap(basemap);
+useCarto();
+renderCard();
+loadNetwork().catch(err => log("Could not load network: " + err));
+connect();
+</script>
+</body>
+</html>

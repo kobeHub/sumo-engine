@@ -1,0 +1,25 @@
+# Overlay: run SUMO's native GUI (sumo-gui) on this host's X display, alongside
+# the web UI (which keeps working, and still drives play/pause/step over TraCI).
+#
+#   xhost +SI:localuser:root     # once per desktop login: let container root use X
+#   docker compose -f docker-compose.yml -f docker-compose.gui.yml up -d --build
+#
+# Back to headless: docker compose up -d  (without the overlay).
+# DISPLAY :0 is Xwayland in this host's GNOME session; override with GUI_DISPLAY.
+services:
+  sumo-ctl:
+    build:
+      args:
+        GUI: "1"
+    image: sumo-ctl:1.29-gui
+    # The GUI window goes away with the container; don't respawn it in a loop
+    # when no desktop session is logged in.
+    restart: "no"
+    environment:
+      SUMO_GUI: "1"
+      DISPLAY: ${GUI_DISPLAY:-:0}
+      # Xwayland on GNOME usually has no GPU passthrough into the container;
+      # set to 0 and add `devices: [/dev/dri]` to try hardware GL instead.
+      LIBGL_ALWAYS_SOFTWARE: ${LIBGL_ALWAYS_SOFTWARE:-1}
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw

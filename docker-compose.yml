@@ -1,0 +1,18 @@
+services:
+  sumo-ctl:
+    build: .
+    image: sumo-ctl:1.29
+    restart: unless-stopped
+    # Bind address is deliberate: this host has a public IP. Default publishes
+    # only on the Tailscale interface; set BIND_ADDR=0.0.0.0 to open it wider.
+    ports:
+      - "${BIND_ADDR:-100.88.54.29}:8090:8090"
+    # Scenario: LuST (Luxembourg, dua.actuated) via scenarios/lust.sumocfg.
+    # Set SUMO_CFG=/scenario/grid.sumocfg to go back to the built-in demo grid.
+    volumes:
+      - ./scenarios:/scenarios:ro
+    environment:
+      SUMO_CFG: ${SUMO_CFG:-/scenarios/lust.sumocfg}
+      # Optional: CARTO basemaps key for the web UI's Light/Dark maps. Put it in
+      # .env next to this file (CARTO_KEY=...); empty = OpenStreetMap tiles.
+      CARTO_KEY: ${CARTO_KEY:-}

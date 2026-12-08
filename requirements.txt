@@ -1,0 +1,5 @@
+eclipse-sumo==1.29.0
+traci==1.29.0
+sumolib==1.29.0
+fastapi==0.115.*
+uvicorn[standard]==0.32.*
