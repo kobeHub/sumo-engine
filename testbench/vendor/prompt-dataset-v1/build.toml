@@ -1,0 +1,49 @@
+# Build configuration of the prompt dataset, version 1. build_dataset.py reads every parameter from here.
+# Paths are relative to this file. Values marked "assumed, D<n>" wait for that row of 02-scope/decisions.md.
+
+[dataset]
+name = "prompt-dataset"
+version = "1"
+date = "2026-12-09"                  # written into the manifest; not read from the clock, so two builds are identical
+
+[inputs]
+folder = "../../02-scope/reports/2026-12-09-prompt-categories-sources/copied-from-engine-host"
+checksums = "../../02-scope/reports/2026-12-09-prompt-categories-sources/copied-at.txt"
+net = "cell.net.xml"                 # lane lengths, speed limits, lane shapes, connections
+net_tables = "cell-net-tables.json"  # the 847 car road pieces: name, type, end junctions
+inside = "edges-inside-cell.txt"     # the 251 road pieces inside the cell (assumed, D32)
+baseline_run = "vehroute.xml"        # the plain run: route and exit times of every car
+sumo_config = "cell.sumocfg"         # the simulation seed and the time window
+build_info = "build-info.json"       # centre and radius of the cell
+
+[static]
+templates = "templates.json"
+calls = "calls.json"
+reply_fields = "reply_fields.json"
+
+[baseline]
+run_id = "runs/best-congested-cell-fourth-disc/plain-run-1"   # copied-at.txt
+car_type = "DefaultVehicle"          # every car trip of the cell (2026-12-09 check output, Section 2); bus trips never ask
+
+[requests]
+# Request window: the peak hour, as for the engine trial's askers (congested-cell-scenario-fourth-disc.toml:
+# peak_begin_s, peak_end_s). Assumed, D26.
+window_begin_s = 50400
+window_end_s = 54000
+# Number of requests per category and request moment. Assumed, D26 (a balanced set). One line to change.
+per_category_and_moment = 20
+# Seed of every draw of this build. The simulation seed is read from the SUMO configuration.
+draw_seed = 20261209
+
+[fields]
+# Longest time from a request to the planned departure. Assumed, D27; no source gives a value.
+max_lead_s = 600
+# Category 1: share of requests whose {road} is drawn from the asker's own way. Assumed, D26.
+own_way_share = 0.5
+# Category 1, the other draw: road classes of the main streets (01-state-of-a-named-road.md, Section 3).
+main_street_types = ["highway.primary", "highway.secondary", "highway.tertiary"]
+# Destination of a trip that leaves the cell: the road piece reached this far beyond the border (D21, the engine
+# trial's just_outside_m).
+beyond_border_m = 500.0
+# Two road pieces continue one street when their headings differ by at most this angle (assumed, D34).
+same_street_max_turn_deg = 60.0

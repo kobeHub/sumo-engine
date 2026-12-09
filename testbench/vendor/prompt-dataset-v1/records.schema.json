@@ -1,0 +1,474 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "One line of records.jsonl",
+  "description": "The hidden record of one request, read only by the test bench, which runs the scoring program (02-scope/03-Prompt-specs/00-README.md, Section 3.3). Version 1 holds the parts written at the request. The parts written during and after a run are listed at the end as 'added by the test bench' and are absent in version 1. Road pieces, junctions and vehicles carry their ids in SUMO.",
+  "type": "object",
+  "properties": {
+    "prompt_id": {
+      "type": "string",
+      "description": "joins the record to its line in requests.jsonl"
+    },
+    "identity": {
+      "type": "object",
+      "properties": {
+        "dataset_version": {
+          "type": "string"
+        },
+        "run_id": {
+          "type": "string",
+          "description": "the run whose state drew the request; in version 1 the baseline run"
+        },
+        "simulation_seed": {
+          "type": "integer",
+          "description": "the SUMO seed of that run"
+        },
+        "draw_seed": {
+          "type": "integer",
+          "description": "the seed of the draws (build.toml); each category and moment draws with its own seed derived from it"
+        },
+        "category": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "user request",
+            "DT plan notice",
+            "DT watch trigger"
+          ]
+        },
+        "request_moment": {
+          "type": "string",
+          "enum": [
+            "before departure",
+            "on the way",
+            "waiting in a queue"
+          ]
+        }
+      },
+      "required": [
+        "dataset_version",
+        "run_id",
+        "simulation_seed",
+        "draw_seed",
+        "category",
+        "mode",
+        "request_moment"
+      ],
+      "additionalProperties": false
+    },
+    "wording": {
+      "type": "object",
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "description": "an id of templates.json"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "each field of the template with the words put in"
+        },
+        "text": {
+          "type": "string",
+          "description": "the text as sent; equal to request_text"
+        }
+      },
+      "required": [
+        "template_id",
+        "fields",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "asker": {
+      "type": "object",
+      "properties": {
+        "vehicle_id": {
+          "type": "string",
+          "description": "the car in SUMO"
+        },
+        "user_state": {
+          "type": "string",
+          "enum": [
+            "parked before a trip",
+            "driving",
+            "standing"
+          ]
+        },
+        "request_time_s": {
+          "type": "integer"
+        },
+        "road_piece": {
+          "type": "string",
+          "description": "the road piece the car is on or parked on at the request"
+        },
+        "route_index": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "the place of that piece in the car's route"
+        },
+        "device_context": {
+          "type": "object",
+          "description": "the device context as sent; equal to the one in requests.jsonl"
+        }
+      },
+      "required": [
+        "vehicle_id",
+        "user_state",
+        "request_time_s",
+        "road_piece",
+        "route_index",
+        "device_context"
+      ],
+      "additionalProperties": false
+    },
+    "intent": {
+      "$ref": "#/$defs/intent"
+    },
+    "deadline": {
+      "type": "object",
+      "description": "D22. Before a trip: the planned departure. On the way: the moment the car reaches the last junction where the answer can still be used, or leaves the cell, whichever comes first.",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "enum": [
+            "planned departure",
+            "the car enters the named street",
+            "the car reaches the named point",
+            "the car reaches its destination",
+            "the car leaves the cell",
+            "the car ends its trip",
+            "the car passes the end of the road piece it stood on",
+            "the last junction with a way round"
+          ]
+        },
+        "junction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "the deadline junction; null before a trip"
+        },
+        "road_piece": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "the road piece whose end is the deadline junction; null before a trip"
+        },
+        "moment_in_baseline_s": {
+          "type": "integer",
+          "description": "when that happens in the run the request was drawn on; in version 1 the baseline run"
+        },
+        "estimate_at_request_s": {
+          "type": "integer",
+          "description": "added by the test bench: the engine's estimate at the request, from the true state of that second"
+        },
+        "true_moment_s": {
+          "type": "integer",
+          "description": "added by the test bench: when it happened in the run that served the request"
+        },
+        "met": {
+          "type": "boolean",
+          "description": "added by the test bench: whether the answer was delivered before the true moment"
+        }
+      },
+      "required": [
+        "rule",
+        "junction",
+        "road_piece",
+        "moment_in_baseline_s"
+      ],
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ids of the events that make the request eligible (categories 6, 7, 8); empty in version 1"
+    },
+    "draw_record": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/draw"
+      },
+      "minItems": 1
+    },
+    "workflow": {
+      "description": "added by the test bench: delivery time; every LLM call and call, with tokens and replies"
+    },
+    "reply": {
+      "description": "added by the test bench: the typed fields of the reply call, and the text"
+    },
+    "references": {
+      "description": "added by the test bench: the best answer under the true state at delivery, under the DT state at delivery, under the plain map, and under the true state a set age before delivery"
+    },
+    "labels": {
+      "description": "added by the test bench: 'the state makes no difference'; 'the age makes no difference'"
+    },
+    "adoption": {
+      "description": "added by the test bench: the seeded draw and its outcome; the realised travel time and arrival"
+    },
+    "scores": {
+      "description": "added by the test bench: the category's scores"
+    }
+  },
+  "required": [
+    "prompt_id",
+    "identity",
+    "wording",
+    "asker",
+    "intent",
+    "deadline",
+    "events",
+    "draw_record"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "pieces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "draw": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "type": "string",
+          "description": "the field or choice drawn"
+        },
+        "rule": {
+          "type": "string",
+          "description": "the rule, in words"
+        },
+        "from": {
+          "type": "string",
+          "description": "the state it was drawn from: scenario files, baseline run, the run itself, or a seeded draw"
+        },
+        "values": {
+          "type": "object",
+          "description": "what the rule saw and what it drew"
+        },
+        "stand_in": {
+          "type": "string",
+          "description": "present when the field rests on a stand-in that the engine must re-check"
+        },
+        "recheck_by_engine": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "field",
+        "rule",
+        "from",
+        "values",
+        "recheck_by_engine"
+      ],
+      "additionalProperties": false
+    },
+    "departure": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "type": "string",
+          "enum": [
+            "planned departure",
+            "now: the request time",
+            "now: the car is on its way"
+          ]
+        },
+        "time_s": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "rule",
+        "time_s"
+      ],
+      "additionalProperties": false
+    },
+    "intent": {
+      "type": "object",
+      "description": "The category's fields in engine terms. Which keys a category uses is given per key; check_dataset.py enforces the keys of categories 1, 3, 4 and 5.",
+      "properties": {
+        "street": {
+          "type": "string",
+          "description": "1: the asked street"
+        },
+        "asked": {
+          "type": "object",
+          "description": "1: the asked part of the street",
+          "properties": {
+            "part": {
+              "type": "string",
+              "enum": [
+                "the whole street inside the cell, both directions",
+                "one direction of the street inside the cell",
+                "one section of the street, in the drawn direction",
+                "the street ahead on the device's way inside the cell"
+              ]
+            },
+            "towards": {
+              "type": "string"
+            },
+            "from_cross": {
+              "type": "string"
+            },
+            "to_cross": {
+              "type": "string"
+            },
+            "from_junction": {
+              "type": "string"
+            },
+            "to_junction": {
+              "type": "string"
+            },
+            "road_pieces": {
+              "$ref": "#/$defs/pieces"
+            }
+          },
+          "required": [
+            "part",
+            "road_pieces"
+          ],
+          "additionalProperties": false
+        },
+        "street_on_the_way_ahead": {
+          "type": "boolean",
+          "description": "1: the asked street lies on the asker's way ahead inside the cell"
+        },
+        "way": {
+          "$ref": "#/$defs/pieces",
+          "description": "1, 3 (6, 8): the device's way, from the car's road piece to the destination"
+        },
+        "origin_road_piece": {
+          "type": "string",
+          "description": "3, 4, 5 (7): where the way starts"
+        },
+        "destination_road_piece": {
+          "type": "string",
+          "description": "1, 3, 4, 5 (6, 7, 8): the destination (D21)"
+        },
+        "departure": {
+          "$ref": "#/$defs/departure",
+          "description": "3, 4, 5 (7)"
+        },
+        "target": {
+          "type": "object",
+          "description": "3: what the user asks the time to",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "destination",
+                "point"
+              ]
+            },
+            "junction": {
+              "type": "string"
+            },
+            "road_piece": {
+              "type": "string"
+            },
+            "route_index": {
+              "type": "integer"
+            },
+            "name": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "road_piece",
+            "route_index",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "by_time_s": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "3 (8): the user's appointment, or null"
+        },
+        "constraint": {
+          "type": "object",
+          "description": "5: one constraint",
+          "properties": {
+            "kind": {
+              "type": "string",
+              "enum": [
+                "avoid",
+                "pass along",
+                "arrive by"
+              ]
+            },
+            "street": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "road_pieces": {
+              "$ref": "#/$defs/pieces",
+              "description": "every car road piece of the street in the cell's network"
+            },
+            "time_s": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "kind",
+            "street",
+            "road_pieces",
+            "time_s"
+          ],
+          "additionalProperties": false
+        },
+        "standing_for_s": {
+          "type": "integer",
+          "description": "2: the asker's halting time at the request (added by the test bench)"
+        },
+        "current_street": {
+          "type": "string",
+          "description": "6: the street the car is on (added by the test bench)"
+        },
+        "road_claim": {
+          "type": "object",
+          "description": "6: the claimed street, its road pieces, and whether the claim is true (added by the test bench)"
+        },
+        "plan": {
+          "type": "object",
+          "description": "7: the earlier request's prompt id, way id and road pieces (added by the test bench)"
+        },
+        "plan_street": {
+          "type": "string",
+          "description": "7: the street of the plan named in the wording (added by the test bench)"
+        },
+        "level": {
+          "type": "object",
+          "description": "8: the level, stated or default (assumed, D30) (added by the test bench)"
+        },
+        "watch": {
+          "type": "object",
+          "description": "8: the watch id and the watched way (added by the test bench)"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

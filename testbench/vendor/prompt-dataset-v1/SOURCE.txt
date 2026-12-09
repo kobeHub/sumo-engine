@@ -1,0 +1,13 @@
+Copied from the paper repository, branch prompt-specification, commit 406c9f5 (2026-12-09), folder 09-datasets/prompt-dataset-v1/, on 2026-12-09. Not edited. The test bench imports the naming rules (D34) and the trip rules from build_dataset.py and replays requests.jsonl with records.jsonl.
+
+sha256:
+0553c7f090fa9f37334690aedb136da47755569f0f88b3709dd76762686ac050  build_dataset.py
+d3fda47f8e2237267b2054dbf6c23f4f9c04a90e4d71b33f473a30fc9658f178  build.toml
+147813880a197163a1bc76164d77537766c46bb28d32c19163acf2e673b67fba  templates.json
+9bdd5605391ac911d2fc87f9697332090e969b9bdfc6609a4e6d6180abbce2b4  reply_fields.json
+d0f10032bd476df7d8a1537cab35449bcd4923b293151a3b6f12f4eb3cdc4ff7  calls.json
+474c25f9d1896f5a598a45d2774cfe3a3b2b23f6a9161dc8a96798fbc56c7ac6  requests.schema.json
+5f97c7fea30e6d61b11df4ff3af37420c2d09c547bd12c94b37610d97a14cf4e  records.schema.json
+8180bc358a88387e76d2d81acd3e654fcf7a27595360c38af8cfa48582feef54  requests.jsonl
+a5e1c3082c53ab63c698a001ff9b8939ad3c3ae6a8587f9894d39e7f6896cdb9  records.jsonl
+0945cc592e9c55fc1ef71b40f7e2dbd6dfbf9273ac949a4b413a1b30f50d8fe4  manifest.json

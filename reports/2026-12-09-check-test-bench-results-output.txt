@@ -1,0 +1,89 @@
+The rule for 'inside the cell'
+  test bench (edges-inside-cell.txt, any point within 700 m, assumed D32): 251 car road pieces
+  engine checks up to 2026-12-08 (tools/cell_model.py, point at half length): 221 car road pieces; in both 221, only in the list 30, only at half length 0
+
+Step 2. State of a named road, replayed from prompt dataset version 1 (runs/test-bench/road-state-replay)
+  requests replayed: 40 ({'before departure': 20, 'on the way': 20}); replies: 40; replies not in the reply format: 0
+  device context computed live at the request against the one sent in version 1: {'equal': 39, 'differs': 1}
+    01-on-the-way-007: version 1 {'street': None, 'towards': 'Landsberger Allee', 'from': 'Petersburger Straße'} (road piece 458998067#0), live {'street': 'Petersburger Straße', 'towards': None, 'from': 'Kochhannstraße'}; request second 51699, exit time of the previous piece in plain-run-1 51699
+  deadlines on the way: true moment in this run equals moment_in_baseline_s of records.jsonl: 20 of 20
+  before departure: version 1's planned departure (the baseline departure) minus the route file's departure: Counter({0: 16, 4: 1, 9: 1, 3: 1, 1: 1}) (s: count); met or missed changes for 0 of 20 with the route file's value
+  deadlines met 37, missed 3 (test double: answer test_double/configs/road-state.toml)
+    before departure: met 19 of 20; time from request to deadline: n 20, median 252.5, min 6, max 560, mean 306.4
+    on the way: met 18 of 20; time from request to deadline: n 20, median 96.5, min 27, max 315, mean 109.5
+  scored: 38 of 40; not scored: [('01-on-the-way-007', 'no section by the naming rule (D34): nothing to score'), ('01-on-the-way-012', 'no section by the naming rule (D34): nothing to score')]
+  share of the asked road pieces that lie in a section of D34 (the rest is not scored): n 40, median 0.954545, min 0, max 1, mean 0.8
+  F1 of the test double's facts: n 38, median 0.975, min 0.625, max 1, mean 0.9; F1 = 1: 19
+  queue error, mean absolute per request (m): n 38, median 0, min 0, max 32.5, mean 3.1
+  text agrees with the typed fields: 38 of 38
+  labels (state makes no difference, age makes no difference): {(True, True): 16, (False, False): 14, (False, True): 5, (True, False): 3}
+  F1 of the reference 'plain_map' against the truth at delivery: n 38, median 0.975, min 0.5, max 1, mean 0.9
+  F1 of the reference 'true_600s_before' against the truth at delivery: n 38, median 1, min 0.75, max 1, mean 1.0
+  F1 of the reference 'dt_knowledge' against the truth at delivery: n 38, median 0.975, min 0.625, max 1, mean 0.9
+  true state words of the asked sections at delivery: {'free': 139, 'slow': 9, 'jammed': 3}; with a queue: 32 of 151
+  state word of the DT-knowledge reference (the double's one-second pull) against the truth (90 s mean): {('free', 'free'): 124, ('slow', 'free'): 9, ('free', 'slow'): 4, ('jammed', 'free'): 6, ('jammed', 'slow'): 3, ('jammed', 'jammed'): 3, ('slow', 'slow'): 2}
+
+Step 3. A closure ahead on the way: runs/test-bench/closure-ahead (test double: test_double/configs/closure-ahead.toml)
+  closures: 8; durations (s): n 8, median 944, min 616, max 1134, mean 898.0; streets: {'Landsberger Allee': 3, 'Conrad-Blenkle-Straße': 1, 'Storkower Straße': 1, 'Syringenweg': 1, 'Danziger Straße': 2}
+  requests drawn in the run: 32 = 24 with a closure on the way + 8 controls; moments with no eligible car: 8 ({'closure-04': 4, 'closure-06': 4})
+  eligible cars at the drawn moments: n 32, median 35.5, min 1, max 595, mean 97.5
+  templates: {'06-1': 5, '06-2': 7, '06-3': 7, '06-4': 5, '06-5': 4, '06-6': 4}; claims true/false: {False: 2, True: 6}
+  deadline rules: {'the car leaves the cell': 8, 'the last junction with a way round': 24}
+  time from request to the true deadline (s): n 32, median 147.5, min 13, max 1153, mean 305.8
+  estimate at the request minus the true moment (s): n 32, median -61.5, min -826, max 116, mean -170.9
+  deadlines met 28, missed 4
+  adoption outcomes: {'adopted: keep my way, nothing written': 4, 'not adopted: the answer is late': 4, 'not adopted: the way starts on a road piece the car has passed or is not on its route': 5, 'not adopted: the way cannot be written into SUMO': 3, 'not adopted: the draw': 10, "adopted: route replaced from the car's current road piece": 6}
+  joinable 26 of 32; valid 16; failures: {'the way starts on a road piece the car has passed or is not on its route': 6}
+  why not valid: {'the way does not end at the destination': 3, 'the way crosses a road piece closed at delivery': 7}
+  gap to the best way under the true state at delivery, valid ways (s): n 16, median 0.15, min 0, max 571.3, mean 86.8
+  facts F1: n 32, median 1, min 0, max 1, mean 0.8; claims handled: {True: 6, False: 2}
+  labels (state, age makes no difference): {True: 9, False: 23}, {True: 7, False: 25}
+  realised time from the request to leaving the destination piece (s), adopted a new way: n 3, median 1309, min 415, max 1655, mean 1126.3
+    the others with a closure on the way: n 19, median 955, min 293, max 1244, mean 898.5; controls: n 8, median 311, min 134, max 1309, mean 487.8
+  destination piece not reached by the end of the run: 3
+
+Step 3. A closure ahead on the way: runs/test-bench/closure-ahead-keep-my-way (test double: test_double/configs/closure-ahead-keep.toml)
+  closures: 8; durations (s): n 8, median 944, min 616, max 1134, mean 898.0; streets: {'Landsberger Allee': 3, 'Conrad-Blenkle-Straße': 1, 'Storkower Straße': 1, 'Syringenweg': 1, 'Danziger Straße': 2}
+  requests drawn in the run: 32 = 24 with a closure on the way + 8 controls; moments with no eligible car: 8 ({'closure-04': 4, 'closure-06': 4})
+  eligible cars at the drawn moments: n 32, median 34, min 1, max 602, mean 96.9
+  templates: {'06-1': 5, '06-2': 7, '06-3': 7, '06-4': 4, '06-5': 4, '06-6': 5}; claims true/false: {False: 3, True: 6}
+  deadline rules: {'the car leaves the cell': 7, 'the last junction with a way round': 24, 'the car ends its trip': 1}
+  time from request to the true deadline (s): n 32, median 196, min 12, max 1505, mean 334.3
+  estimate at the request minus the true moment (s): n 32, median -46, min -1009, max 153, mean -197.2
+  deadlines met 27, missed 5
+  adoption outcomes: {'adopted: keep my way, nothing written': 14, 'not adopted: the answer is late': 5, 'not adopted: the draw': 13}
+  joinable 32 of 32; valid 11; failures: {}
+  why not valid: {'the way crosses a road piece closed at delivery': 21}
+  gap to the best way under the true state at delivery, valid ways (s): n 11, median 0, min 0, max 187.4, mean 50.7
+  facts F1: n 32, median 1, min 0, max 1, mean 0.8; claims handled: {True: 6, False: 3}
+  labels (state, age makes no difference): {True: 6, False: 26}, {True: 4, False: 28}
+  realised time from the request to leaving the destination piece (s), adopted a new way: none
+    the others with a closure on the way: n 21, median 955, min 292, max 1974, mean 990.9; controls: n 8, median 367, min 134, max 1505, mean 619.8
+  destination piece not reached by the end of the run: 3
+
+Teleporting after 120 s (time-to-teleport of cell.sumocfg) and the queue before a closure
+  null-run: {'inserted': 22112, 'running_at_end': 690, 'waiting_at_end': 12, 'teleports': 3, 'jam': 0, 'yield': 3, 'wrong_lane': 0, 'mean_duration_s': 219.27, 'mean_time_loss_s': 74.14}
+  closure-ahead: {'inserted': 22019, 'running_at_end': 1037, 'waiting_at_end': 89, 'teleports': 331, 'jam': 122, 'yield': 115, 'wrong_lane': 93, 'mean_duration_s': 287.51, 'mean_time_loss_s': 142.01}
+  closure-ahead-teleport-off-diagnostic: {'inserted': 21889, 'running_at_end': 1234, 'waiting_at_end': 219, 'teleports': 0, 'jam': 0, 'yield': 0, 'wrong_lane': 0, 'mean_duration_s': 295.23, 'mean_time_loss_s': 151.62}
+  closure-ahead:
+    lane permissions in SUMO at start_s, start_s+1, end_s, end_s+1 as the schedule expects (closed for start_s < t <= end_s): 32 of 32 checks
+    closure-01 Landsberger Allee 50511-51529 (1018 s): teleports from the pieces before it 26; longest jam before it max 84 m, mean 81 m; halting cars on them max 36, mean 30.0
+    closure-02 Conrad-Blenkle-Straße 50795-51721 (926 s): teleports from the pieces before it 10; longest jam before it max 159 m, mean 53 m; halting cars on them max 92, mean 20.8
+    closure-03 Landsberger Allee 50893-51855 (962 s): teleports from the pieces before it 21; longest jam before it max 276 m, mean 199 m; halting cars on them max 118, mean 76.5
+    closure-04 Storkower Straße 51623-52757 (1134 s): teleports from the pieces before it 26; longest jam before it max 82 m, mean 42 m; halting cars on them max 45, mean 17.8
+    closure-05 Syringenweg 51735-52642 (907 s): teleports from the pieces before it 0; longest jam before it max 5 m, mean 0 m; halting cars on them max 1, mean 0.0
+    closure-06 Danziger Straße 52211-52827 (616 s): teleports from the pieces before it 8; longest jam before it max 154 m, mean 124 m; halting cars on them max 44, mean 33.9
+    closure-07 Danziger Straße 52698-53681 (983 s): teleports from the pieces before it 2; longest jam before it max 44 m, mean 27 m; halting cars on them max 17, mean 7.0
+    closure-08 Landsberger Allee 53010-53648 (638 s): teleports from the pieces before it 4; longest jam before it max 85 m, mean 29 m; halting cars on them max 31, mean 7.4
+    teleports in the run 331: from a piece before an active closure 97
+  closure-ahead-teleport-off-diagnostic:
+    lane permissions in SUMO at start_s, start_s+1, end_s, end_s+1 as the schedule expects (closed for start_s < t <= end_s): 32 of 32 checks
+    closure-01 Landsberger Allee 50511-51529 (1018 s): teleports from the pieces before it 0; longest jam before it max 82 m, mean 80 m; halting cars on them max 32, mean 31.1
+    closure-02 Conrad-Blenkle-Straße 50795-51721 (926 s): teleports from the pieces before it 0; longest jam before it max 188 m, mean 84 m; halting cars on them max 100, mean 30.4
+    closure-03 Landsberger Allee 50893-51855 (962 s): teleports from the pieces before it 0; longest jam before it max 271 m, mean 204 m; halting cars on them max 117, mean 86.6
+    closure-04 Storkower Straße 51623-52757 (1134 s): teleports from the pieces before it 0; longest jam before it max 89 m, mean 52 m; halting cars on them max 63, mean 26.5
+    closure-05 Syringenweg 51735-52642 (907 s): teleports from the pieces before it 0; longest jam before it max 96 m, mean 69 m; halting cars on them max 14, mean 10.1
+    closure-06 Danziger Straße 52211-52827 (616 s): teleports from the pieces before it 0; longest jam before it max 152 m, mean 124 m; halting cars on them max 44, mean 35.5
+    closure-07 Danziger Straße 52698-53681 (983 s): teleports from the pieces before it 0; longest jam before it max 54 m, mean 31 m; halting cars on them max 23, mean 9.6
+    closure-08 Landsberger Allee 53010-53648 (638 s): teleports from the pieces before it 0; longest jam before it max 85 m, mean 47 m; halting cars on them max 36, mean 12.9
+    teleports in the run 0: from a piece before an active closure 0

@@ -1,0 +1,244 @@
+{
+  "dataset": "prompt-dataset",
+  "version": "1",
+  "date": "2026-12-09",
+  "built_by": "build_dataset.py",
+  "python": "3.11.5",
+  "draw_seed": 20261209,
+  "baseline_run": {
+    "run_id": "runs/best-congested-cell-fourth-disc/plain-run-1",
+    "simulation_seed": 251920,
+    "simulated_window_s": [
+      47700,
+      55200
+    ]
+  },
+  "config": {
+    "dataset": {
+      "name": "prompt-dataset",
+      "version": "1",
+      "date": "2026-12-09"
+    },
+    "inputs": {
+      "folder": "../../02-scope/reports/2026-12-09-prompt-categories-sources/copied-from-engine-host",
+      "checksums": "../../02-scope/reports/2026-12-09-prompt-categories-sources/copied-at.txt",
+      "net": "cell.net.xml",
+      "net_tables": "cell-net-tables.json",
+      "inside": "edges-inside-cell.txt",
+      "baseline_run": "vehroute.xml",
+      "sumo_config": "cell.sumocfg",
+      "build_info": "build-info.json"
+    },
+    "static": {
+      "templates": "templates.json",
+      "calls": "calls.json",
+      "reply_fields": "reply_fields.json"
+    },
+    "baseline": {
+      "run_id": "runs/best-congested-cell-fourth-disc/plain-run-1",
+      "car_type": "DefaultVehicle"
+    },
+    "requests": {
+      "window_begin_s": 50400,
+      "window_end_s": 54000,
+      "per_category_and_moment": 20,
+      "draw_seed": 20261209
+    },
+    "fields": {
+      "max_lead_s": 600,
+      "own_way_share": 0.5,
+      "main_street_types": [
+        "highway.primary",
+        "highway.secondary",
+        "highway.tertiary"
+      ],
+      "beyond_border_m": 500.0,
+      "same_street_max_turn_deg": 60.0
+    }
+  },
+  "inputs": [
+    {
+      "file": "cell.net.xml",
+      "role": "net",
+      "sha256": "12cded8ebd0857d4e5ca1d50aa3fcbe13a68cc93cc5261a93af8904dc0020059",
+      "matches_copied_at": true
+    },
+    {
+      "file": "cell-net-tables.json",
+      "role": "net_tables",
+      "sha256": "9b8dba66fc53a258813f96a526495b8b4d51f8cfd1a676bb5af75311962a36e5",
+      "matches_copied_at": true
+    },
+    {
+      "file": "edges-inside-cell.txt",
+      "role": "inside",
+      "sha256": "3e1b089f782fcc0693d570458494479a0b8f8cd6a5481ad1e5151c0e0efd7416",
+      "matches_copied_at": true
+    },
+    {
+      "file": "vehroute.xml",
+      "role": "baseline_run",
+      "sha256": "90f5ba8377efe02be46cd2c473604aee7ed150f34d1a00ffafb81aad407ea3c6",
+      "matches_copied_at": true
+    },
+    {
+      "file": "cell.sumocfg",
+      "role": "sumo_config",
+      "sha256": "a12f3d1af24e54ced83e7cee78469732183163e3a72d01430c19c3fdc307a957",
+      "matches_copied_at": true
+    },
+    {
+      "file": "build-info.json",
+      "role": "build_info",
+      "sha256": "f7ad7ebc52405f44965b4f0e5a29f2e1071199f496050ca5da712dbb354228c5",
+      "matches_copied_at": true
+    }
+  ],
+  "static_parts": [
+    {
+      "file": "templates.json",
+      "sha256": "147813880a197163a1bc76164d77537766c46bb28d32c19163acf2e673b67fba"
+    },
+    {
+      "file": "calls.json",
+      "sha256": "d0f10032bd476df7d8a1537cab35449bcd4923b293151a3b6f12f4eb3cdc4ff7"
+    },
+    {
+      "file": "reply_fields.json",
+      "sha256": "9bdd5605391ac911d2fc87f9697332090e969b9bdfc6609a4e6d6180abbce2b4"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "requests.jsonl",
+      "sha256": "8180bc358a88387e76d2d81acd3e654fcf7a27595360c38af8cfa48582feef54",
+      "lines": 120
+    },
+    {
+      "file": "records.jsonl",
+      "sha256": "a5e1c3082c53ab63c698a001ff9b8939ad3c3ae6a8587f9894d39e7f6896cdb9",
+      "lines": 120
+    }
+  ],
+  "requests_per_category_and_moment": {
+    "01 before departure": 20,
+    "01 on the way": 20,
+    "03 before departure": 20,
+    "03 on the way": 20,
+    "04 before departure": 20,
+    "05 before departure": 20
+  },
+  "requests_per_template": {
+    "01-1": 14,
+    "01-2": 7,
+    "01-3": 7,
+    "01-4": 4,
+    "01-5": 8,
+    "03-1": 5,
+    "03-2": 10,
+    "03-3": 10,
+    "03-4": 9,
+    "03-5": 2,
+    "03-6": 4,
+    "04-1": 4,
+    "04-2": 1,
+    "04-3": 4,
+    "04-4": 3,
+    "04-5": 3,
+    "04-6": 5,
+    "05-1": 5,
+    "05-2": 5,
+    "05-5": 4,
+    "05-6": 6
+  },
+  "draw_statistics": {
+    "01 before departure": {
+      "eligible_cars": 1090,
+      "eligible_trip_seconds": 550532,
+      "attempts": 21,
+      "skipped": {
+        "car already asked in this category and moment": 1
+      },
+      "made": 20
+    },
+    "01 on the way": {
+      "eligible_cars": 5893,
+      "eligible_car_seconds": 1002926,
+      "attempts": 20,
+      "skipped": {},
+      "made": 20
+    },
+    "03 before departure": {
+      "eligible_cars": 1090,
+      "eligible_trip_seconds": 550532,
+      "attempts": 25,
+      "skipped": {
+        "no template could be filled": 5
+      },
+      "made": 20
+    },
+    "03 on the way": {
+      "eligible_cars": 5893,
+      "eligible_car_seconds": 1002926,
+      "attempts": 20,
+      "skipped": {},
+      "made": 20
+    },
+    "04 before departure": {
+      "eligible_cars": 1090,
+      "eligible_trip_seconds": 550532,
+      "attempts": 21,
+      "skipped": {
+        "no template could be filled": 1
+      },
+      "made": 20
+    },
+    "05 before departure": {
+      "eligible_cars": 1090,
+      "eligible_trip_seconds": 550532,
+      "attempts": 23,
+      "skipped": {
+        "no template could be filled": 3
+      },
+      "made": 20
+    }
+  },
+  "naming_statistics": {
+    "car road pieces": 847,
+    "car road pieces with no name": 21,
+    "road pieces inside the cell": 251,
+    "inside pieces with no name": 11,
+    "inside pieces with no cross street found ahead": 22,
+    "inside pieces with no cross street found behind": 18,
+    "car trips whose first piece is inside the cell": 1825,
+    "of these, destination piece with no name": 174,
+    "of these, destination piece named but no corner found along its street": 2
+  },
+  "categories_without_requests": {
+    "2": "who stands in a queue, and for how long, needs the engine's state per second",
+    "6": "eligibility needs events; the cell has none",
+    "7": "needs an adopted plan and an event on it, or the DT's plan notice; only a run gives them",
+    "8": "the watch and its trigger need the DT's state; only a run gives it"
+  },
+  "decisions": {
+    "decided": {
+      "D7": "the eight categories",
+      "D14": "closed loop: this frozen set holds only while no answer is adopted",
+      "D22": "who may ask, and the deadline by the user's state",
+      "D8, D19": "SUMO 1.22.0, the cell in Berlin"
+    },
+    "assumed": {
+      "D21": "destination 500 m beyond the border for a trip that leaves the cell",
+      "D24": "state words free, slow, jammed in reply_fields.json",
+      "D25": "the templates, drawn uniformly",
+      "D26": "the number per category and moment, the request window, the own-way share of category 1",
+      "D27": "max_lead_s",
+      "D29": "two modes of category 7 (templates.json note)",
+      "D30": "levels of category 8 (templates.json)",
+      "D31": "event kinds in reply_fields.json",
+      "D32": "the 251 road pieces inside the cell",
+      "D33": "typed reply fields",
+      "D34": "how road pieces, corners and sections are named for a user"
+    }
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "what": "The request templates of the eight prompt categories, copied from Section 2 of each file in 02-scope/03-Prompt-specs/. Assumed, D25: these hand-written English templates, drawn uniformly by seed among those that fit the request.",
+  "keys": {
+    "id": "category number, then the row of the template in Section 2 of the category's file",
+    "text": "the template as written in the specification; {name} marks a field",
+    "fields": "the fields the text needs, in order of appearance",
+    "carries_claim": "true when the text states something about a road that a seeded draw makes true or false (category 6 only)",
+    "moments": "the request moments at which the template may be drawn",
+    "condition": "a further condition from the specification, or null",
+    "kind": "the constraint (category 5) or the level (category 8) the template asks for, or null",
+    "in_version_1": "whether version 1 draws requests with this template",
+    "why_not_in_version_1": "the reason when it does not, else null"
+  },
+  "categories": [
+    {
+      "category": 1,
+      "name": "state of a named road",
+      "spec": "01-state-of-a-named-road.md",
+      "templates": [
+        {
+          "id": "01-1",
+          "text": "Is there a jam on {road} right now?",
+          "fields": [
+            "road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "01-2",
+          "text": "How is the traffic on {road} towards {towards}?",
+          "fields": [
+            "road",
+            "towards"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "01-3",
+          "text": "Is {road} open?",
+          "fields": [
+            "road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "01-4",
+          "text": "I want to take {road} in a few minutes. Is it moving?",
+          "fields": [
+            "road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "01-5",
+          "text": "What is the traffic like on {road} between {from_cross} and {to_cross}?",
+          "fields": [
+            "road",
+            "from_cross",
+            "to_cross"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "01-6",
+          "text": "Anything going on on {road} ahead of me?",
+          "fields": [
+            "road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": "{road} on the device's way",
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        }
+      ]
+    },
+    {
+      "category": 2,
+      "name": "why am I standing",
+      "spec": "02-why-am-i-standing.md",
+      "templates": [
+        {
+          "id": "02-1",
+          "text": "I have been standing here for {standing_for}. What is ahead?",
+          "fields": [
+            "standing_for"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        },
+        {
+          "id": "02-2",
+          "text": "Why is nothing moving?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        },
+        {
+          "id": "02-3",
+          "text": "What is holding us up on {road}?",
+          "fields": [
+            "road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        },
+        {
+          "id": "02-4",
+          "text": "How long will I be stuck here?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        },
+        {
+          "id": "02-5",
+          "text": "Is this just the light, or is something blocking the road?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        },
+        {
+          "id": "02-6",
+          "text": "We have not moved for {standing_for}. Is there an accident ahead?",
+          "fields": [
+            "standing_for"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "waiting in a queue"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "who stands, and for how long, needs the engine's state per second"
+        }
+      ]
+    },
+    {
+      "category": 3,
+      "name": "travel or arrival time",
+      "spec": "03-travel-or-arrival-time.md",
+      "templates": [
+        {
+          "id": "03-1",
+          "text": "If I leave at {depart_time}, when am I at {destination}?",
+          "fields": [
+            "depart_time",
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "03-2",
+          "text": "How long will it take me to get to {destination}?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "03-3",
+          "text": "When do I arrive?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": "destination on the device",
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "03-4",
+          "text": "Will I be at {destination} by {by_time}?",
+          "fields": [
+            "destination",
+            "by_time"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure",
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "03-5",
+          "text": "How many minutes to {point}?",
+          "fields": [
+            "point"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "03-6",
+          "text": "What time will I reach {destination} if I go now?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        }
+      ]
+    },
+    {
+      "category": 4,
+      "name": "way to a destination",
+      "spec": "04-way-to-a-destination.md",
+      "templates": [
+        {
+          "id": "04-1",
+          "text": "Take me to {destination}.",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "04-2",
+          "text": "What is the fastest way to {destination}?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "04-3",
+          "text": "I leave at {depart_time} for {destination}. Which way should I take?",
+          "fields": [
+            "depart_time",
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "04-4",
+          "text": "Route to {destination}, please, and how long will it take?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "04-5",
+          "text": "Which way is quickest to {destination} right now?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "04-6",
+          "text": "I need to get to {destination}. Best way from here?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        }
+      ]
+    },
+    {
+      "category": 5,
+      "name": "way with a constraint",
+      "spec": "05-way-with-a-constraint.md",
+      "templates": [
+        {
+          "id": "05-1",
+          "text": "Take me to {destination}, but avoid {avoid_road}.",
+          "fields": [
+            "destination",
+            "avoid_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "avoid",
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "05-2",
+          "text": "Fastest way to {destination} without {avoid_road}?",
+          "fields": [
+            "destination",
+            "avoid_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "avoid",
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "05-3",
+          "text": "Route to {destination} via {via_road}.",
+          "fields": [
+            "destination",
+            "via_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "pass along",
+          "in_version_1": false,
+          "why_not_in_version_1": "{via_road} must come from another of the k ways by the plain map, which needs a router; the asker's own route cannot stand in for it"
+        },
+        {
+          "id": "05-4",
+          "text": "I want to go to {destination} along {via_road}. How long will it take?",
+          "fields": [
+            "destination",
+            "via_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "pass along",
+          "in_version_1": false,
+          "why_not_in_version_1": "{via_road} must come from another of the k ways by the plain map, which needs a router; the asker's own route cannot stand in for it"
+        },
+        {
+          "id": "05-5",
+          "text": "I must be at {destination} by {by_time}. Which way?",
+          "fields": [
+            "destination",
+            "by_time"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "arrive by",
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        },
+        {
+          "id": "05-6",
+          "text": "Can I reach {destination} by {by_time} if I leave at {depart_time}? Which way?",
+          "fields": [
+            "destination",
+            "by_time",
+            "depart_time"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": null,
+          "kind": "arrive by",
+          "in_version_1": true,
+          "why_not_in_version_1": null
+        }
+      ]
+    },
+    {
+      "category": 6,
+      "name": "a closure ahead on the way",
+      "spec": "06-closure-ahead-on-the-way.md",
+      "templates": [
+        {
+          "id": "06-1",
+          "text": "Is my way ahead blocked?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        },
+        {
+          "id": "06-2",
+          "text": "Is there a closure ahead on my way? Should I turn off?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        },
+        {
+          "id": "06-3",
+          "text": "Anything on my way ahead that I should avoid?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        },
+        {
+          "id": "06-4",
+          "text": "Should I stay on {current_road} or turn off?",
+          "fields": [
+            "current_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        },
+        {
+          "id": "06-5",
+          "text": "I heard {road_claim} is closed. Does that affect me, and where should I go instead?",
+          "fields": [
+            "road_claim"
+          ],
+          "carries_claim": true,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        },
+        {
+          "id": "06-6",
+          "text": "Is {road_claim} still open? I need to get through to {destination}.",
+          "fields": [
+            "road_claim",
+            "destination"
+          ],
+          "carries_claim": true,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "eligibility needs events, and the cell has none"
+        }
+      ]
+    },
+    {
+      "category": 7,
+      "name": "the plan is no longer valid",
+      "spec": "07-plan-no-longer-valid.md",
+      "note": "These are the user's own check (assumed, D29). The other mode, the DT's plan notice, has no template: the DT's message holds the plan, the user's origin, destination and departure, and the event as the DT holds it (00-README.md, Section 4.2).",
+      "templates": [
+        {
+          "id": "07-1",
+          "text": "Is the way you gave me still good?",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": "an adopted plan from an earlier request",
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "it needs an adopted plan and an event on it, which only a run gives"
+        },
+        {
+          "id": "07-2",
+          "text": "I'm leaving at {depart_time}. Should I still take {plan_road}?",
+          "fields": [
+            "depart_time",
+            "plan_road"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": "an adopted plan from an earlier request",
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "it needs an adopted plan and an event on it, which only a run gives"
+        },
+        {
+          "id": "07-3",
+          "text": "Anything changed on my way to {destination}?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": "an adopted plan from an earlier request",
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "it needs an adopted plan and an event on it, which only a run gives"
+        },
+        {
+          "id": "07-4",
+          "text": "Before I leave: is my route to {destination} still the fastest?",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": "an adopted plan from an earlier request",
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "it needs an adopted plan and an event on it, which only a run gives"
+        },
+        {
+          "id": "07-5",
+          "text": "Check my way to {destination} again, please.",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "before departure"
+          ],
+          "condition": "an adopted plan from an earlier request",
+          "kind": null,
+          "in_version_1": false,
+          "why_not_in_version_1": "it needs an adopted plan and an event on it, which only a run gives"
+        }
+      ]
+    },
+    {
+      "category": 8,
+      "name": "watch my way",
+      "spec": "08-watch-my-way.md",
+      "note": "These start the first part. The second part starts with the DT's watch trigger and has no template (00-README.md, Section 4.2).",
+      "templates": [
+        {
+          "id": "08-1",
+          "text": "Tell me if my way gets slower.",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "default",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        },
+        {
+          "id": "08-2",
+          "text": "Watch my way to {destination} and warn me if it gets more than {level} slower.",
+          "fields": [
+            "destination",
+            "level"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "stated",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        },
+        {
+          "id": "08-3",
+          "text": "Let me know if I am going to be late for {by_time}.",
+          "fields": [
+            "by_time"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "stated as an appointment",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        },
+        {
+          "id": "08-4",
+          "text": "Keep an eye on the traffic on my way.",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "default",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        },
+        {
+          "id": "08-5",
+          "text": "If something blocks my way, tell me and find me another one.",
+          "fields": [],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "default",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        },
+        {
+          "id": "08-6",
+          "text": "Warn me if there is a jam ahead on my way to {destination}.",
+          "fields": [
+            "destination"
+          ],
+          "carries_claim": false,
+          "moments": [
+            "on the way"
+          ],
+          "condition": null,
+          "kind": "default",
+          "in_version_1": false,
+          "why_not_in_version_1": "the level and the trigger need the DT's state, which only a run gives"
+        }
+      ]
+    }
+  ]
+}

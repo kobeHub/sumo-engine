@@ -1,0 +1,118 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_place",
+      "description": "Find a street or a corner on the map. Returns up to a few matches: place id, street, cross street, the sections of the street and their directions, and the distance from the device. Reads the map, which does not change.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "query": {"type": "string", "description": "a street name, or \"street at cross street\""}
+        },
+        "required": ["query"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "road_state",
+      "description": "The state of a street as the digital twin holds it. Returns per section: open or closed, mean speed and speed limit, queue length and the junction it backs from, standing vehicles, event (kind, since when, expected end if reported), and the time of the observation. Give either a place or street with a direction, or a distance ahead along the device's way.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "place": {"type": "string", "description": "a place id from find_place, or a street name"},
+          "direction": {"type": "string", "description": "the cross street the asked direction leads towards; leave out for both directions"},
+          "ahead_m": {"type": "number", "minimum": 0, "description": "instead of a place: the distance in metres ahead along the device's way"}
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "signal_state",
+      "description": "The traffic signal at a junction as the digital twin holds it. Returns, for the device's approach: the current colour, the assumed time of the next switch, and the time of the observation.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "junction": {"type": "string", "description": "a place id from find_place, or \"street at cross street\""}
+        },
+        "required": ["junction"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "routes",
+      "description": "Up to k ways from one place to another on the digital twin's travel times, fastest first. Returns per way: way id, streets in order, length, travel time, expected arrival, closed or blocked sections on it, signals passed, and the time of the oldest observation used.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "from": {"type": "string", "description": "\"here\" (the device's position at the moment of the call) or a place"},
+          "to": {"type": "string", "description": "a place"},
+          "departure_time": {"type": "string", "description": "\"now\" (the default) or a clock time HH:MM:SS"},
+          "avoid": {"type": "array", "items": {"type": "string"}, "description": "streets the ways must not use"},
+          "via": {"type": "string", "description": "a street the ways must pass along"}
+        },
+        "required": ["to"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "route_time",
+      "description": "The travel time of one way on the digital twin's travel times. Returns the travel time per section and in total, the expected arrival, closed sections, and the time of the oldest observation used. Give either a way or streets in order.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "way": {"type": "string", "description": "a way id from a routes reply of this workflow, or \"my way\" (the device's way at the moment of the call)"},
+          "streets": {"type": "array", "items": {"type": "string"}, "description": "instead of a way: streets in order"},
+          "departure_time": {"type": "string", "description": "\"now\" (the default) or a clock time HH:MM:SS"}
+        },
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "watch_way",
+      "description": "Register a check that the digital twin runs on its own state: it sends a watch trigger when the expected arrival on the way passes the level. Returns the watch id and the expected arrival now.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "way": {"type": "string", "description": "a way id from a routes reply of this workflow, or \"my way\""},
+          "level_s": {"type": "number", "minimum": 0, "description": "the rise of the travel time, in seconds, that counts as slower"},
+          "level_arrival": {"type": "string", "description": "instead of level_s: an arrival time HH:MM:SS that must not be passed"}
+        },
+        "required": ["way"],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reply",
+      "description": "Give the answer to the user and end the workflow. The fields are the typed fields of the request's category.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "text": {"type": "string", "description": "the answer for the user"},
+          "fields": {"type": "object", "description": "the typed fields of the category, as given for this request (reply_fields.json)"}
+        },
+        "required": ["text", "fields"],
+        "additionalProperties": false
+      }
+    }
+  }
+]

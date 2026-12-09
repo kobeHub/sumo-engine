@@ -1,0 +1,17 @@
+plain-run-1: runs/best-congested-cell-fourth-disc/plain-run-1 | vehicles in the route output: 21422 | exit times: 284056
+
+run: runs/test-bench/null-run
+  vehicles: 21422 | same vehicle ids: True
+  vehicles whose depart, arrival, road pieces or exit times differ: 0 | exit times that differ: 0
+  sha256 of vehroute.xml without its header comment: 8a070d29d92f3355 (plain-run-1) | 8a070d29d92f3355 (this run) | identical
+  tripinfo.xml without its header comment (and, for statistics, the wall-clock line): identical
+  statistics.xml without its header comment (and, for statistics, the wall-clock line): identical
+
+run: runs/test-bench/road-state-replay
+  vehicles: 21422 | same vehicle ids: True
+  vehicles whose depart, arrival, road pieces or exit times differ: 0 | exit times that differ: 0
+  sha256 of vehroute.xml without its header comment: 8a070d29d92f3355 (plain-run-1) | 8a070d29d92f3355 (this run) | identical
+  tripinfo.xml without its header comment (and, for statistics, the wall-clock line): identical
+  statistics.xml without its header comment (and, for statistics, the wall-clock line): identical
+
+result: every run reproduces plain-run-1 exactly

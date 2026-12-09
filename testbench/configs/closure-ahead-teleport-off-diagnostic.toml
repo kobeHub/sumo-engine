@@ -1,0 +1,52 @@
+# Diagnostic only, not a run of record: the closure run with teleporting switched off, to see how the cell's
+# time-to-teleport of 120 s acts on the queue before a closure. The scenario keeps 120 s (the researcher decides).
+# Every value here is a value of the world or of the scoring; none is a value of our system.
+
+[run]
+scenario = "scenarios/best-congested-cell-fourth-disc"   # SUMO 1.22.0, BeST cut, the cell of D19 (D8)
+simulation_seed = 251920        # checked against cell.sumocfg; the run stops if they differ
+car_type = "DefaultVehicle"     # car trips; the 8 bus trips never ask
+inside_file = "edges-inside-cell.txt"   # "inside the cell": the 251 road pieces (assumed, D32)
+backend = "libsumo"             # how the test bench drives SUMO: libsumo or traci
+out = "runs/test-bench/closure-ahead-teleport-off-diagnostic"
+extra_sumo_options = ["--time-to-teleport", "-1"]   # SUMO: a negative value switches teleporting off
+port = 0                        # 0: any free port, passed to our system as TEST_BENCH_PORT
+
+[scoring]
+# State words of category 1: free, slow, jammed by the ratio of a section's speed to its speed limit.
+# Assumed, D24: the band edges are the researcher's; no source gives them. Placeholders.
+free_min_ratio = 0.6
+slow_min_ratio = 0.3
+# The true speed of a road piece at a second: the mean over this many seconds of SUMO's per-second mean speed,
+# as in the engine trial's "step-mean" (a scoring definition; not settled by the specifications, proposed row).
+truth_window_s = 90
+min_speed_mps = 0.5             # floor of a speed in a travel time, as in the engine trial
+old_state_age_s = 600           # reference "true state a set age before delivery" (00-README.md, Section 6)
+
+[destination]
+beyond_border_m = 500.0         # D21, the rule of build_dataset.py
+
+[closures]
+enabled = true
+# Assumed, D31: road closed in one direction, on inside road pieces weighted by their traffic in the baseline run,
+# starts seeded in the window, durations from a range (no duration for this cell is in any record).
+baseline_vehroute = "runs/best-congested-cell-fourth-disc/plain-run-1/vehroute.xml"
+window_begin_s = 50400          # the peak hour, 14:00 to 15:00 (D19)
+window_end_s = 54000
+count = 8
+duration_min_s = 600
+duration_max_s = 1200
+seed = 1                        # with the simulation seed, the seed of the schedule
+
+[closure_ahead]
+enabled = true
+# Assumed, D26: a fixed number of requests per closure at seeded moments after its start, with control requests.
+requests_per_closure = 4
+ask_window_s = 300              # moments drawn within this long after the start
+control_share = 0.2             # share of control requests (no event on the way) among all requests of the category
+claim_true_share = 0.5          # assumed, D25: share of claim wordings whose claim is true
+seed = 2
+
+[adoption]
+probability = 0.5               # D14: the run config holds it; the value is a placeholder for the researcher
+seed = 3

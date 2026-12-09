@@ -1,0 +1,29 @@
+# State of a named road (category 1), replayed from prompt dataset version 1 at the request times.
+# Every value here is a value of the world or of the scoring; none is a value of our system.
+
+[run]
+scenario = "scenarios/best-congested-cell-fourth-disc"   # SUMO 1.22.0, BeST cut, the cell of D19 (D8)
+simulation_seed = 251920        # checked against cell.sumocfg; the run stops if they differ
+car_type = "DefaultVehicle"     # car trips; the 8 bus trips never ask
+inside_file = "edges-inside-cell.txt"   # "inside the cell": the 251 road pieces (assumed, D32)
+backend = "libsumo"             # how the test bench drives SUMO: libsumo or traci
+out = "runs/test-bench/road-state-replay"
+port = 0                        # 0: any free port, passed to our system as TEST_BENCH_PORT
+
+[scoring]
+# State words of category 1: free, slow, jammed by the ratio of a section's speed to its speed limit.
+# Assumed, D24: the band edges are the researcher's; no source gives them. Placeholders.
+free_min_ratio = 0.6
+slow_min_ratio = 0.3
+# The true speed of a road piece at a second: the mean over this many seconds of SUMO's per-second mean speed,
+# as in the engine trial's "step-mean" (a scoring definition; not settled by the specifications, proposed row).
+truth_window_s = 90
+min_speed_mps = 0.5             # floor of a speed in a travel time, as in the engine trial
+old_state_age_s = 600           # reference "true state a set age before delivery" (00-README.md, Section 6)
+
+[destination]
+beyond_border_m = 500.0         # D21, the rule of build_dataset.py
+
+[replay]
+enabled = true
+categories = [1]                # the 40 requests of category 1; deadlines from records.jsonl (nothing is adopted)

@@ -1,0 +1,141 @@
+{
+  "what": "The typed fields of the reply call per category, copied from Section 8 ('Typed reply') of each file in 02-scope/03-Prompt-specs/, as JSON Schema for the 'fields' argument of reply (calls.json). Assumed, D33: the answer is read for scoring from these fields; the text for the user is only checked to agree with them.",
+  "notes": {
+    "times": "Clock times are HH:MM:SS of the simulated day; durations are seconds.",
+    "state words": "free, slow, jammed: two bands of the ratio of speed to speed limit, band edges in the run config (assumed, D24).",
+    "event kinds": "road closed, lane closed, stopped vehicle (assumed, D31); none when there is no event.",
+    "way": "A way id is one from a routes reply of the same workflow (00-README.md, Section 4.2, rule 6)."
+  },
+  "categories": {
+    "1": {
+      "name": "state of a named road",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "sections": {
+            "type": "array",
+            "description": "one item per asked section and direction",
+            "items": {
+              "type": "object",
+              "properties": {
+                "street": {"type": "string"},
+                "from_cross": {"type": ["string", "null"], "description": "the cross street at the start of the section"},
+                "to_cross": {"type": ["string", "null"], "description": "the cross street at the end of the section, in the direction of travel"},
+                "open": {"type": "boolean"},
+                "state": {"type": "string", "enum": ["free", "slow", "jammed"]},
+                "queue_m": {"type": "number", "minimum": 0, "description": "queue length in m; 0 when there is no queue"},
+                "event": {"type": "string", "enum": ["none", "road closed", "lane closed", "stopped vehicle"]}
+              },
+              "required": ["street", "from_cross", "to_cross", "open", "state", "queue_m", "event"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["sections"],
+        "additionalProperties": false
+      }
+    },
+    "2": {
+      "name": "why am I standing",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "cause": {"type": "string", "enum": ["signal", "event ahead", "queue from further ahead", "other"]},
+          "place": {"type": "string", "description": "a junction (street at cross street) or a street"},
+          "wait_s": {"type": "number", "minimum": 0, "description": "expected wait in s"}
+        },
+        "required": ["cause", "place", "wait_s"],
+        "additionalProperties": false
+      }
+    },
+    "3": {
+      "name": "travel or arrival time",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "expected_arrival": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"},
+          "on_time": {"type": ["boolean", "null"], "description": "for the wording with {by_time}: yes or no; null otherwise"}
+        },
+        "required": ["expected_arrival", "on_time"],
+        "additionalProperties": false
+      }
+    },
+    "4": {
+      "name": "way to a destination",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "way_id": {"type": "string"},
+          "travel_time_s": {"type": "number", "minimum": 0}
+        },
+        "required": ["way_id", "travel_time_s"],
+        "additionalProperties": false
+      }
+    },
+    "5": {
+      "name": "way with a constraint",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "way_id": {"type": "string"},
+          "travel_time_s": {"type": "number", "minimum": 0},
+          "can_meet": {"type": ["boolean", "null"], "description": "for 'arrive by': yes or no the time can be met; null otherwise"}
+        },
+        "required": ["way_id", "travel_time_s", "can_meet"],
+        "additionalProperties": false
+      }
+    },
+    "6": {
+      "name": "a closure ahead on the way",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "blocked_ahead": {"type": "boolean"},
+          "where": {"type": ["string", "null"], "description": "the street, or null when nothing is blocked"},
+          "way": {"type": "string", "description": "a way id, or \"keep my way\""},
+          "expected_arrival": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"}
+        },
+        "required": ["blocked_ahead", "where", "way", "expected_arrival"],
+        "additionalProperties": false
+      }
+    },
+    "7": {
+      "name": "the plan is no longer valid",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "plan_affected": {"type": "boolean"},
+          "where": {"type": ["string", "null"], "description": "the street, or null when the plan is not affected"},
+          "way": {"type": "string", "description": "a way id, or \"keep the plan\""},
+          "travel_time_s": {"type": "number", "minimum": 0}
+        },
+        "required": ["plan_affected", "where", "way", "travel_time_s"],
+        "additionalProperties": false
+      }
+    },
+    "8": {
+      "name": "watch my way",
+      "parts": {
+        "first part": {
+          "type": "object",
+          "properties": {
+            "expected_arrival": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"},
+            "watch_id": {"type": "string"}
+          },
+          "required": ["expected_arrival", "watch_id"],
+          "additionalProperties": false
+        },
+        "second part": {
+          "type": "object",
+          "properties": {
+            "what_changed": {"type": "string", "description": "the street whose time rose"},
+            "way": {"type": "string", "description": "a way id, or \"keep my way\""},
+            "expected_arrival": {"type": "string", "pattern": "^[0-9]{2}:[0-9]{2}:[0-9]{2}$"}
+          },
+          "required": ["what_changed", "way", "expected_arrival"],
+          "additionalProperties": false
+        }
+      }
+    }
+  }
+}
