@@ -2,8 +2,8 @@
 map display: the cell, the cut area around it and the base station positions, in network coordinates
 and in longitude and latitude. Every value is taken from the scenario's settings file; nothing is set here.
 
-Usage:  CELL_TRIAL_CONFIG=configs/congested-cell-trial-sumo-1.22.0.toml \
-        .venv-sumo-1.22.0/bin/python -I tools/write_region_of_interest.py <scenario.toml>
+Usage, from the folder root:
+        .venv-sumo-1.22.0/bin/python -I tools/write_region_of_interest.py configs/congested-cell-scenario-fourth-disc.toml
 Writes: <scenario folder>/region-of-interest.json
 """
 import json
@@ -14,7 +14,7 @@ import sys
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cell_trial_common import Net, path  # noqa: E402
+from common import Net, path  # noqa: E402
 
 
 def main(scn_file):

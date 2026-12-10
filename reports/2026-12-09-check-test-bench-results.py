@@ -1,22 +1,24 @@
 """What the test bench runs of 2026-12-09 give: the replay of category 1, the closures of category 6, the
 teleport finding, and the consistency of the replay with prompt dataset version 1.
 
-Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-results.py
+Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-results.py   (after testbench/run_all.sh)
 Reads runs/test-bench/ (testbench/run_all.sh writes them); writes its output beside this script.
 """
 import json
 import os
 import statistics as st
 import sys
+import tomllib
 import xml.etree.ElementTree as ET
 from collections import Counter
 
+import numpy as np
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "testbench"))
-sys.path.insert(0, os.path.join(ROOT, "tools"))
-from cellmap import CellMap  # noqa: E402
-from common import read_jsonl  # noqa: E402
+sys.path.insert(0, ROOT)
+from testbench.cellmap import CellMap  # noqa: E402
+from testbench.common import read_jsonl  # noqa: E402
 
 RUNS = os.path.join(ROOT, "runs", "test-bench")
 SCN = os.path.join(ROOT, "scenarios", "best-congested-cell-fourth-disc")
@@ -49,11 +51,21 @@ m = CellMap(SCN)
 # ---------------------------------------------------------------- the inside rule
 out("The rule for 'inside the cell'")
 sys_path_inside = len(m.inside)
-from cell_model import CellModel  # noqa: E402
-cm = CellModel(os.path.join(ROOT, "configs", "congested-cell-scenario-fourth-disc.toml"))
-half = {cm.ids[i] for i in range(cm.n) if cm.inside[i]}
+# The rule of the engine checks up to 2026-12-08 (tools/cell_model.py, in the tag archive/before-cleanup): a piece is
+# inside when the point at half the length of its shape lies within the cell radius of the centre.
+cell = tomllib.load(open(os.path.join(ROOT, "configs", "congested-cell-scenario-fourth-disc.toml"), "rb"))["cell"]
+z, meta = np.load(os.path.join(SCN, "cell-net-tables.npz")), json.load(open(os.path.join(SCN, "cell-net-tables.json")))
+half = set()
+for i, e in enumerate(meta["edge_ids"]):
+    sh = z["shape_pts"][z["shape_ptr"][i]:z["shape_ptr"][i + 1]]
+    d = np.hypot(*(sh[1:] - sh[:-1]).T)
+    c = np.concatenate([[0], np.cumsum(d)])
+    k = min(np.searchsorted(c, c[-1] / 2, side="right") - 1, len(d) - 1)
+    t = 0.0 if d[k] == 0 else (c[-1] / 2 - c[k]) / d[k]
+    if np.hypot(*(sh[k] + t * (sh[k + 1] - sh[k]) - (cell["centre_x"], cell["centre_y"]))) <= cell["radius_m"]:
+        half.add(e)
 out(f"  test bench (edges-inside-cell.txt, any point within 700 m, assumed D32): {sys_path_inside} car road pieces")
-out(f"  engine checks up to 2026-12-08 (tools/cell_model.py, point at half length): {len(half)} car road pieces;"
+out(f"  engine checks up to 2026-12-08 (point at half length): {len(half)} car road pieces;"
     f" in both {len(half & m.inside)}, only in the list {len(m.inside - half)}, only at half length {len(half - m.inside)}")
 
 # ---------------------------------------------------------------- step 2: category 1 replayed
@@ -93,7 +105,7 @@ flip = sum((r["workflow"]["delivery_s"] <= r["deadline"]["moment_in_baseline_s"]
 out(f"  before departure: version 1's planned departure (the baseline departure) minus the route file's departure: "
     f"{Counter(int(d) for d in diffs)} (s: count); met or missed changes for {flip} of {len(bd)} with the route file's value")
 met = Counter(r["deadline"]["met"] for r in R)
-out(f"  deadlines met {met[True]}, missed {met[False]} (test double: answer {json.load(open(os.path.join(RUNS, 'road-state-replay', 'run-info.json')))['system_command'].split()[-1]})")
+out(f"  deadlines met {met[True]}, missed {met[False]} (DT stub: answer {json.load(open(os.path.join(RUNS, 'road-state-replay', 'run-info.json')))['system_command'].split()[-1]})")
 for mo in ("before departure", "on the way"):
     rr = [r for r in R if r["identity"]["request_moment"] == mo]
     out(f"    {mo}: met {sum(r['deadline']['met'] for r in rr)} of {len(rr)}; time from request to deadline: "
@@ -107,7 +119,7 @@ for r in R:
     in_secs = {p for s in m.sections_of(asked) for p in s["road_pieces"]} if "from_cross" not in r["intent"]["asked"] else asked
     cov.append(len(in_secs & asked) / len(asked) if asked else None)
 out(f"  share of the asked road pieces that lie in a section of D34 (the rest is not scored): {q(cov)}")
-out(f"  F1 of the test double's facts: {q([r['scores']['f1'] for r in scored])}; F1 = 1: {sum(r['scores']['f1'] == 1 for r in scored)}")
+out(f"  F1 of the DT stub's facts: {q([r['scores']['f1'] for r in scored])}; F1 = 1: {sum(r['scores']['f1'] == 1 for r in scored)}")
 out(f"  queue error, mean absolute per request (m): {q([r['scores']['queue_error_m']['mean_abs'] for r in scored])}")
 out(f"  text agrees with the typed fields: {sum(r['scores']['text']['agrees'] for r in scored)} of {len(scored)}")
 lab = Counter((r["labels"]["the state makes no difference"], r["labels"]["the age makes no difference"]) for r in scored)
@@ -118,14 +130,14 @@ words = Counter(s["state"] for r in scored for s in r["references"]["true_at_del
 out(f"  true state words of the asked sections at delivery: {dict(words)}; with a queue: "
     f"{sum(s['queue'] for r in scored for s in r['references']['true_at_delivery'])} of {sum(len(r['references']['true_at_delivery']) for r in scored)}")
 dt_words = Counter((s["state"], t["state"]) for r in scored for s, t in zip(r["references"]["dt_knowledge"] or [], r["references"]["true_at_delivery"]))
-out(f"  state word of the DT-knowledge reference (the double's one-second pull) against the truth (90 s mean): {dict(dt_words)}")
+out(f"  state word of the DT-knowledge reference (the stub's one-second pull) against the truth (90 s mean): {dict(dt_words)}")
 
 
 # ---------------------------------------------------------------- step 3: category 6
 def closure_run(run):
     out("")
     info = json.load(open(os.path.join(RUNS, run, "run-info.json")))
-    out(f"Step 3. A closure ahead on the way: runs/test-bench/{run} (test double: {info['system_command'].split()[-1]})")
+    out(f"Step 3. A closure ahead on the way: runs/test-bench/{run} (DT stub: {info['system_command'].split()[-1]})")
     E = read_jsonl(os.path.join(RUNS, run, "events.jsonl"))
     R6 = read_jsonl(os.path.join(RUNS, run, "records.jsonl"))
     sk = read_jsonl(os.path.join(RUNS, run, "skipped-moments.jsonl"))

@@ -1,8 +1,9 @@
 """Check 2 of the test bench: the null run reproduces the route output of plain-run-1 exactly.
 
 The null run: the test bench with a system that never replies, no request, no event, seed 251920
-(testbench/configs/null-run.toml, test_double/configs/never-reply.toml). plain-run-1: plain sumo on the same
-cell.sumocfg, no TraCI (reports/2026-12-06-check-cell-scenario.py).
+(testbench/configs/null-run.toml, dt_stub/configs/never-reply.toml). plain-run-1: plain sumo on the same
+cell.sumocfg, no TraCI (made by testbench/run_all.sh when missing; first by reports/2026-12-06-check-cell-scenario.py,
+in the tag archive/before-cleanup).
 
 Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-null-run-against-plain-run-1.py [run folder ...]
 Writes its output beside this script.

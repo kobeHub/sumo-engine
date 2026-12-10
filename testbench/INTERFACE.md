@@ -1,6 +1,6 @@
 # The interface between the test bench and our system
 
-**Date:** 2026-12-09. **Status:** proposal, built and run with the test double (`../test_double/`); our side confirms or changes it. **Reference:** `02-scope/02-Experimental-setup.md`, Section 7, and `02-scope/03-Prompt-specs/00-README.md`, Sections 3 to 6, in the paper repository at commit 406c9f5.
+**Date:** 2026-12-09. **Status:** proposal, built and run with the DT stub (`../dt_stub/`; called the test double until 2026-12-10); our side confirms or changes it. **Reference:** `02-scope/02-Experimental-setup.md`, Section 7, and `02-scope/03-Prompt-specs/00-README.md`, Sections 3 to 6, in the paper repository at commit 406c9f5.
 
 The **test bench** is the program around SUMO. It runs SUMO, plays everything outside our system (the users, their phones, the events, the passing of time) and judges the answers. **Our system** is the DT, the calls the LLM makes to it, the LLM workflow and the serving of the LLM. This document is the only thing the two share, apart from the map. The web page's `/api/state` (`app/server.py`) serves the true state to people watching; it is never a channel for our system.
 

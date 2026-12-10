@@ -6,7 +6,7 @@ to the run config are in [scoring] of the run config, marked with their decision
 """
 import re
 
-from common import clock
+from .common import clock
 
 
 class Facts:

@@ -6,7 +6,7 @@ can scan everything that crossed to our system and check 6 can sum the observati
 import json
 import socket
 
-from common import dumps
+from .common import dumps
 
 
 class Link:

@@ -1,5 +1,5 @@
-# SUMO 1.22.0: the release the default scenario (scenarios/best-congested-cell-fourth-disc) was built and
-# checked on, and the engine of the trial (DECISIONS.md, 2026-12-07). The three pins move together.
+# Docker image of the engine (app/). SUMO 1.22.0: the release the default scenario (scenarios/best-congested-cell-fourth-disc) was built and
+# checked on, and the engine of this folder (DECISIONS.md, 2026-12-07 and 2026-12-08). The three pins move together, and with requirements-local.txt.
 eclipse-sumo==1.22.0
 traci==1.22.0
 sumolib==1.22.0

@@ -1,10 +1,10 @@
-# Cell scenario cut from BeST around shortlisted disc rank 4; written by tools/propose_cell_scenario.py.
-# Every value is a proposal for the researcher; 'assumed' marks assumptions of this trial (D19).
+# The Berlin cell at Landsberger Allee and Storkower Straße, cut from BeST (DECISIONS.md, 2026-12-08). Read by
+# tools/build_cell_scenario.py and tools/write_region_of_interest.py. The name keeps 'fourth disc' (the fourth disc of
+# the region search, deleted on 2026-12-10, see the tag archive/before-cleanup) because the paper's records cite it.
+# 'assumed' marks assumptions on open rows (D19).
 [paths]
 scenario = "scenarios/best-congested-cell-fourth-disc"
 baseline_vehroute = "runs/best-baseline-day-sumo-1.22.0/vehroute.xml.gz"
-runs = "runs/best-congested-cell-fourth-disc"
-output_tag = "-fourth-disc"
 [cell]
 centre_x = 22750.0                 # network coordinates of BeST; 52.53054 N 13.45366 E
 centre_y = 16450.0
@@ -24,15 +24,8 @@ edge_output_period_s = 60
 [sim]
 step_length_s = 1                    # as shipped
 seed = 251920                        # as in the baseline day
-demand_factor = 1.0                  # as shipped; see the demand factor check
+demand_factor = 1.0                  # as shipped
 time_to_teleport_s = 120             # as shipped
-[loop]
-state_window_s = 90                  # the twin's view: mean over this long of the per-step edge speeds
-min_speed_mps = 0.5
-just_outside_m = 500.0               # 'the same main road just outside': the edge reached this far beyond the cell
-offline_window_min = 3
-answer_delay_s = 600                 # one task takes 9 to 12 min
-copy_spread_s = 300
 [mbs]                                # ESTIMATED site of Telekom from OpenCelliD (CC BY-SA 4.0), 73 m from the disc centre; position error of such estimates: median about 500 m
 x = 22683.8
 y = 16420.3
@@ -46,15 +39,3 @@ name = "SBS at 688 m"
 x = 23310.4                          # 7 car trips start inside the footprint in the peak hour
 y = 16703.3
 radius_m = 115.0                     # assumed: the illustration of the 2026-12-04 report
-[follower_check]
-shares = [0.0, 0.25, 0.5, 0.75, 1.0]
-answer_delays_s = [0, 600]
-seeds = [251920, 251921, 251922, 251923, 251924, 251925, 251926, 251927]
-cases_demand_factor_and_asker_multiplier = [[1.0, 1], [1.0, 2], [1.0, 3]]   # the multiplier adds copies of askers; a parameter of the check, not of the scenario
-askers = ["cell", "sbs"]
-state_check_demand_factors = [1.0, 1.25]   # the last block of the check (other pictures of the state, and no state at all); 1.25 is the last factor before the collapse in the demand factor check
-parallel_runs = 12
-[demand_check]
-demand_factors = [1.0, 1.05, 1.1, 1.15, 1.2, 1.25, 1.5, 2.0]
-seeds = [251920, 251921, 251922]
-parallel_runs = 12

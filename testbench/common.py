@@ -1,7 +1,7 @@
 """Small helpers of the test bench: paths, clock strings, stable JSON, seeds, a JSON Schema subset.
 
 The test bench is the program around SUMO (02-scope/02-Experimental-setup.md, Section 7 of the paper
-repository). Nothing here is shared with our system: the test double has its own copy of what it needs.
+repository). Nothing here is shared with our system: the DT stub has its own copy of what it needs.
 """
 import hashlib
 import importlib.util

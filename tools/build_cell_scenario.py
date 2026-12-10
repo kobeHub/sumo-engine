@@ -1,9 +1,11 @@
 """Build the congested-cell scenario from the pinned sources. Nothing is edited by hand.
 
-Usage:  .venv-sumo-<version>/bin/python -I tools/build_cell_scenario.py <scenario.toml>
-        with CELL_TRIAL_CONFIG naming the trial settings of that version (see configs/).
-netconvert and cutRoutes.py are those of the environment this script is run in, so the cut is built
-with the SUMO version it will run on; the version is written to build-info.json.
+Usage, from the folder root:
+        .venv-sumo-1.22.0/bin/python -I tools/build_cell_scenario.py configs/congested-cell-scenario-fourth-disc.toml
+It needs the unpacked BeST data and the full-day run named in configs/best.toml, the tables of tools/common.py,
+and the OSM street names of tools/osm_extract.py (the order is in CLAUDE.md). netconvert and cutRoutes.py are
+those of the environment this script is run in, so the cut is built with the SUMO version it will run on; the
+version is written to build-info.json.
 
 Steps (each one a call of a SUMO tool or a few lines here):
   1. netconvert cuts berlin.net.xml to a circle (cell radius + buffer) around the cell centre,
@@ -15,6 +17,7 @@ Steps (each one a call of a SUMO tool or a few lines here):
      cut at the time it entered that edge in the baseline day.
   4. Bus routes and stops are cut the way BeST's own cutouts.txt does it.
   5. Detectors, edge output, the config file.
+  6. The tables of the cut network (cell-net-tables.npz and .json), which the test bench reads.
 Outputs go to the folder named in the scenario file ([paths] scenario).
 """
 import gzip
@@ -27,7 +30,7 @@ import sys
 import tomllib
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cell_trial_common import Net, config, path, way_id  # noqa: E402
+from common import Net, build_network_tables, config, path, way_id  # noqa: E402
 
 VENV = sys.prefix                    # the environment this script is run in
 SUMO_HOME = os.path.join(VENV, "lib", "python%d.%d" % sys.version_info[:2], "site-packages", "sumo")
@@ -270,6 +273,7 @@ def main(scn_file):
         json.dump(info, f, indent=1)
     with open(os.path.join(out, "edges-inside-cell.txt"), "w") as f:
         f.write("\n".join(inside) + "\n")
+    build_network_tables(net_file, os.path.join(out, "cell-net-tables.npz"), os.path.join(out, "cell-net-tables.json"))
     print(json.dumps(info))
 
 

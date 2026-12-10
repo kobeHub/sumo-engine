@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Baseline day of BeST as shipped, on SUMO 1.28.0 (decision row D8).
+<!-- The full BeST day on SUMO 1.22.0, from which the cell is cut: tools/build_cell_scenario.py reads its route output.
      Inputs, time, processing and seed are copied unchanged from the shipped berlin.sumocfg
      (best-scenario-v2.zip, sha256 e553b8aa...c705; repository commit 962052b).
      Only the outputs differ: edge data per 900 s, trip info, and routes with exit times
-     (the last is what tools/route/cutRoutes.py needs to cut a district). -->
+     (the last is what tools/route/cutRoutes.py needs to cut a district).
+     Run from the folder root: .venv-sumo-1.22.0/bin/sumo -c configs/best-baseline-day/baseline-day.sumocfg (about 4.7 h). -->
 <configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
     <input>
         <net-file value="../../scenarios/best-scenario-data/unpacked/berlin.net.xml"/>
@@ -11,7 +12,7 @@
         <additional-files value="../../scenarios/best-scenario-data/unpacked/berlin_bus_stops.add.xml,baseline-day.edgedata.add.xml"/>
     </input>
     <output>
-        <output-prefix value="../../runs/best-baseline-day/"/>
+        <output-prefix value="../../runs/best-baseline-day-sumo-1.22.0/"/>
         <log value="console.log"/>
         <summary-output value="summary.xml.gz"/>
         <summary-output.period value="60"/>

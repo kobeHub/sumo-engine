@@ -1,7 +1,7 @@
 """The test bench: runs SUMO, owns the clock, plays everything outside our system, and judges the answers.
 
-    .venv-sumo-1.22.0/bin/python -I testbench/bench.py --config testbench/configs/<run>.toml \
-        [--system-cmd "python3 -I test_double/test_double.py --config test_double/configs/<x>.toml"] [--out DIR]
+    .venv-sumo-1.22.0/bin/python -m testbench --config testbench/configs/<run>.toml \
+        [--system-cmd "python3 -m dt_stub --config dt_stub/configs/<x>.toml"] [--out DIR]     (from the folder root)
 
 Our system runs as a separate process and connects over TCP (INTERFACE.md). With --system-cmd the test bench
 starts that command after it listens and passes the port as the environment variable TEST_BENCH_PORT; it
@@ -17,14 +17,12 @@ import sys
 import time
 import tomllib
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, HERE)
-import closures as CL  # noqa: E402
-import scoring as SC  # noqa: E402
-from cellmap import BD, CellMap  # noqa: E402
-from common import VENDOR, bits, clock, dumps, path, read_jsonl, seed_of, sha256, validate  # noqa: E402
-from transport import Link  # noqa: E402
-from truth import Truth  # noqa: E402
+from . import closures as CL
+from . import scoring as SC
+from .cellmap import BD, CellMap
+from .common import VENDOR, bits, clock, dumps, path, read_jsonl, seed_of, sha256, validate
+from .transport import Link
+from .truth import Truth
 
 STAND_IN = "stand-in: true state of road pieces, not a sensor"
 DETECTORS = "lane-area detectors of the scenario"

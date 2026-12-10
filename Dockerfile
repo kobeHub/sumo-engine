@@ -22,8 +22,6 @@ ENV SUMO_HOME=/usr/local/lib/python3.12/site-packages/sumo \
     PROJ_DATA=/usr/local/lib/python3.12/site-packages/sumo/data/proj \
     PROJ_LIB=/usr/local/lib/python3.12/site-packages/sumo/data/proj \
     PYTHONUNBUFFERED=1
-COPY scenario/build.sh /scenario/build.sh
-RUN /scenario/build.sh
 COPY app/ ./app/
 EXPOSE 8090
 CMD ["uvicorn", "app.server:app", "--host", "0.0.0.0", "--port", "8090", "--workers", "1"]

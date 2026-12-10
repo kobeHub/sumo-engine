@@ -1,6 +1,6 @@
 The rule for 'inside the cell'
   test bench (edges-inside-cell.txt, any point within 700 m, assumed D32): 251 car road pieces
-  engine checks up to 2026-12-08 (tools/cell_model.py, point at half length): 221 car road pieces; in both 221, only in the list 30, only at half length 0
+  engine checks up to 2026-12-08 (point at half length): 221 car road pieces; in both 221, only in the list 30, only at half length 0
 
 Step 2. State of a named road, replayed from prompt dataset version 1 (runs/test-bench/road-state-replay)
   requests replayed: 40 ({'before departure': 20, 'on the way': 20}); replies: 40; replies not in the reply format: 0
@@ -8,12 +8,12 @@ Step 2. State of a named road, replayed from prompt dataset version 1 (runs/test
     01-on-the-way-007: version 1 {'street': None, 'towards': 'Landsberger Allee', 'from': 'Petersburger Straße'} (road piece 458998067#0), live {'street': 'Petersburger Straße', 'towards': None, 'from': 'Kochhannstraße'}; request second 51699, exit time of the previous piece in plain-run-1 51699
   deadlines on the way: true moment in this run equals moment_in_baseline_s of records.jsonl: 20 of 20
   before departure: version 1's planned departure (the baseline departure) minus the route file's departure: Counter({0: 16, 4: 1, 9: 1, 3: 1, 1: 1}) (s: count); met or missed changes for 0 of 20 with the route file's value
-  deadlines met 37, missed 3 (test double: answer test_double/configs/road-state.toml)
+  deadlines met 37, missed 3 (DT stub: answer dt_stub/configs/road-state.toml)
     before departure: met 19 of 20; time from request to deadline: n 20, median 252.5, min 6, max 560, mean 306.4
     on the way: met 18 of 20; time from request to deadline: n 20, median 96.5, min 27, max 315, mean 109.5
   scored: 38 of 40; not scored: [('01-on-the-way-007', 'no section by the naming rule (D34): nothing to score'), ('01-on-the-way-012', 'no section by the naming rule (D34): nothing to score')]
   share of the asked road pieces that lie in a section of D34 (the rest is not scored): n 40, median 0.954545, min 0, max 1, mean 0.8
-  F1 of the test double's facts: n 38, median 0.975, min 0.625, max 1, mean 0.9; F1 = 1: 19
+  F1 of the DT stub's facts: n 38, median 0.975, min 0.625, max 1, mean 0.9; F1 = 1: 19
   queue error, mean absolute per request (m): n 38, median 0, min 0, max 32.5, mean 3.1
   text agrees with the typed fields: 38 of 38
   labels (state makes no difference, age makes no difference): {(True, True): 16, (False, False): 14, (False, True): 5, (True, False): 3}
@@ -21,9 +21,9 @@ Step 2. State of a named road, replayed from prompt dataset version 1 (runs/test
   F1 of the reference 'true_600s_before' against the truth at delivery: n 38, median 1, min 0.75, max 1, mean 1.0
   F1 of the reference 'dt_knowledge' against the truth at delivery: n 38, median 0.975, min 0.625, max 1, mean 0.9
   true state words of the asked sections at delivery: {'free': 139, 'slow': 9, 'jammed': 3}; with a queue: 32 of 151
-  state word of the DT-knowledge reference (the double's one-second pull) against the truth (90 s mean): {('free', 'free'): 124, ('slow', 'free'): 9, ('free', 'slow'): 4, ('jammed', 'free'): 6, ('jammed', 'slow'): 3, ('jammed', 'jammed'): 3, ('slow', 'slow'): 2}
+  state word of the DT-knowledge reference (the stub's one-second pull) against the truth (90 s mean): {('free', 'free'): 124, ('slow', 'free'): 9, ('free', 'slow'): 4, ('jammed', 'free'): 6, ('jammed', 'slow'): 3, ('jammed', 'jammed'): 3, ('slow', 'slow'): 2}
 
-Step 3. A closure ahead on the way: runs/test-bench/closure-ahead (test double: test_double/configs/closure-ahead.toml)
+Step 3. A closure ahead on the way: runs/test-bench/closure-ahead (DT stub: dt_stub/configs/closure-ahead.toml)
   closures: 8; durations (s): n 8, median 944, min 616, max 1134, mean 898.0; streets: {'Landsberger Allee': 3, 'Conrad-Blenkle-Straße': 1, 'Storkower Straße': 1, 'Syringenweg': 1, 'Danziger Straße': 2}
   requests drawn in the run: 32 = 24 with a closure on the way + 8 controls; moments with no eligible car: 8 ({'closure-04': 4, 'closure-06': 4})
   eligible cars at the drawn moments: n 32, median 35.5, min 1, max 595, mean 97.5
@@ -42,7 +42,7 @@ Step 3. A closure ahead on the way: runs/test-bench/closure-ahead (test double: 
     the others with a closure on the way: n 19, median 955, min 293, max 1244, mean 898.5; controls: n 8, median 311, min 134, max 1309, mean 487.8
   destination piece not reached by the end of the run: 3
 
-Step 3. A closure ahead on the way: runs/test-bench/closure-ahead-keep-my-way (test double: test_double/configs/closure-ahead-keep.toml)
+Step 3. A closure ahead on the way: runs/test-bench/closure-ahead-keep-my-way (DT stub: dt_stub/configs/closure-ahead-keep.toml)
   closures: 8; durations (s): n 8, median 944, min 616, max 1134, mean 898.0; streets: {'Landsberger Allee': 3, 'Conrad-Blenkle-Straße': 1, 'Storkower Straße': 1, 'Syringenweg': 1, 'Danziger Straße': 2}
   requests drawn in the run: 32 = 24 with a closure on the way + 8 controls; moments with no eligible car: 8 ({'closure-04': 4, 'closure-06': 4})
   eligible cars at the drawn moments: n 32, median 34, min 1, max 602, mean 96.9

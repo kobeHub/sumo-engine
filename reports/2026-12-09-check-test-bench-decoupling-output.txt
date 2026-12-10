@@ -1,7 +1,7 @@
-1. Two runs with the test double and the same seeds give byte-identical records
+1. Two runs with the DT stub and the same seeds give byte-identical records
   road-state-replay against road-state-replay-repeat:
     requests.jsonl                    20190 bytes  2c1800c3668b3faa  identical
-    records.jsonl                    395517 bytes  17776eed30ac0c22  identical
+    records.jsonl                    395037 bytes  fc0d80d18416fa88  identical
     observations.jsonl                 7845 bytes  d428612508176bcb  identical
     teleports.jsonl                     192 bytes  4b93cb4b49a32e8b  identical
     closure-queues.jsonl                  0 bytes  e3b0c44298fc1c14  identical
@@ -9,24 +9,24 @@
     protocol-problems.jsonl               0 bytes  e3b0c44298fc1c14  identical
     dt-messages.jsonl                     0 bytes  e3b0c44298fc1c14  identical
     messages-to-system.jsonl         889531 bytes  36269fc18f2a5ecf  identical
-    messages-from-system.jsonl       333675 bytes  b28f7ec13fd6ffad  identical
-    summary.json                        561 bytes  a6b32a3116cf5f4a  identical
+    messages-from-system.jsonl       333347 bytes  0ca4994b6ed60680  identical
+    summary.json                        553 bytes  6c43c79a732d6334  identical
     vehroute.xml                    9589856 bytes  8a070d29d92f3355  identical  (SUMO output without its header comment and wall-clock line)
     tripinfo.xml                    9387161 bytes  08602ffec8d892a7  identical  (SUMO output without its header comment and wall-clock line)
     statistics.xml                     3427 bytes  0aedea352541e68d  identical  (SUMO output without its header comment and wall-clock line)
   closure-ahead against closure-ahead-repeat:
     requests.jsonl                    16539 bytes  819ac2f6b5c59bcf  identical
-    records.jsonl                    761954 bytes  3dabe1b7df4a2b68  identical
+    records.jsonl                    761402 bytes  7d43cbcb11c2d24b  identical
     events.jsonl                       5147 bytes  5243db8c3cbd84a3  identical
-    observations.jsonl               869535 bytes  8a2eacd4101ae242  identical
+    observations.jsonl               869535 bytes  29ae48146fc2f6d2  identical
     teleports.jsonl                   20951 bytes  5322b52a2171b221  identical
     closure-queues.jsonl            1827889 bytes  763ee6d92849b723  identical
     skipped-moments.jsonl               424 bytes  64fc63d54016d6a9  identical
     protocol-problems.jsonl               0 bytes  e3b0c44298fc1c14  identical
     dt-messages.jsonl                     0 bytes  e3b0c44298fc1c14  identical
-    messages-to-system.jsonl        7080293 bytes  7d4ab548756cdd43  identical
-    messages-from-system.jsonl       871392 bytes  1a1138c58d1ae5e8  identical
-    summary.json                        566 bytes  2d92b9f94fc72f37  identical
+    messages-to-system.jsonl        7080043 bytes  938ff8a4f4aa71c1  identical
+    messages-from-system.jsonl       870958 bytes  5714db79625e3256  identical
+    summary.json                        558 bytes  64b0fde9b41cd869  identical
     vehroute.xml                    9567636 bytes  da19f6dbffe30be4  identical  (SUMO output without its header comment and wall-clock line)
     tripinfo.xml                    9201862 bytes  d4d9f1fb079dd51e  identical  (SUMO output without its header comment and wall-clock line)
     statistics.xml                     3559 bytes  90c2d1420e9f9d9b  identical  (SUMO output without its header comment and wall-clock line)
@@ -76,42 +76,42 @@
     scoring.old_state_age_s                    scoring: age of the old-state reference (Section 6)
     scoring.slow_min_ratio                     scoring: state words (D24)
     scoring.truth_window_s                     scoring: definition of the true speed
-  test double configs (4 files), 7 distinct parameters:
-    test_double.answer_after_s                 our side: time its work takes
-    test_double.closure_policy                 our side: how it answers
-    test_double.mode                           our side: the double replies or not
-    test_double.state_words.free_min_ratio     shared definition of the reply words (D24), the double's own copy
-    test_double.state_words.slow_min_ratio     shared definition of the reply words (D24), the double's own copy
-    test_double.subscription.detectors         our side: what it observes
-    test_double.subscription.period_s          our side: how often it observes
+  DT stub configs (4 files), 7 distinct parameters:
+    dt_stub.answer_after_s                     our side: time its work takes
+    dt_stub.closure_policy                     our side: how it answers
+    dt_stub.mode                               our side: the stub replies or not
+    dt_stub.state_words.free_min_ratio         shared definition of the reply words (D24), the stub's own copy
+    dt_stub.state_words.slow_min_ratio         shared definition of the reply words (D24), the stub's own copy
+    dt_stub.subscription.detectors             our side: what it observes
+    dt_stub.subscription.period_s              our side: how often it observes
   none of the test bench's parameters is of our side: yes
-  none of the test double's parameters is of the world: yes
+  none of the DT stub's parameters is of the world: yes
 
-5. The test double imports no TraCI, libsumo or sumolib, nor code of the test bench, and runs in its own process
-  modules imported by test_double/*.py: ['argparse', 'hashlib', 'heapq', 'json', 'os', 're', 'socket', 'sys', 'tomllib']
+5. The DT stub imports no TraCI, libsumo or sumolib, nor code of the test bench, and runs in its own process
+  modules imported by dt_stub/*.py: ['argparse', 'hashlib', 'heapq', 'json', 'os', 're', 'socket', 'stub', 'sys', 'tomllib'] (stub: its own module)
   of which SUMO or test bench modules: none: yes
-  the test bench imports test_double: False: yes
-  closure-ahead: test bench pid 4163193, test double pid 4163364, exit 0, SUMO modules loaded in the double at its end: []: yes
-  closure-ahead-keep-my-way: test bench pid 4163195, test double pid 4163365, exit 0, SUMO modules loaded in the double at its end: []: yes
-  closure-ahead-repeat: test bench pid 4163194, test double pid 4163363, exit 0, SUMO modules loaded in the double at its end: []: yes
-  closure-ahead-teleport-off-diagnostic: test bench pid 4163196, test double pid 4163366, exit 0, SUMO modules loaded in the double at its end: []: yes
-  null-run: test bench pid 4163190, test double pid 4163346, exit 0, SUMO modules loaded in the double at its end: []: yes
-  road-state-replay: test bench pid 4163191, test double pid 4163332, exit 0, SUMO modules loaded in the double at its end: []: yes
-  road-state-replay-repeat: test bench pid 4163192, test double pid 4163341, exit 0, SUMO modules loaded in the double at its end: []: yes
+  the test bench imports dt_stub: False: yes
+  closure-ahead: test bench pid 552498, DT stub pid 552671, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-keep-my-way: test bench pid 552500, DT stub pid 552669, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-repeat: test bench pid 552499, DT stub pid 552670, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-teleport-off-diagnostic: test bench pid 552501, DT stub pid 552672, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  null-run: test bench pid 552495, DT stub pid 552637, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  road-state-replay: test bench pid 552496, DT stub pid 552635, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  road-state-replay-repeat: test bench pid 552497, DT stub pid 552636, exit 0, SUMO modules loaded in the stub at its end: []: yes
 
 6. Every observation delivered is in the log with its size in bits; the sum per run (sync cost, D17)
-  closure-ahead: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50555760 bits (6.319 MB) = summary 50555760: yes
+  closure-ahead: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50553760 bits (6.319 MB) = summary 50553760: yes
       pull  stand-in: true state of road pieces, not a sensor: 32 messages, 4505736 bits
-      push  lane-area detectors of the scenario: 125 messages, 46050024 bits
-  closure-ahead-keep-my-way: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50334488 bits (6.292 MB) = summary 50334488: yes
+      push  lane-area detectors of the scenario: 125 messages, 46048024 bits
+  closure-ahead-keep-my-way: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50332488 bits (6.292 MB) = summary 50332488: yes
       pull  stand-in: true state of road pieces, not a sensor: 32 messages, 4285968 bits
-      push  lane-area detectors of the scenario: 125 messages, 46048520 bits
-  closure-ahead-repeat: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50555760 bits (6.319 MB) = summary 50555760: yes
+      push  lane-area detectors of the scenario: 125 messages, 46046520 bits
+  closure-ahead-repeat: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50553760 bits (6.319 MB) = summary 50553760: yes
       pull  stand-in: true state of road pieces, not a sensor: 32 messages, 4505736 bits
-      push  lane-area detectors of the scenario: 125 messages, 46050024 bits
-  closure-ahead-teleport-off-diagnostic: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 49781120 bits (6.223 MB) = summary 49781120: yes
+      push  lane-area detectors of the scenario: 125 messages, 46048024 bits
+  closure-ahead-teleport-off-diagnostic: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 49779120 bits (6.222 MB) = summary 49779120: yes
       pull  stand-in: true state of road pieces, not a sensor: 32 messages, 3734184 bits
-      push  lane-area detectors of the scenario: 125 messages, 46046936 bits
+      push  lane-area detectors of the scenario: 125 messages, 46044936 bits
   null-run: observation messages sent 0, in the log 0, sizes recomputed equal: True; total 0 bits (0.000 MB) = summary 0: yes
   road-state-replay: observation messages sent 38, in the log 38, sizes recomputed equal: True; total 346840 bits (0.043 MB) = summary 346840: yes
       pull  stand-in: true state of road pieces, not a sensor: 38 messages, 346840 bits

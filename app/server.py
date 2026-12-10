@@ -5,7 +5,7 @@ thread owns the connection. HTTP/WS handlers only enqueue commands; the sim
 thread applies them between steps and pushes state to all WebSocket clients.
 
 Vehicle and traffic-light values come from TraCI subscriptions, so each step
-costs one round trip no matter how many vehicles exist (LuST peaks at ~5k).
+costs one round trip no matter how many vehicles exist.
 
 The scenario is whatever SUMO_CFG names. The folders under /scenarios are
 mounted read-only, so the outputs a config declares are sent to SUMO_OUT. A
@@ -24,9 +24,8 @@ from sumolib.geomhelper import positionAtShapeOffset
 
 from . import geo
 
-# Fallback: the demo grid, the only scenario inside the image. docker-compose.yml
-# sets the real default (the Berlin cell), which lives on the /scenarios mount.
-SUMO_CFG = os.environ.get("SUMO_CFG", "/scenario/grid.sumocfg")
+# The Berlin cell (DECISIONS.md, 2026-12-08), on the /scenarios mount of docker-compose.yml.
+SUMO_CFG = os.environ.get("SUMO_CFG", "/scenarios/best-congested-cell-fourth-disc/cell.sumocfg")
 # Where the output files a scenario declares go (trip info, edge data, ...).
 # They are written again from empty at every reload.
 SUMO_OUT = os.environ.get("SUMO_OUT", "/tmp/sumo-live")

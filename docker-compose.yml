@@ -9,10 +9,8 @@ services:
       - "${BIND_ADDR:-100.88.54.29}:8090:8090"
     # Scenario: the Berlin cell at Landsberger Allee and Storkower Straße, cut out
     # of BeST (DECISIONS.md, 2026-12-08); 13:15 to 15:20 of the simulated day.
-    # Others stay selectable through SUMO_CFG, in .env or on the command line:
-    #   SUMO_CFG=/scenarios/lust.sumocfg   LuST (Luxembourg, dua.actuated)
-    #   SUMO_CFG=/scenario/grid.sumocfg    the demo grid built into the image
-    # The mount is read-only; the outputs a scenario declares go to SUMO_OUT
+    # It is the only scenario of this folder; SUMO_CFG can name another .sumocfg under
+    # ./scenarios. The mount is read-only; the outputs a scenario declares go to SUMO_OUT
     # inside the container (default /tmp/sumo-live) and are not kept.
     volumes:
       - ./scenarios:/scenarios:ro

@@ -1,5 +1,10 @@
 # The test bench, kept apart from our system: interface, test double, null run, categories 1 and 6
 
+> **Note of 2026-12-10 (the report is otherwise as written on 2026-12-09).** The folder was cut down to what the current work uses; everything deleted is in the git tag `archive/before-cleanup`.
+> - The test double is now the DT stub: `test_double/test_double.py` became the package `dt_stub/`, run with `python3 -m dt_stub`. The test bench is run with `python -m testbench`. Records and outputs say "DT stub".
+> - All seven runs and the three checks were rerun after the rename. Every record and SUMO output is the same as on 2026-12-09, apart from the names, with one exception: each detector push is 16 bits smaller, because the stub's subscription id (`stub-detectors`) is 2 bytes shorter. The closure run now sums to 50,553,760 bits instead of 50,555,760, and its detector pushes to 46,048,024 bits instead of 46,050,024. The outputs beside the checks are those of the rerun.
+> - Section 10 names `tools/cell_model.py` for the half-length rule. That file is deleted; the results check now computes the same rule itself and still finds 221 pieces.
+
 **Date:** 2026-12-09. **Task:** the researcher's brief of 2026-12-09, "turn the program around SUMO into the paper's test bench, kept apart from our DT design". **Specifications read:** the paper repository, branch `prompt-specification`, commit 406c9f5 (`02-scope/02-Experimental-setup.md` Section 7; `02-scope/03-Prompt-specs/00-README.md`, `01-…`, `06-…`; `09-datasets/prompt-dataset-v1/`; `02-scope/decisions.md`). Nothing was written into the paper repository.
 
 **Engine:** SUMO 1.22.0, the BeST cut at Landsberger Allee and Storkower Straße, seed 251920, unchanged (D8, D19). **Code:** `testbench/` (the test bench), `test_double/` (the test double), `testbench/INTERFACE.md` (the interface). **Runs:** `testbench/run_all.sh` writes all seven runs under `runs/test-bench/` (not in git). **Scripts and their outputs**, beside each other in `reports/`:

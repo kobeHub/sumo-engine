@@ -1,0 +1,13 @@
+# The DT stub for category 6. Only its own parameters: none of the world (events, askers, adoption, deadlines).
+[dt_stub]
+mode = "answer"
+answer_after_s = 30             # the simulated time its work takes, from pull to reply; arbitrary
+closure_policy = "keep my way"
+[dt_stub.subscription]
+detectors = "all"              # all 344 detectors every period_s: exercises the pushed path and its cost
+period_s = 60
+[dt_stub.state_words]
+# The words of the reply (reply_fields.json) need band edges. Shared definition from the specification (D24),
+# held as the stub's own copy; it must equal the test bench's [scoring] for a correct stub.
+free_min_ratio = 0.6
+slow_min_ratio = 0.3

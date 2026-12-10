@@ -1,8 +1,0 @@
-place node of Ingolstadt in the extract (lon, lat): (11.4250395, 48.7630165)
-mapped within 5 km of that node (a circle of 78.5 km2):
-  masts, towers and antennas: 22
-  tagged for mobile phone use: 11
-  of those with an operator tag: 1
-  of those with a height tag: 5
-  tagged 5G: 6
-no band, sector or power tags were looked for beyond these; the list is what volunteers mapped, not a register

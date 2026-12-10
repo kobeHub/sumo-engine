@@ -1,0 +1,18 @@
+# The BeST source of the cell build: the pinned download, where its data lies, the full-day run the cut is taken
+# from, and the derived tables. Read by tools/common.py (config()); paths are relative to the folder root.
+# SUMO 1.22.0 is the release the BeST README names and the engine of this folder (DECISIONS.md, 2026-12-07 and 2026-12-08).
+
+[versions]
+sumo = "1.22.0"
+best_repository = "https://github.com/mosaic-addons/best-scenario"
+best_commit = "962052bcec79360681a8b1330fe60bca88ed9ca3"
+best_zip_url = "https://www.dcaiti.tu-berlin.de/research/simulation/downloads/get/best-scenario-v2.zip"
+best_zip_sha256 = "e553b8aa8cc76337472694b94be20f6ee1807cb3d6b177aefd86497e4618c705"
+
+[paths]
+best_data = "scenarios/best-scenario-data/unpacked"   # the unpacked zip (out of git)
+baseline_run = "runs/best-baseline-day-sumo-1.22.0"   # written by configs/best-baseline-day/baseline-day.sumocfg (out of git)
+derived = "runs/derived-sumo-1.22.0"                  # tables written by tools/common.py (out of git)
+
+[baseline]
+seed = 251920                        # the seed shipped in berlin.sumocfg, unchanged

@@ -1,14 +1,14 @@
 """Checks that show the test bench is kept apart from our system (task of 2026-12-09, Section 7):
 
-  1. two runs with the test double and the same seeds give byte-identical records;
+  1. two runs with the DT stub (called the test double until 2026-12-10) and the same seeds give byte-identical records;
   3. no message sent to our system holds a field of the hidden record or a SUMO vehicle id, and every request
      crosses exactly in the format of requests.schema.json;
-  4. the parameters of the test bench's configs and of the test double's configs, each with its owner;
-  5. the test double imports no TraCI, libsumo or sumolib (nor any code of the test bench) and runs in its own process;
+  4. the parameters of the test bench's configs and of the DT stub's configs, each with its owner;
+  5. the DT stub imports no TraCI, libsumo or sumolib (nor any code of the test bench) and runs in its own process;
   6. every observation delivered is in the log with its size in bits; the sum per run.
 (Check 2, the null run against plain-run-1, is reports/2026-12-09-check-null-run-against-plain-run-1.py.)
 
-Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-decoupling.py
+Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-decoupling.py   (after testbench/run_all.sh)
 Reads the runs under runs/test-bench/; writes its output beside this script.
 """
 import ast
@@ -23,8 +23,8 @@ import xml.etree.ElementTree as ET
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(ROOT, "testbench"))
-from common import VENDOR, bits, validate  # noqa: E402
+sys.path.insert(0, ROOT)
+from testbench.common import VENDOR, bits, validate  # noqa: E402
 
 RUNS = os.path.join(ROOT, "runs", "test-bench")
 lines, failures = [], []
@@ -51,7 +51,7 @@ def digest(f, strip_header=False):
 
 
 # ---------------------------------------------------------------- 1. repeat runs
-out("1. Two runs with the test double and the same seeds give byte-identical records")
+out("1. Two runs with the DT stub and the same seeds give byte-identical records")
 RECORD_FILES = ["requests.jsonl", "records.jsonl", "events.jsonl", "observations.jsonl", "teleports.jsonl",
                 "closure-queues.jsonl", "skipped-moments.jsonl", "protocol-problems.jsonl", "dt-messages.jsonl",
                 "messages-to-system.jsonl", "messages-from-system.jsonl", "summary.json"]
@@ -170,12 +170,12 @@ BENCH_OWNER = {
     "closure_ahead.ask_window_s": "world: who asks (D26)", "closure_ahead.control_share": "world: who asks (D26)",
     "closure_ahead.claim_true_share": "world: what users claim (D25)", "closure_ahead.seed": "world: who asks (D26)",
     "adoption.probability": "world: what users do (D14)", "adoption.seed": "world: what users do (D14)"}
-DOUBLE_OWNER = {
-    "test_double.mode": "our side: the double replies or not", "test_double.answer_after_s": "our side: time its work takes",
-    "test_double.closure_policy": "our side: how it answers", "test_double.subscription.detectors": "our side: what it observes",
-    "test_double.subscription.period_s": "our side: how often it observes",
-    "test_double.state_words.free_min_ratio": "shared definition of the reply words (D24), the double's own copy",
-    "test_double.state_words.slow_min_ratio": "shared definition of the reply words (D24), the double's own copy"}
+STUB_OWNER = {
+    "dt_stub.mode": "our side: the stub replies or not", "dt_stub.answer_after_s": "our side: time its work takes",
+    "dt_stub.closure_policy": "our side: how it answers", "dt_stub.subscription.detectors": "our side: what it observes",
+    "dt_stub.subscription.period_s": "our side: how often it observes",
+    "dt_stub.state_words.free_min_ratio": "shared definition of the reply words (D24), the stub's own copy",
+    "dt_stub.state_words.slow_min_ratio": "shared definition of the reply words (D24), the stub's own copy"}
 DT_WORDS = ("our side", "observe", "how often", "context", "router", "delay", "age of the DT")
 
 
@@ -188,7 +188,7 @@ def flat(d, pre=""):
 
 
 for kind, pattern, owner in (("test bench", "testbench/configs/*.toml", BENCH_OWNER),
-                             ("test double", "test_double/configs/*.toml", DOUBLE_OWNER)):
+                             ("DT stub", "dt_stub/configs/*.toml", STUB_OWNER)):
     keys = {}
     for cf in sorted(glob.glob(os.path.join(ROOT, pattern))):
         for k, v in flat(tomllib.load(open(cf, "rb"))):
@@ -201,15 +201,15 @@ for kind, pattern, owner in (("test bench", "testbench/configs/*.toml", BENCH_OW
         if kind == "test bench":
             check(not o.startswith("our side"), f"check 4: test bench parameter {k} belongs to our side")
         else:
-            check(not o.startswith("world"), f"check 4: test double parameter {k} belongs to the world")
+            check(not o.startswith("world"), f"check 4: DT stub parameter {k} belongs to the world")
 out("  none of the test bench's parameters is of our side:", check(all(not BENCH_OWNER[k].startswith("our side") for k in BENCH_OWNER), "4a"))
-out("  none of the test double's parameters is of the world:", check(all(not DOUBLE_OWNER[k].startswith("world") for k in DOUBLE_OWNER), "4b"))
+out("  none of the DT stub's parameters is of the world:", check(all(not STUB_OWNER[k].startswith("world") for k in STUB_OWNER), "4b"))
 
-# ---------------------------------------------------------------- 5. the test double's imports and process
+# ---------------------------------------------------------------- 5. the DT stub's imports and process
 out("")
-out("5. The test double imports no TraCI, libsumo or sumolib, nor code of the test bench, and runs in its own process")
+out("5. The DT stub imports no TraCI, libsumo or sumolib, nor code of the test bench, and runs in its own process")
 mods = set()
-for f in glob.glob(os.path.join(ROOT, "test_double", "*.py")):
+for f in glob.glob(os.path.join(ROOT, "dt_stub", "*.py")):
     tree = ast.parse(open(f, encoding="utf-8").read())
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
@@ -217,8 +217,8 @@ for f in glob.glob(os.path.join(ROOT, "test_double", "*.py")):
         elif isinstance(node, ast.ImportFrom):
             mods.add((node.module or "").split(".")[0])
 bench_mods = {os.path.splitext(os.path.basename(f))[0] for f in glob.glob(os.path.join(ROOT, "testbench", "*.py"))}
-bad = mods & ({"traci", "libsumo", "sumolib"} | bench_mods)
-out(f"  modules imported by test_double/*.py: {sorted(mods)}")
+bad = mods & ({"traci", "libsumo", "sumolib", "testbench"} | bench_mods)
+out(f"  modules imported by dt_stub/*.py: {sorted(mods)} (stub: its own module)")
 out(f"  of which SUMO or test bench modules: {sorted(bad) or 'none'}:", check(not bad, "check 5: imports"))
 bench_side = set()
 for f in glob.glob(os.path.join(ROOT, "testbench", "*.py")):
@@ -226,7 +226,7 @@ for f in glob.glob(os.path.join(ROOT, "testbench", "*.py")):
         if isinstance(node, (ast.Import, ast.ImportFrom)):
             names = [a.name for a in node.names] if isinstance(node, ast.Import) else [node.module or ""]
             bench_side |= {n.split(".")[0] for n in names}
-out(f"  the test bench imports test_double: {'test_double' in bench_side}:", check("test_double" not in bench_side, "check 5: bench imports"))
+out(f"  the test bench imports dt_stub: {'dt_stub' in bench_side}:", check("dt_stub" not in bench_side, "check 5: bench imports"))
 for run in sorted(os.listdir(RUNS)):
     info_f = os.path.join(RUNS, run, "run-info.json")
     if not os.path.exists(info_f):
@@ -236,8 +236,8 @@ for run in sorted(os.listdir(RUNS)):
     rep = json.loads(cons[-1]) if cons else {}
     ok = info["system_pid"] and info["system_pid"] != info["test_bench_pid"] and rep.get("sumo_modules_loaded") == [] \
         and info["system_exit"] == 0
-    out(f"  {run}: test bench pid {info['test_bench_pid']}, test double pid {info['system_pid']}, exit {info['system_exit']},"
-        f" SUMO modules loaded in the double at its end: {rep.get('sumo_modules_loaded')}:", check(ok, f"check 5: {run}"))
+    out(f"  {run}: test bench pid {info['test_bench_pid']}, DT stub pid {info['system_pid']}, exit {info['system_exit']},"
+        f" SUMO modules loaded in the stub at its end: {rep.get('sumo_modules_loaded')}:", check(ok, f"check 5: {run}"))
 
 # ---------------------------------------------------------------- 6. observations and their cost
 out("")

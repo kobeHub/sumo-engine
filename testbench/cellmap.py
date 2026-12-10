@@ -12,7 +12,7 @@ import pathlib
 import tomllib
 import xml.etree.ElementTree as ET
 
-from common import VENDOR, dumps, load_build_dataset, sha256
+from .common import VENDOR, dumps, load_build_dataset, sha256
 
 BD = load_build_dataset()
 

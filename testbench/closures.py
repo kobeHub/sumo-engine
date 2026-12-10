@@ -12,8 +12,8 @@ device context and hidden record reuse the rules of build_dataset.py (prompt dat
 import bisect
 import random
 
-from cellmap import BD
-from common import seed_of
+from .cellmap import BD
+from .common import seed_of
 
 
 def baseline_passages(trips, inside, w0, w1):
