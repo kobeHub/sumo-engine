@@ -1,7 +1,7 @@
 """Build the congested-cell scenario from the pinned sources. Nothing is edited by hand.
 
 Usage, from the folder root:
-        .venv-sumo-1.22.0/bin/python -I tools/build_cell_scenario.py configs/congested-cell-scenario-fourth-disc.toml
+        uv run python -I tools/build_cell_scenario.py configs/congested-cell-scenario-fourth-disc.toml
 It needs the unpacked BeST data and the full-day run named in configs/best.toml, the tables of tools/common.py,
 and the OSM street names of tools/osm_extract.py (the order is in CLAUDE.md). netconvert and cutRoutes.py are
 those of the environment this script is run in, so the cut is built with the SUMO version it will run on; the

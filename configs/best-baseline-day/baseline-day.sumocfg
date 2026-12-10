@@ -4,7 +4,7 @@
      (best-scenario-v2.zip, sha256 e553b8aa...c705; repository commit 962052b).
      Only the outputs differ: edge data per 900 s, trip info, and routes with exit times
      (the last is what tools/route/cutRoutes.py needs to cut a district).
-     Run from the folder root: .venv-sumo-1.22.0/bin/sumo -c configs/best-baseline-day/baseline-day.sumocfg (about 4.7 h). -->
+     Run from the folder root: uv run sumo -c configs/best-baseline-day/baseline-day.sumocfg (about 4.7 h). -->
 <configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
     <input>
         <net-file value="../../scenarios/best-scenario-data/unpacked/berlin.net.xml"/>

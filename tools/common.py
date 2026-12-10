@@ -1,7 +1,7 @@
 """Shared helpers of the cell build: the BeST source settings (configs/best.toml), paths, and the network tables.
 
-Run with the interpreter of the local environment (requirements-local.txt) and the flag -I, from the folder root:
-    .venv-sumo-1.22.0/bin/python -I tools/common.py
+Run in the uv environment (pyproject.toml) with the flag -I, from the folder root:
+    uv run python -I tools/common.py
 writes the tables of the full BeST network (runs/derived-sumo-1.22.0/best-net-tables.*), which
 build_cell_scenario.py and write_region_of_interest.py read through Net. The scripts read scenario files as data
 only; nothing downloaded is executed.

@@ -5,7 +5,7 @@ The null run: the test bench with a system that never replies, no request, no ev
 cell.sumocfg, no TraCI (made by testbench/run_all.sh when missing; first by reports/2026-12-06-check-cell-scenario.py,
 in the tag archive/before-cleanup).
 
-Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-null-run-against-plain-run-1.py [run folder ...]
+Run:  uv run python -I reports/2026-12-09-check-null-run-against-plain-run-1.py [run folder ...]
 Writes its output beside this script.
 """
 import hashlib

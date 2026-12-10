@@ -8,8 +8,8 @@ From the folder root:
 
 ```
 testbench/run_all.sh        # plain-run-1 if missing, then every run of the report of 2026-12-09 in parallel, about 100 s
-.venv-sumo-1.22.0/bin/python -m testbench --config testbench/configs/<run>.toml \
-    --system-cmd "python3 -m dt_stub --config dt_stub/configs/<x>.toml" [--out DIR]
+uv run python -m testbench --config testbench/configs/<run>.toml \
+    --system-cmd "uv run --isolated --no-project python -m dt_stub --config dt_stub/configs/<x>.toml" [--out DIR]
 ```
 
 Without `--system-cmd` the test bench prints its port and waits for our system to connect. Run folders go to `runs/test-bench/` (not in git). The closure runs read the route output of plain-run-1 (`runs/best-congested-cell-fourth-disc/plain-run-1/`, plain sumo on the cell), which `run_all.sh` makes first if it is missing.
@@ -19,9 +19,9 @@ Without `--system-cmd` the test bench prints its port and waits for our system t
 After `run_all.sh`, from the folder root (each writes its output beside itself in `reports/`):
 
 ```
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-null-run-against-plain-run-1.py runs/test-bench/null-run runs/test-bench/road-state-replay
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-decoupling.py
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-results.py
+uv run python -I reports/2026-12-09-check-null-run-against-plain-run-1.py runs/test-bench/null-run runs/test-bench/road-state-replay
+uv run python -I reports/2026-12-09-check-test-bench-decoupling.py
+uv run python -I reports/2026-12-09-check-test-bench-results.py
 ```
 
 ## Files

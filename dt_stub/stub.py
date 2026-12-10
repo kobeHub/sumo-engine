@@ -1,6 +1,6 @@
 """The DT stub: the simplest program on our system's side of the interface, to test the test bench.
 
-    python3 -m dt_stub --config dt_stub/configs/<x>.toml   (from the folder root; port from TEST_BENCH_PORT)
+    uv run --isolated --no-project python -m dt_stub --config dt_stub/configs/<x>.toml   (from the folder root; port from TEST_BENCH_PORT)
 
 It is not a DT and not a design proposal. It knows the world only through the interface: the map bundle at the
 start, the requests and device updates, and the observations it pulls or is pushed. Python standard library only;

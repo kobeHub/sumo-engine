@@ -3,7 +3,7 @@
 
 # local secrets and environments
 .env
-.venv-sumo-*/
+.venv/
 __pycache__/
 
 # run outputs (2.5 GB for one baseline day)

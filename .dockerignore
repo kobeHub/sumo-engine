@@ -1,4 +1,11 @@
 __pycache__/
 *.pyc
-scenarios/
 .env
+.git/
+.venv/
+scenarios/
+runs/
+reports/
+testbench/
+dt_stub/
+tools/

@@ -8,7 +8,7 @@
   6. every observation delivered is in the log with its size in bits; the sum per run.
 (Check 2, the null run against plain-run-1, is reports/2026-12-09-check-null-run-against-plain-run-1.py.)
 
-Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-decoupling.py   (after testbench/run_all.sh)
+Run:  uv run python -I reports/2026-12-09-check-test-bench-decoupling.py   (after testbench/run_all.sh)
 Reads the runs under runs/test-bench/; writes its output beside this script.
 """
 import ast

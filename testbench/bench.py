@@ -1,7 +1,7 @@
 """The test bench: runs SUMO, owns the clock, plays everything outside our system, and judges the answers.
 
-    .venv-sumo-1.22.0/bin/python -m testbench --config testbench/configs/<run>.toml \
-        [--system-cmd "python3 -m dt_stub --config dt_stub/configs/<x>.toml"] [--out DIR]     (from the folder root)
+    uv run python -m testbench --config testbench/configs/<run>.toml \
+        [--system-cmd "uv run --isolated --no-project python -m dt_stub --config dt_stub/configs/<x>.toml"] [--out DIR]     (from the folder root)
 
 Our system runs as a separate process and connects over TCP (INTERFACE.md). With --system-cmd the test bench
 starts that command after it listens and passes the port as the environment variable TEST_BENCH_PORT; it

@@ -1,7 +1,7 @@
 """What the test bench runs of 2026-12-09 give: the replay of category 1, the closures of category 6, the
 teleport finding, and the consistency of the replay with prompt dataset version 1.
 
-Run:  .venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-results.py   (after testbench/run_all.sh)
+Run:  uv run python -I reports/2026-12-09-check-test-bench-results.py   (after testbench/run_all.sh)
 Reads runs/test-bench/ (testbench/run_all.sh writes them); writes its output beside this script.
 """
 import json

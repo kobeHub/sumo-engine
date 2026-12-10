@@ -1,7 +1,7 @@
 """Read the tags of every highway way (id, name, ref, highway) from the OpenStreetMap extract of Berlin
 (Geofabrik, ODbL 1.0, berlin-latest.osm.pbf of the date in fetched-at.txt), as data only. They give street names
 to BeST edges, whose ids are OSM way ids (tools/build_cell_scenario.py, step 2).
-Usage, from the folder root:  .venv-sumo-1.22.0/bin/python -I tools/osm_extract.py
+Usage, from the folder root:  uv run python -I tools/osm_extract.py
 Writes  scenarios/osm-berlin-street-names/highway-way-tags.tsv
 """
 import os

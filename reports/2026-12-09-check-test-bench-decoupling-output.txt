@@ -13,7 +13,7 @@
     summary.json                        553 bytes  6c43c79a732d6334  identical
     vehroute.xml                    9589856 bytes  8a070d29d92f3355  identical  (SUMO output without its header comment and wall-clock line)
     tripinfo.xml                    9387161 bytes  08602ffec8d892a7  identical  (SUMO output without its header comment and wall-clock line)
-    statistics.xml                     3427 bytes  0aedea352541e68d  identical  (SUMO output without its header comment and wall-clock line)
+    statistics.xml                     3426 bytes  0aedea352541e68d  identical  (SUMO output without its header comment and wall-clock line)
   closure-ahead against closure-ahead-repeat:
     requests.jsonl                    16539 bytes  819ac2f6b5c59bcf  identical
     records.jsonl                    761402 bytes  7d43cbcb11c2d24b  identical
@@ -91,13 +91,13 @@
   modules imported by dt_stub/*.py: ['argparse', 'hashlib', 'heapq', 'json', 'os', 're', 'socket', 'stub', 'sys', 'tomllib'] (stub: its own module)
   of which SUMO or test bench modules: none: yes
   the test bench imports dt_stub: False: yes
-  closure-ahead: test bench pid 552498, DT stub pid 552671, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  closure-ahead-keep-my-way: test bench pid 552500, DT stub pid 552669, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  closure-ahead-repeat: test bench pid 552499, DT stub pid 552670, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  closure-ahead-teleport-off-diagnostic: test bench pid 552501, DT stub pid 552672, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  null-run: test bench pid 552495, DT stub pid 552637, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  road-state-replay: test bench pid 552496, DT stub pid 552635, exit 0, SUMO modules loaded in the stub at its end: []: yes
-  road-state-replay-repeat: test bench pid 552497, DT stub pid 552636, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead: test bench pid 565703, DT stub pid 565890, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-keep-my-way: test bench pid 565701, DT stub pid 565889, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-repeat: test bench pid 565700, DT stub pid 565885, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  closure-ahead-teleport-off-diagnostic: test bench pid 565702, DT stub pid 565893, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  null-run: test bench pid 565699, DT stub pid 565870, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  road-state-replay: test bench pid 565704, DT stub pid 565854, exit 0, SUMO modules loaded in the stub at its end: []: yes
+  road-state-replay-repeat: test bench pid 565698, DT stub pid 565861, exit 0, SUMO modules loaded in the stub at its end: []: yes
 
 6. Every observation delivered is in the log with its size in bits; the sum per run (sync cost, D17)
   closure-ahead: observation messages sent 157, in the log 157, sizes recomputed equal: True; total 50553760 bits (6.319 MB) = summary 50553760: yes

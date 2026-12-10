@@ -20,21 +20,26 @@ Everything deleted on 2026-12-10 (region search, four other cells, the engine tr
 
 ## Commands
 
-All commands run from the folder root. The local environment is `.venv-sumo-1.22.0` (`requirements-local.txt`); the Docker image uses `requirements.txt`. The SUMO pins in both files move together.
+All commands run from the folder root. Environments are managed with uv: `pyproject.toml` and `uv.lock`, Python 3.12.
+- `uv sync` builds the local `.venv` with the default groups, `bench` (test bench, checks) and `build` (cell build).
+- The Docker image installs only the shared SUMO pins and the group `engine` from the same lock.
+- The SUMO pins (eclipse-sumo, traci, sumolib, libsumo) move together.
+- uv re-links eclipse-sumo at every sync, because its 1.22.0 wheel is tagged cp38 inside while its file name says py3. This is harmless, but processes running in parallel must use `uv run --no-sync`, as `run_all.sh` does.
+- The DT stub runs with `uv run --isolated --no-project`, a fresh environment without SUMO.
 
 ```sh
 # every test bench run of the 2026-12-09 report, in parallel (about 100 s); makes plain-run-1 first if missing
 testbench/run_all.sh
 
 # one run; the bench starts the system command itself and passes the port as TEST_BENCH_PORT
-.venv-sumo-1.22.0/bin/python -m testbench --config testbench/configs/closure-ahead.toml \
-    --system-cmd "python3 -m dt_stub --config dt_stub/configs/closure-ahead.toml" [--out runs/test-bench/x]
+uv run python -m testbench --config testbench/configs/closure-ahead.toml \
+    --system-cmd "uv run --isolated --no-project python -m dt_stub --config dt_stub/configs/closure-ahead.toml" [--out runs/test-bench/x]
 # without --system-cmd the bench prints its port and waits for a system to connect
 
 # the checks (no unit tests or linter exist; these scripts are the verification)
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-null-run-against-plain-run-1.py runs/test-bench/null-run runs/test-bench/road-state-replay
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-decoupling.py
-.venv-sumo-1.22.0/bin/python -I reports/2026-12-09-check-test-bench-results.py
+uv run python -I reports/2026-12-09-check-null-run-against-plain-run-1.py runs/test-bench/null-run runs/test-bench/road-state-replay
+uv run python -I reports/2026-12-09-check-test-bench-decoupling.py
+uv run python -I reports/2026-12-09-check-test-bench-results.py
 
 # engine (web map on :8090, bound to the Tailscale address by default; .env may set BIND_ADDR and CARTO_KEY)
 docker compose up -d --build
@@ -42,10 +47,10 @@ docker compose up -d --build
 
 ### Rebuilding the cell
 
-Only needed for a rebuild or a second cell. The steps, in order, each from the folder root with `.venv-sumo-1.22.0/bin/python -I`:
+Only needed for a rebuild or a second cell. The steps, in order, each from the folder root with `uv run python -I`:
 
 1. BeST data unpacked in `scenarios/best-scenario-data/unpacked` (pinned URL and sha256 in `configs/best.toml`).
-2. The full baseline day, about 4.7 h: `.venv-sumo-1.22.0/bin/sumo -c configs/best-baseline-day/baseline-day.sumocfg`, which writes `runs/best-baseline-day-sumo-1.22.0/`.
+2. The full baseline day, about 4.7 h: `uv run sumo -c configs/best-baseline-day/baseline-day.sumocfg`, which writes `runs/best-baseline-day-sumo-1.22.0/`.
 3. `tools/common.py` writes the tables of the full network (`runs/derived-sumo-1.22.0/`).
 4. `tools/osm_extract.py` writes the street names from the Berlin OSM extract. The tsv is committed, so this step is only needed after a new download.
 5. `tools/build_cell_scenario.py configs/congested-cell-scenario-fourth-disc.toml`.

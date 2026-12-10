@@ -4,9 +4,9 @@ A stand-in for **our system** (the DT side), used only to test the test bench. I
 
 It runs in its own process and talks to the test bench only through the interface (`../testbench/INTERFACE.md`). It uses only the Python standard library: no TraCI, libsumo or sumolib, and no code of the test bench. Every record names it "DT stub" with its config.
 
-    python3 -m dt_stub --config dt_stub/configs/<x>.toml      # from the folder root; the port comes from TEST_BENCH_PORT
+    uv run --isolated --no-project python -m dt_stub --config dt_stub/configs/<x>.toml      # from the folder root; the port comes from TEST_BENCH_PORT
 
-The test bench starts it itself with `--system-cmd` (see `../testbench/README.md`).
+`--isolated --no-project` runs it in a fresh, empty environment, so SUMO cannot even be imported there. The test bench starts it itself with `--system-cmd` (see `../testbench/README.md`).
 
 | Config | Behaviour |
 |---|---|

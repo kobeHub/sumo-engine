@@ -3,7 +3,7 @@ map display: the cell, the cut area around it and the base station positions, in
 and in longitude and latitude. Every value is taken from the scenario's settings file; nothing is set here.
 
 Usage, from the folder root:
-        .venv-sumo-1.22.0/bin/python -I tools/write_region_of_interest.py configs/congested-cell-scenario-fourth-disc.toml
+        uv run python -I tools/write_region_of_interest.py configs/congested-cell-scenario-fourth-disc.toml
 Writes: <scenario folder>/region-of-interest.json
 """
 import json
